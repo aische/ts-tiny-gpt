@@ -139,6 +139,40 @@ export abstract class Module {
     return n;
   }
 
+  /** All parameters by dotted name, in registration order (the weights to save). */
+  stateDict(): Record<string, Tensor> {
+    return Object.fromEntries(this.namedParameters());
+  }
+
+  /**
+   * Copy saved weights into this module's parameters (the tensors stay the
+   * same objects, so an optimizer built on them keeps working). Names and
+   * shapes must match exactly; otherwise nothing is loaded and the error
+   * lists every missing, unexpected and mismatched name. Values are
+   * converted if the saved dtype differs.
+   */
+  loadStateDict(weights: Record<string, Tensor>): void {
+    const own = this.stateDict();
+    const missing = Object.keys(own).filter((n) => !(n in weights));
+    const unexpected = Object.keys(weights).filter((n) => !(n in own));
+    const mismatched = Object.entries(own)
+      .filter(
+        ([n, t]) => n in weights && fmtShape((weights[n] as Tensor).shape) !== fmtShape(t.shape),
+      )
+      .map(
+        ([n, t]) =>
+          `${n}: saved ${fmtShape((weights[n] as Tensor).shape)}, model ${fmtShape(t.shape)}`,
+      );
+    if (missing.length + unexpected.length + mismatched.length > 0) {
+      const lines = ['Cannot load weights:'];
+      if (missing.length) lines.push(`  missing: ${missing.join(', ')}`);
+      if (unexpected.length) lines.push(`  unexpected: ${unexpected.join(', ')}`);
+      for (const m of mismatched) lines.push(`  shape mismatch: ${m}`);
+      throw new Error(lines.join('\n'));
+    }
+    for (const [name, t] of Object.entries(own)) t.data.set((weights[name] as Tensor).data);
+  }
+
   /** One row per parameter: name, shape, count and share of the total. */
   paramRows(): ParamRow[] {
     const total = this.paramCount();
