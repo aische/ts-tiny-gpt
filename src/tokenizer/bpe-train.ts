@@ -16,7 +16,7 @@
  * each pair to the words containing it finds those words without a full scan.
  */
 import { GPT2_PATTERN, pretokenize, splitOnSpecial, toBytes } from './pretokenize';
-import { BYTE_VOCAB_SIZE, MAX_VOCAB_SIZE, type Merge } from './vocab';
+import { BYTE_VOCAB_SIZE, MAX_VOCAB_SIZE, type Merge, pairKey } from './vocab';
 
 export interface CountOptions {
   /** Pre-tokenizer regex (default GPT-2's). */
@@ -58,6 +58,8 @@ export interface BpeTrainResult {
   pattern: string;
   /** Actual vocabulary size: 256 + merges + special tokens. Smaller than requested if training stopped early. */
   vocabSize: number;
+  /** Number of tokens the training text encodes to with these merges (special tokens not counted). */
+  tokenCount: number;
 }
 
 /** How often each pre-token occurs in the text, skipping special tokens. */
@@ -76,9 +78,6 @@ export function trainBpe(text: string, options: BpeTrainOptions): BpeTrainResult
   return trainBpeFromCounts(countPretokens(text, options), options);
 }
 
-// A pair of ids packed into one number, so it can be a Map key. Ids < 65,536,
-// so keys < 2^32, and comparing keys compares (a, b) lexicographically.
-const pairKey = (a: number, b: number) => a * MAX_VOCAB_SIZE + b;
 const unpack = (key: number): Merge => [Math.floor(key / MAX_VOCAB_SIZE), key % MAX_VOCAB_SIZE];
 
 /** Learn BPE merges from pre-token counts (see `countPretokens`). */
@@ -162,11 +161,16 @@ export function trainBpeFromCounts(
   specialTokens.forEach((s, i) => {
     specials[s] = BYTE_VOCAB_SIZE + merges.length + i;
   });
+  let tokenCount = 0;
+  words.forEach((w, wi) => {
+    tokenCount += w.length * (freqs[wi] as number);
+  });
   return {
     merges,
     specialTokens: specials,
     pattern,
     vocabSize: BYTE_VOCAB_SIZE + merges.length + specialTokens.length,
+    tokenCount,
   };
 }
 

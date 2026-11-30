@@ -48,13 +48,14 @@ describe('trainBpe', () => {
     // Worked by hand: aa occurs 4 times → Z. Then (Z, a) and (a, b) both occur
     // twice; the tie goes to the smaller pair (97, 98), so ab → Y.
     // Then (Z, Y) occurs twice → X. Every other pair occurs once (< minFrequency 2).
-    const { merges, vocabSize } = trainBpe('aaabdaaabac', { vocabSize: 1000 });
+    const { merges, vocabSize, tokenCount } = trainBpe('aaabdaaabac', { vocabSize: 1000 });
     expect(merges).toEqual([
       [97, 97], // 256 = "aa"
       [97, 98], // 257 = "ab"
       [256, 257], // 258 = "aaab"
     ]);
     expect(vocabSize).toBe(259);
+    expect(tokenCount).toBe(5); // [aaab, d, aaab, a, c]
     expect(tokenStrings(merges).slice(256)).toEqual(['aa', 'ab', 'aaab']);
   });
 
@@ -140,6 +141,7 @@ describe('trainBpe', () => {
       specialTokens: {},
       pattern: expect.any(String),
       vocabSize: 256,
+      tokenCount: 0,
     });
   });
 

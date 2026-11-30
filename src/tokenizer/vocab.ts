@@ -8,6 +8,13 @@ export const MAX_VOCAB_SIZE = 65536;
 export type Merge = readonly [number, number];
 
 /**
+ * A pair of token ids packed into one number, for use as a Map key.
+ * Ids are < 65,536, so keys are < 2^32, and comparing keys compares (a, b)
+ * lexicographically.
+ */
+export const pairKey = (a: number, b: number): number => a * MAX_VOCAB_SIZE + b;
+
+/**
  * The bytes of every non-special token, indexed by id.
  *
  * Ids 0–255 are single bytes. Merge i creates id 256 + i, whose bytes are its
