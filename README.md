@@ -8,7 +8,7 @@ The aim is understanding: build the smallest useful language model whose interna
 
 ## Status
 
-Early development. Phases 0 (foundations) and 1 (tokenizer) are done; Phase 2 (numerical engine) is in progress.
+Early development. Phases 0–2 are done: foundations, a BPE tokenizer, and a from-scratch numerical engine (tensors, kernels, autograd, AdamW) that trains small models. Next: the Transformer components (Phase 3).
 
 ## Requirements
 
@@ -39,6 +39,8 @@ pnpm check      # typecheck + lint + tests
 | `pnpm tok inspect --tok <json> [--file <f>]` | Summarize a tokenizer, optionally its use on a file      |
 | `pnpm exp:tokenizers`                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`) |
 | `pnpm bench kernels`                         | Measure matmul speed (GFLOP/s) on training-step shapes   |
+| `pnpm demo:xor`                              | A small MLP learns XOR (Phase 2 milestone)               |
+| `pnpm demo:bigram`                           | A neural bigram language model on Tiny Shakespeare       |
 
 More commands (data preparation, training, generation, interpretability) arrive with later phases.
 
