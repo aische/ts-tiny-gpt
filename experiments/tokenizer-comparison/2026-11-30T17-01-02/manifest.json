@@ -1,0 +1,49 @@
+{
+  "experiment": "tokenizer-comparison",
+  "runId": "2026-11-30T17-01-02",
+  "createdAt": "2026-11-30T17:01:02.200Z",
+  "git": {
+    "sha": "8be2048a345777b9982b1d9411909f8ed8516025",
+    "dirty": false
+  },
+  "dataset": {
+    "file": "data/raw/tinyshakespeare.txt",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "bytes": 1115394,
+    "split": {
+      "valFraction": 0.1,
+      "splitIndex": 1003856,
+      "trainBytes": 1003856,
+      "valBytes": 111538
+    }
+  },
+  "config": {
+    "vocabSizes": [2000, 4000, 8000],
+    "valFraction": 0.1,
+    "specialTokens": ["<|endoftext|>"],
+    "minFrequency": 2,
+    "rareThreshold": 5,
+    "model": {
+      "dModel": 128,
+      "nLayer": 4,
+      "dFF": 512,
+      "nCtx": 128
+    },
+    "batch": {
+      "batchSize": 16,
+      "seqLen": 128
+    },
+    "pattern": "GPT-2"
+  },
+  "probes": [
+    " kingdom",
+    " understanding",
+    " Romeo",
+    " thou art",
+    " wherefore",
+    " Northumberland",
+    " unfathomable",
+    " smartphone",
+    "ROMEO:\nWherefore art thou Romeo?"
+  ]
+}

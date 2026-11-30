@@ -1,0 +1,152 @@
+{
+  "trainSeconds": 1.9563217499999999,
+  "rows": [
+    {
+      "vocabSize": 2000,
+      "merges": 1743,
+      "train": {
+        "tokens": 348578,
+        "bytesPerToken": 2.8798604616470347,
+        "stepsPerEpoch": 170.2041015625
+      },
+      "val": {
+        "tokens": 43754,
+        "bytesPerToken": 2.5492069296521462
+      },
+      "learnedTokens": {
+        "unused": 102,
+        "rare": 37,
+        "total": 1743
+      },
+      "valTokensRareInTrain": 0.0022397952187228594,
+      "params": {
+        "embedding": 256000,
+        "total": 1065728,
+        "embeddingShare": 0.24021138601969733
+      },
+      "compute": {
+        "flopsPerToken": 7041024,
+        "gflopPerEpoch": 2454.346063872
+      },
+      "probes": {
+        " kingdom": [" king", "dom"],
+        " understanding": [" under", "st", "and", "ing"],
+        " Romeo": [" Romeo"],
+        " thou art": [" thou", " art"],
+        " wherefore": [" where", "fore"],
+        " Northumberland": [" Nor", "th", "umber", "land"],
+        " unfathomable": [" un", "f", "ath", "om", "able"],
+        " smartphone": [" sm", "art", "p", "h", "one"],
+        "ROMEO:\nWherefore art thou Romeo?": [
+          "ROMEO",
+          ":",
+          "\n",
+          "Where",
+          "fore",
+          " art",
+          " thou",
+          " Romeo",
+          "?"
+        ]
+      }
+    },
+    {
+      "vocabSize": 4000,
+      "merges": 3743,
+      "train": {
+        "tokens": 308665,
+        "bytesPerToken": 3.2522508220886723,
+        "stepsPerEpoch": 150.71533203125
+      },
+      "val": {
+        "tokens": 38540,
+        "bytesPerToken": 2.8940840685002596
+      },
+      "learnedTokens": {
+        "unused": 247,
+        "rare": 209,
+        "total": 3743
+      },
+      "valTokensRareInTrain": 0.012610275038920602,
+      "params": {
+        "embedding": 512000,
+        "total": 1321728,
+        "embeddingShare": 0.3873716831299632
+      },
+      "compute": {
+        "flopsPerToken": 8577024,
+        "gflopPerEpoch": 2647.42711296
+      },
+      "probes": {
+        " kingdom": [" kingdom"],
+        " understanding": [" understand", "ing"],
+        " Romeo": [" Romeo"],
+        " thou art": [" thou", " art"],
+        " wherefore": [" wherefore"],
+        " Northumberland": [" Northumberland"],
+        " unfathomable": [" unf", "ath", "om", "able"],
+        " smartphone": [" sm", "art", "p", "h", "one"],
+        "ROMEO:\nWherefore art thou Romeo?": [
+          "ROMEO",
+          ":",
+          "\n",
+          "Where",
+          "fore",
+          " art",
+          " thou",
+          " Romeo",
+          "?"
+        ]
+      }
+    },
+    {
+      "vocabSize": 8000,
+      "merges": 7743,
+      "train": {
+        "tokens": 284539,
+        "bytesPerToken": 3.5280084628117763,
+        "stepsPerEpoch": 138.93505859375
+      },
+      "val": {
+        "tokens": 35068,
+        "bytesPerToken": 3.180620508725904
+      },
+      "learnedTokens": {
+        "unused": 641,
+        "rare": 2206,
+        "total": 7743
+      },
+      "valTokensRareInTrain": 0.046994410858902706,
+      "params": {
+        "embedding": 1024000,
+        "total": 1833728,
+        "embeddingShare": 0.5584252408208851
+      },
+      "compute": {
+        "flopsPerToken": 11649024,
+        "gflopPerEpoch": 3314.601639936
+      },
+      "probes": {
+        " kingdom": [" kingdom"],
+        " understanding": [" understanding"],
+        " Romeo": [" Romeo"],
+        " thou art": [" thou", " art"],
+        " wherefore": [" wherefore"],
+        " Northumberland": [" Northumberland"],
+        " unfathomable": [" unf", "ath", "om", "able"],
+        " smartphone": [" sm", "art", "p", "h", "one"],
+        "ROMEO:\nWherefore art thou Romeo?": [
+          "ROMEO",
+          ":",
+          "\n",
+          "Where",
+          "fore",
+          " art",
+          " thou",
+          " Romeo",
+          "?"
+        ]
+      }
+    }
+  ]
+}
