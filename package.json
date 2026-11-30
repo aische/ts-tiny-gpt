@@ -17,7 +17,8 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test",
     "data:fetch": "tsx scripts/data-fetch.ts",
     "tok": "tsx scripts/tok.ts",
-    "exp:tokenizers": "tsx scripts/exp-tokenizer-compare.ts"
+    "exp:tokenizers": "tsx scripts/exp-tokenizer-compare.ts",
+    "bench": "tsx scripts/bench.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

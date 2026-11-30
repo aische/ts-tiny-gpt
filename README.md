@@ -8,7 +8,7 @@ The aim is understanding: build the smallest useful language model whose interna
 
 ## Status
 
-Early development. Phase 0 (foundations) is done; Phase 1 (tokenizer) is in progress.
+Early development. Phases 0 (foundations) and 1 (tokenizer) are done; Phase 2 (numerical engine) is in progress.
 
 ## Requirements
 
@@ -38,8 +38,9 @@ pnpm check      # typecheck + lint + tests
 | `pnpm tok decode --tok <json> <ids>`         | Turn token ids back into text                            |
 | `pnpm tok inspect --tok <json> [--file <f>]` | Summarize a tokenizer, optionally its use on a file      |
 | `pnpm exp:tokenizers`                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`) |
+| `pnpm bench kernels`                         | Measure matmul speed (GFLOP/s) on training-step shapes   |
 
-More commands (tokenizer training, data preparation, training, generation, experiments) arrive with later phases.
+More commands (data preparation, training, generation, interpretability) arrive with later phases.
 
 ## Roadmap
 
