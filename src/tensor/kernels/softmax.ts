@@ -55,3 +55,34 @@ function softmaxSpan(x: Data, out: Data, start: number, len: number): void {
   const inv = 1 / sum;
   for (let j = start; j < end; j++) out[j] = (out[j] as number) * inv;
 }
+
+/**
+ * Backward pass of softmax over rows: given p = softmax(s) and dp = ∂L/∂p,
+ *
+ *   ds_j = p_j · (dp_j − Σ_k dp_k · p_k)
+ *
+ * (from ∂p_k/∂s_j = p_k·(δ_kj − p_j)). Writes ds, or adds to it with
+ * `accumulate`. Also correct for causal softmax: masked entries have p = 0,
+ * so their gradient is 0.
+ */
+export function softmaxBackward(
+  p: Data,
+  dp: Data,
+  ds: Data,
+  rows: number,
+  cols: number,
+  accumulate = false,
+): void {
+  checkLength(p, rows * cols, 'p', 'softmaxBackward');
+  checkLength(dp, rows * cols, 'dp', 'softmaxBackward');
+  checkLength(ds, rows * cols, 'ds', 'softmaxBackward');
+  for (let r = 0; r < rows; r++) {
+    const row = r * cols;
+    let dot = 0;
+    for (let j = 0; j < cols; j++) dot += (dp[row + j] as number) * (p[row + j] as number);
+    for (let j = 0; j < cols; j++) {
+      const v = (p[row + j] as number) * ((dp[row + j] as number) - dot);
+      ds[row + j] = accumulate ? (ds[row + j] as number) + v : v;
+    }
+  }
+}
