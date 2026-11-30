@@ -14,7 +14,8 @@
     "typecheck": "tsc",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "check": "pnpm typecheck && pnpm lint && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "data:fetch": "tsx scripts/data-fetch.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

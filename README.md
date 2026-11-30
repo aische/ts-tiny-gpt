@@ -8,7 +8,7 @@ The aim is understanding: build the smallest useful language model whose interna
 
 ## Status
 
-Early development. Phase 0 (project scaffold) is in progress.
+Early development. Phase 0 (foundations) is in progress.
 
 ## Requirements
 
@@ -24,14 +24,15 @@ pnpm check      # typecheck + lint + tests
 
 ## Commands
 
-| Command           | What it does                         |
-| ----------------- | ------------------------------------ |
-| `pnpm test`       | Run the test suite once              |
-| `pnpm test:watch` | Run tests in watch mode              |
-| `pnpm typecheck`  | Type-check everything with `tsc`     |
-| `pnpm lint`       | Lint and check formatting with Biome |
-| `pnpm format`     | Format all files with Biome          |
-| `pnpm check`      | Typecheck, lint and test             |
+| Command           | What it does                             |
+| ----------------- | ---------------------------------------- |
+| `pnpm test`       | Run the test suite once                  |
+| `pnpm test:watch` | Run tests in watch mode                  |
+| `pnpm typecheck`  | Type-check everything with `tsc`         |
+| `pnpm lint`       | Lint and check formatting with Biome     |
+| `pnpm format`     | Format all files with Biome              |
+| `pnpm check`      | Typecheck, lint and test                 |
+| `pnpm data:fetch` | Download Tiny Shakespeare to `data/raw/` |
 
 More commands (tokenizer training, data preparation, training, generation, experiments) arrive with later phases.
 
