@@ -20,7 +20,8 @@
     "exp:tokenizers": "tsx scripts/exp-tokenizer-compare.ts",
     "bench": "tsx scripts/bench.ts",
     "demo:xor": "tsx scripts/demo-xor.ts",
-    "demo:bigram": "tsx scripts/demo-bigram.ts"
+    "demo:bigram": "tsx scripts/demo-bigram.ts",
+    "parity:export": "tsx scripts/export-parity.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
