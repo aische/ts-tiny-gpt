@@ -48,3 +48,11 @@ export function addBias(x: Data, bias: Data, out: Data, rows: number, cols: numb
     for (let c = 0; c < cols; c++) out[row + c] = (x[row + c] as number) + (bias[c] as number);
   }
 }
+
+/** out += a ⊙ b. The backward pass of an elementwise product uses this. */
+export function addProduct(a: Data, b: Data, out: Data): void {
+  checkLength(a, out.length, 'a', 'addProduct');
+  checkLength(b, out.length, 'b', 'addProduct');
+  for (let i = 0; i < out.length; i++)
+    out[i] = (out[i] as number) + (a[i] as number) * (b[i] as number);
+}
