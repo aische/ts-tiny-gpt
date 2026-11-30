@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# large or generated data (see .notes/decisions.md D-14)
+data/
+checkpoints/
+runs/
+
+# build output
+web/dist/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store

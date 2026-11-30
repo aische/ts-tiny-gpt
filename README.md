@@ -1,0 +1,73 @@
+# TinyGPT Research Lab
+
+A small GPT-style language model (~1.8M parameters) built from first principles in TypeScript. The tokenizer, tensors, autograd, Transformer, training loop and interpretability tools are all written from scratch, with no ML framework in the core.
+
+The aim is understanding: build the smallest useful language model whose internal workings can be inspected and experimentally manipulated.
+
+**Build it. Train it. Open it up. Understand what it learned.**
+
+## Status
+
+Early development. Phase 0 (project scaffold) is in progress.
+
+## Requirements
+
+- Node.js ≥ 24
+- pnpm (version pinned in `package.json` → `packageManager`)
+
+## Getting started
+
+```sh
+pnpm install
+pnpm check      # typecheck + lint + tests
+```
+
+## Commands
+
+| Command           | What it does                         |
+| ----------------- | ------------------------------------ |
+| `pnpm test`       | Run the test suite once              |
+| `pnpm test:watch` | Run tests in watch mode              |
+| `pnpm typecheck`  | Type-check everything with `tsc`     |
+| `pnpm lint`       | Lint and check formatting with Biome |
+| `pnpm format`     | Format all files with Biome          |
+| `pnpm check`      | Typecheck, lint and test             |
+
+More commands (tokenizer training, data preparation, training, generation, experiments) arrive with later phases.
+
+## Roadmap
+
+| Phase | Theme                                                                  |
+| ----- | ---------------------------------------------------------------------- |
+| 0     | Foundations: scaffold, utilities, data download                        |
+| 1     | Byte-level BPE tokenizer                                               |
+| 2     | Numerical engine: tensors, kernels, autograd, AdamW                    |
+| 3     | Transformer components: embeddings, attention, MLP, LayerNorm          |
+| 4     | GPT model: full forward pass, safetensors weights, benchmarks          |
+| 5     | Training: datasets, batching, trainer, checkpoints                     |
+| 6     | Inference: sampling and text generation                                |
+| 7     | Activation explorer: browser UI for activations, attention and neurons |
+| 8     | Interpretability experiments: similarity, ablation, steering           |
+| 9     | Advanced research: sparse autoencoders, faster backends, scaling       |
+
+## Layout
+
+```
+src/           model core (runs in Node and the browser)
+  node/        Node-only adapters (file system, worker threads)
+scripts/       command-line entry points, run with tsx
+tests/         Vitest tests, mirroring src/
+experiments/   recorded experiment results (small JSON files)
+data/          datasets (gitignored)
+checkpoints/   model checkpoints (gitignored)
+runs/          training metrics (gitignored)
+```
+
+Everything in `src/` except `src/node/` must stay browser-compatible: no `node:*` imports. The linter enforces this.
+
+## References
+
+- Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017)
+- Sennrich et al., [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909) (2016)
+- Andrej Karpathy, [Let's build GPT from scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) and [nanoGPT](https://github.com/karpathy/nanoGPT)
+- Anthropic, [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features/index.html) (2023)
