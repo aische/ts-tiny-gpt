@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!.notes"]
+    "includes": ["**", "!.notes", "!experiments"]
   },
   "formatter": {
     "indentStyle": "space",
