@@ -24,19 +24,20 @@ pnpm check      # typecheck + lint + tests
 
 ## Commands
 
-| Command                                      | What it does                                        |
-| -------------------------------------------- | --------------------------------------------------- |
-| `pnpm test`                                  | Run the test suite once                             |
-| `pnpm test:watch`                            | Run tests in watch mode                             |
-| `pnpm typecheck`                             | Type-check everything with `tsc`                    |
-| `pnpm lint`                                  | Lint and check formatting with Biome                |
-| `pnpm format`                                | Format all files with Biome                         |
-| `pnpm check`                                 | Typecheck, lint and test                            |
-| `pnpm data:fetch`                            | Download Tiny Shakespeare to `data/raw/`            |
-| `pnpm tok train --input <file> --vocab <n>`  | Train a BPE tokenizer (saved to `data/tokenizers/`) |
-| `pnpm tok encode --tok <json> <text>`        | Show how text is split into tokens                  |
-| `pnpm tok decode --tok <json> <ids>`         | Turn token ids back into text                       |
-| `pnpm tok inspect --tok <json> [--file <f>]` | Summarize a tokenizer, optionally its use on a file |
+| Command                                      | What it does                                             |
+| -------------------------------------------- | -------------------------------------------------------- |
+| `pnpm test`                                  | Run the test suite once                                  |
+| `pnpm test:watch`                            | Run tests in watch mode                                  |
+| `pnpm typecheck`                             | Type-check everything with `tsc`                         |
+| `pnpm lint`                                  | Lint and check formatting with Biome                     |
+| `pnpm format`                                | Format all files with Biome                              |
+| `pnpm check`                                 | Typecheck, lint and test                                 |
+| `pnpm data:fetch`                            | Download Tiny Shakespeare to `data/raw/`                 |
+| `pnpm tok train --input <file> --vocab <n>`  | Train a BPE tokenizer (saved to `data/tokenizers/`)      |
+| `pnpm tok encode --tok <json> <text>`        | Show how text is split into tokens                       |
+| `pnpm tok decode --tok <json> <ids>`         | Turn token ids back into text                            |
+| `pnpm tok inspect --tok <json> [--file <f>]` | Summarize a tokenizer, optionally its use on a file      |
+| `pnpm exp:tokenizers`                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`) |
 
 More commands (tokenizer training, data preparation, training, generation, experiments) arrive with later phases.
 
