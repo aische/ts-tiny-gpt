@@ -39,6 +39,7 @@ pnpm check      # typecheck + lint + tests
 | `pnpm tok inspect --tok <json> [--file <f>]` | Summarize a tokenizer, optionally its use on a file                 |
 | `pnpm exp:tokenizers`                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`)            |
 | `pnpm bench kernels`                         | Measure matmul speed (GFLOP/s) on training-step shapes              |
+| `pnpm bench model`                           | Time full training steps of the spec model                          |
 | `pnpm demo:xor`                              | A small MLP learns XOR (Phase 2 milestone)                          |
 | `pnpm demo:bigram`                           | A neural bigram language model on Tiny Shakespeare                  |
 | `pnpm parity:export`                         | Export a model for the PyTorch parity check (see `tools/README.md`) |

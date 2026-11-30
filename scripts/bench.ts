@@ -2,10 +2,18 @@
  * Benchmarks.
  *
  *   pnpm bench kernels    matmul throughput (GFLOP/s) on the shapes of one training step
- *
- * Issue 405 adds whole-model benchmarks.
+ *   pnpm bench model [--batch 1,8,16] [--vocab 2000,4000,8000] [--iters 2]
+ *                         full training steps at T = 128: forward, backward, optimizer
  */
+import { parseArgs } from 'node:util';
+import { backward } from '../src/autograd/graph';
+import { DEFAULT_CONFIG, estimateFlops, estimateMemory, withVocab } from '../src/model/config';
+import { GPT } from '../src/model/gpt';
+import { defaultParamGroups } from '../src/nn/module';
+import { AdamW } from '../src/optim/adamw';
+import { clipGradNorm } from '../src/optim/clip';
 import { matmul, matmulABt, matmulAtB } from '../src/tensor/kernels/matmul';
+import type { Tensor } from '../src/tensor/tensor';
 import { bench } from '../src/util/bench';
 import { Rng } from '../src/util/rng';
 
@@ -68,10 +76,88 @@ function benchKernels() {
   }
 }
 
-const command = process.argv[2];
+const MiB = 2 ** 20;
+const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] as number;
+
+/** Time full training steps of the spec model (T = 128) for each batch size and vocabulary. */
+function benchModel(args: string[]) {
+  const { values } = parseArgs({
+    args,
+    options: {
+      batch: { type: 'string', default: '1,8,16' },
+      vocab: { type: 'string', default: '2000,4000,8000' },
+      iters: { type: 'string', default: '2' },
+    },
+  });
+  const batches = values.batch.split(',').map(Number);
+  const vocabs = values.vocab.split(',').map(Number);
+  const iters = Number(values.iters);
+  const T = DEFAULT_CONFIG.nCtx;
+  console.log(
+    `training steps of the spec model, T = ${T}, f32, single thread, median of ${iters} after 1 warm-up\n`,
+  );
+  console.log(
+    ['vocab', 'B', 'forward', 'backward', 'optim', 'step', 'GFLOP/s', 'tok/s', 'RSS', 'estimate']
+      .map((h, i) => (i < 2 ? h.padEnd(7) : h.padStart(10)))
+      .join(''),
+  );
+
+  for (const V of vocabs) {
+    const config = withVocab(DEFAULT_CONFIG, V);
+    const model = new GPT(config, { seed: 'bench' });
+    const opt = new AdamW(defaultParamGroups(model, 0.1), { lr: 3e-4 });
+    for (const B of batches) {
+      const rng = new Rng(`bench-${V}-${B}`);
+      const ids = Int32Array.from({ length: B * T }, () => rng.int(V));
+      const targets = Int32Array.from({ length: B * T }, () => rng.int(V));
+      const times = { forward: [] as number[], backward: [] as number[], optim: [] as number[] };
+      let peakRss = 0;
+      for (let i = 0; i <= iters; i++) {
+        const t0 = performance.now();
+        const { loss } = model.forward(ids, { B, T, targets });
+        const t1 = performance.now();
+        peakRss = Math.max(peakRss, process.memoryUsage().rss); // activations are alive now
+        backward(loss as Tensor);
+        const t2 = performance.now();
+        clipGradNorm(model.parameters(), 1);
+        opt.step();
+        opt.zeroGrad();
+        const t3 = performance.now();
+        if (i === 0) continue; // warm-up
+        times.forward.push(t1 - t0);
+        times.backward.push(t2 - t1);
+        times.optim.push(t3 - t2);
+      }
+      const f = median(times.forward);
+      const b = median(times.backward);
+      const o = median(times.optim);
+      const step = f + b + o;
+      const gflops = estimateFlops(config, B, T).trainingStep / (step / 1000) / 1e9;
+      const cells = [
+        `${(f / 1000).toFixed(2)} s`,
+        `${(b / 1000).toFixed(2)} s`,
+        `${(o / 1000).toFixed(2)} s`,
+        `${(step / 1000).toFixed(2)} s`,
+        gflops.toFixed(2),
+        Math.round((B * T) / (step / 1000)).toLocaleString('en'),
+        `${Math.round(peakRss / MiB)} MiB`,
+        `${Math.round(estimateMemory(config, B, T).total / MiB)} MiB`,
+      ];
+      console.log(
+        `${String(V).padEnd(7)}${String(B).padEnd(7)}${cells.map((c) => c.padStart(10)).join('')}`,
+      );
+    }
+  }
+}
+
+const [command, ...rest] = process.argv.slice(2);
 if (command === 'kernels') {
   benchKernels();
+} else if (command === 'model') {
+  benchModel(rest);
 } else {
-  console.error('Usage: pnpm bench kernels');
+  console.error(
+    'Usage: pnpm bench kernels | pnpm bench model [--batch 1,8,16] [--vocab 2000,4000,8000] [--iters 2]',
+  );
   process.exitCode = 1;
 }
