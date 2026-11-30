@@ -15,6 +15,7 @@
  */
 import type { Tensor } from '../tensor/tensor';
 import { fmtShape } from '../util/shape';
+import { HookManager } from './hooks';
 
 export interface ParamOptions {
   /**
@@ -48,12 +49,34 @@ export function decays(param: Tensor): boolean {
 
 export abstract class Module {
   private _path = '';
+  private _hooks = new HookManager();
   private readonly params = new Map<string, Tensor>();
   private readonly children = new Map<string, Module>();
 
   /** Dotted path of this module inside the outermost module ('' for the top level). */
   get path(): string {
     return this._path;
+  }
+
+  /**
+   * The hooks of the whole model this module belongs to. The outermost module
+   * owns the manager; registering a child shares it with the child.
+   */
+  get hooks(): HookManager {
+    return this._hooks;
+  }
+
+  /**
+   * Pass an activation through the hook site `site` (named by this module's
+   * path, e.g. "blocks.0.attn.hook_q"). Returns the activation, or a hook's
+   * replacement.
+   */
+  protected hook(site: string, activation: Tensor, layer?: number): Tensor {
+    if (this._hooks.size === 0) return activation;
+    return this._hooks.run(activation, {
+      name: join(this._path, site),
+      ...(layer !== undefined ? { layer } : {}),
+    });
   }
 
   /** Register a parameter: it will require gradients and be named by its path. */
@@ -70,7 +93,7 @@ export abstract class Module {
   protected registerModule<M extends Module>(name: string, module: M): M {
     this.checkName(name);
     this.children.set(name, module);
-    module.setPath(join(this._path, name));
+    module.setContext(join(this._path, name), this._hooks);
     return module;
   }
 
@@ -83,10 +106,12 @@ export abstract class Module {
     }
   }
 
-  private setPath(path: string): void {
+  /** Set this module's path and hook manager, and push both down to all descendants. */
+  private setContext(path: string, hooks: HookManager): void {
     this._path = path;
+    this._hooks = hooks;
     for (const [name, t] of this.params) t.name = join(path, name);
-    for (const [name, child] of this.children) child.setPath(join(path, name));
+    for (const [name, child] of this.children) child.setContext(join(path, name), hooks);
   }
 
   /** All parameters with their dotted names relative to this module, in registration order. */
