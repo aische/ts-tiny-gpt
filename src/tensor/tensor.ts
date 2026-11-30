@@ -23,6 +23,19 @@ export type Data = Float32Array | Float64Array;
 /** A number, or arbitrarily nested arrays of numbers, e.g. [[1, 2], [3, 4]]. */
 export type NestedArray = number | readonly NestedArray[];
 
+/**
+ * How a tensor was computed, recorded by autograd (src/autograd/graph.ts).
+ * `backward` receives the gradient of the loss with respect to this tensor
+ * and adds the gradients for `inputs` into their `.grad`.
+ */
+export interface GradFn {
+  op: string;
+  inputs: readonly Tensor[];
+  backward: (grad: Tensor) => void;
+  /** Set once backward() has released this node (inputs dropped). */
+  freed?: true;
+}
+
 export interface TensorOptions {
   requiresGrad?: boolean;
   /** Optional label, e.g. a parameter name like "blocks.0.attn.w_qkv". */
@@ -42,6 +55,8 @@ export class Tensor {
   requiresGrad: boolean;
   /** Accumulated gradient, same shape as this tensor; null until backward runs. */
   grad: Tensor | null = null;
+  /** The op that produced this tensor, or null for a leaf (inputs, parameters, constants). */
+  gradFn: GradFn | null = null;
   name: string | undefined;
 
   /** Wraps `data` without copying. Use the factory functions below to create tensors. */
