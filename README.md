@@ -8,7 +8,7 @@ The aim is understanding: build the smallest useful language model whose interna
 
 ## Status
 
-Early development. Phases 0–2 are done: foundations, a BPE tokenizer, and a from-scratch numerical engine (tensors, kernels, autograd, AdamW) that trains small models. Next: the Transformer components (Phase 3).
+Early development. Phases 0–3 are done: foundations, a BPE tokenizer, a from-scratch numerical engine (tensors, kernels, autograd, AdamW), and the Transformer components (embeddings, causal multi-head attention, MLP, LayerNorm, blocks) with named parameters and interpretability hooks. Next: the full GPT model (Phase 4).
 
 ## Requirements
 
