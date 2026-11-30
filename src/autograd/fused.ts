@@ -104,52 +104,72 @@ export function softmaxCrossEntropy(
 }
 
 /**
- * Causal scaled dot-product attention for all heads at once.
- * q, k, v: [B, H, T, D] → output [B, H, T, D].
+ * Causal scaled dot-product attention, as two differentiable steps so the
+ * attention pattern P can be observed or replaced between them (hook_pattern):
  *
- * Forward:
- *   S = q·kᵀ / √D            scores: how much each position matches each other one
- *   P = causalSoftmax(S)     row i: attention weights over positions 0..i
- *   O = P·v                  each position's output: weighted average of values
+ *   P = attentionPattern(q, k) = causalSoftmax(q·kᵀ / √D)
+ *   O = attend(P, v)           = P·v
  *
- * Backward, given dO:
- *   dv = Pᵀ·dO
- *   dP = dO·vᵀ
- *   dS = P ⊙ (dP − rowsum(dP ⊙ P))    softmax backward; masked entries stay 0
- *   dq = dS·k / √D
- *   dk = dSᵀ·q / √D
+ * Shapes: q, k, v [B, H, T, D]; P [B, H, T, T]; O [B, H, T, D].
  *
- * Keeps P (B·H·T·T values) for the backward pass.
- * Not yet supported: replacing P through a hook (issue 304), which must also
- * change what backward uses.
+ * Backward, given dO (split across the two ops):
+ *   attend:            dv = Pᵀ·dO,  dP = dO·vᵀ
+ *   attentionPattern:  dS = P ⊙ (dP − rowsum(dP ⊙ P))   (softmax backward; masked entries stay 0)
+ *                      dq = dS·k / √D,  dk = dSᵀ·q / √D
+ *
+ * If a hook replaces P, autograd gets the backward right by itself: v's
+ * gradient uses the P that was applied, and q, k only receive gradient if
+ * the replacement was computed from the original P.
  */
 export function causalAttention(q: Tensor, k: Tensor, v: Tensor): Tensor {
-  if (q.ndim !== 4 || !shapeEq(q.shape, k.shape) || !shapeEq(q.shape, v.shape)) {
+  return attend(attentionPattern(q, k), v);
+}
+
+function checkHeads(op: string, ...ts: Tensor[]): [number, number, number, number] {
+  const [first] = ts as [Tensor];
+  if (first.ndim !== 4 || ts.some((t) => !shapeEq(t.shape, first.shape))) {
     throw new RangeError(
-      `causalAttention: q, k, v must share a [B, H, T, D] shape, got ${fmtShape(q.shape)}, ${fmtShape(k.shape)}, ${fmtShape(v.shape)}`,
+      `${op}: inputs must share a [B, H, T, D] shape, got ${ts.map((t) => fmtShape(t.shape)).join(', ')}`,
     );
   }
-  if (k.dtype !== q.dtype || v.dtype !== q.dtype)
-    throw new TypeError('causalAttention: mixed dtypes');
-  const [B, H, T, D] = q.shape as [number, number, number, number];
+  if (ts.some((t) => t.dtype !== first.dtype)) throw new TypeError(`${op}: mixed dtypes`);
+  return first.shape as [number, number, number, number];
+}
+
+/** P = causalSoftmax(q·kᵀ / √D): attention weights [B, H, T, T]; row i covers positions 0..i. */
+export function attentionPattern(q: Tensor, k: Tensor): Tensor {
+  const [B, H, T, D] = checkHeads('attentionPattern', q, k);
   const BH = B * H;
   const invSqrtD = 1 / Math.sqrt(D);
+  const P = new Tensor(allocate(q.dtype, BH * T * T), [B, H, T, T]);
+  batchedMatmulABt(q.data, k.data, P.data, BH, T, D, T); // S = q·kᵀ
+  scaleKernel(P.data, invSqrtD, P.data);
+  causalSoftmax(P.data, P.data, T); // P = causalSoftmax(S / √D), in place
 
-  const P = allocate(q.dtype, BH * T * T);
-  batchedMatmulABt(q.data, k.data, P, BH, T, D, T); // S = q·kᵀ
-  scaleKernel(P, invSqrtD, P);
-  causalSoftmax(P, P, T); // P = causalSoftmax(S / √D), in place
-  const out = new Tensor(allocate(q.dtype, numel(q.shape)), q.shape);
-  batchedMatmul(P, v.data, out.data, BH, T, T, D); // O = P·v
-
-  return record(out, 'causalAttention', [q, k, v], (g) => {
-    if (v.requiresGrad) batchedMatmulAtB(P, g.data, gradOf(v).data, BH, T, T, D, true); // dv += Pᵀ·dO
-    if (!q.requiresGrad && !k.requiresGrad) return;
+  return record(P, 'attentionPattern', [q, k], (dP) => {
     const dS = allocate(q.dtype, BH * T * T);
-    batchedMatmulABt(g.data, v.data, dS, BH, T, D, T); // dP = dO·vᵀ
-    softmaxBackward(P, dS, dS, BH * T, T); // dS, in place
+    softmaxBackward(P.data, dP.data, dS, BH * T, T);
     scaleKernel(dS, invSqrtD, dS);
     if (q.requiresGrad) batchedMatmul(dS, k.data, gradOf(q).data, BH, T, T, D, true); // dq += dS·k/√D
     if (k.requiresGrad) batchedMatmulAtB(dS, q.data, gradOf(k).data, BH, T, T, D, true); // dk += dSᵀ·q/√D
+  });
+}
+
+/** O = P·v: each position's output is the attention-weighted average of the values. */
+export function attend(P: Tensor, v: Tensor): Tensor {
+  const [B, H, T, D] = v.shape as [number, number, number, number];
+  if (v.ndim !== 4 || !shapeEq(P.shape, [B, H, T, T])) {
+    throw new RangeError(
+      `attend: P ${fmtShape(P.shape)} and v ${fmtShape(v.shape)} need shapes [B, H, T, T] and [B, H, T, D]`,
+    );
+  }
+  if (P.dtype !== v.dtype) throw new TypeError('attend: mixed dtypes');
+  const BH = B * H;
+  const out = new Tensor(allocate(v.dtype, numel(v.shape)), v.shape);
+  batchedMatmul(P.data, v.data, out.data, BH, T, T, D);
+
+  return record(out, 'attend', [P, v], (dO) => {
+    if (v.requiresGrad) batchedMatmulAtB(P.data, dO.data, gradOf(v).data, BH, T, T, D, true); // dv += Pᵀ·dO
+    if (P.requiresGrad) batchedMatmulABt(dO.data, v.data, gradOf(P).data, BH, T, D, T, true); // dP += dO·vᵀ
   });
 }

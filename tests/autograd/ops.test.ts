@@ -13,6 +13,7 @@ import {
   permute,
   reshape,
   scale,
+  sliceLast,
   splitHeads,
   sum,
   transpose,
@@ -60,6 +61,11 @@ describe('gradcheck of every primitive op (f64)', () => {
     gradcheck((a) => transpose(a, 0, 2), [r64(2, 3, 4)]);
     gradcheck((a) => splitHeads(a, 2), [r64(2, 3, 8)]);
     gradcheck((a) => mergeHeads(a), [r64(2, 2, 3, 4)]);
+  });
+
+  it('sliceLast', () => {
+    gradcheck((a) => sliceLast(a, 1, 3), [r64(4, 5)]);
+    gradcheck((a) => sliceLast(a, 0, 2), [r64(2, 3, 6)]);
   });
 
   it('gelu, sum, mean', () => {
@@ -226,6 +232,19 @@ describe('forward values', () => {
     expect(embedding(W, [1, 1, 0, 2], [2, 2]).shape).toEqual([2, 2, 2]);
     expect(() => embedding(W, [3])).toThrow(/id 3 at position 0 is outside 0..2/);
     expect(() => embedding(W, [0, 1], [3])).toThrow(/don't match/);
+  });
+
+  it('sliceLast copies a range of the last dimension and checks it', () => {
+    const x = fromArray([
+      [1, 2, 3, 4],
+      [5, 6, 7, 8],
+    ]);
+    expect(sliceLast(x, 1, 3).toArray()).toEqual([
+      [2, 3],
+      [6, 7],
+    ]);
+    expect(() => sliceLast(x, 2, 2)).toThrow(/not a valid range/);
+    expect(() => sliceLast(x, 0, 5)).toThrow(/not a valid range/);
   });
 
   it('sum and mean give scalars', () => {

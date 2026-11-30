@@ -12,6 +12,12 @@
  *   numeric  = (L(x + ε) − L(x − ε)) / 2ε      (central difference, error O(ε²))
  *   analytic = what backward produced
  * Inputs must be f64: in f32 the rounding noise of L(x ± ε) swamps the difference.
+ *
+ * Rounding noise also sets a floor on what can be checked: L is a sum of terms
+ * of total size Σ|out ⊙ R|, each evaluation of L is off by roughly that times
+ * the machine epsilon, and dividing by 2ε amplifies it. The absolute tolerance
+ * is therefore at least Σ|out ⊙ R| · ε_machine / ε. Without that floor, a model
+ * with large outputs fails on elements whose true gradient is tiny.
  */
 import { randn, type Tensor } from '../tensor/tensor';
 import { Rng } from '../util/rng';
@@ -20,7 +26,9 @@ import { backward, noGrad } from './graph';
 export interface GradcheckOptions {
   /** Finite-difference step. Default 1e-6. */
   eps?: number;
-  /** Pass if |analytic − numeric| ≤ atol + rtol·max(|analytic|, |numeric|). */
+  /**
+   * Pass if |analytic − numeric| ≤ max(atol, noise floor) + rtol·max(|analytic|, |numeric|).
+   */
   atol?: number;
   rtol?: number;
   /** Check at most this many elements per input, chosen at random (default 256). */
@@ -34,6 +42,8 @@ export interface GradcheckResult {
   checked: number;
   /** Largest |analytic − numeric| over all compared elements. */
   maxAbsError: number;
+  /** Estimated rounding noise of the numeric gradient (see the file comment). */
+  noiseFloor: number;
 }
 
 export class GradcheckError extends Error {
@@ -73,6 +83,11 @@ export function gradcheck(
   if (!out.requiresGrad)
     throw new GradcheckError('gradcheck: the output does not depend on the inputs');
   const R = randn(out.shape, rng.fork('projection'), { dtype: 'f64' });
+  let magnitude = 0;
+  for (let i = 0; i < out.numel; i++)
+    magnitude += Math.abs((out.data[i] as number) * (R.data[i] as number));
+  const noiseFloor = (magnitude * Number.EPSILON) / eps;
+  const absTol = Math.max(atol, noiseFloor);
   backward(out, { grad: R });
   const analytic = inputs.map((t) => t.grad?.data.slice() ?? new Float64Array(t.numel));
 
@@ -104,16 +119,16 @@ export function gradcheck(
       const error = Math.abs(a - numeric);
       maxAbsError = Math.max(maxAbsError, error);
       checked++;
-      if (!(error <= atol + rtol * Math.max(Math.abs(a), Math.abs(numeric)))) {
+      if (!(error <= absTol + rtol * Math.max(Math.abs(a), Math.abs(numeric)))) {
         const name = t.name ? ` "${t.name}"` : '';
         throw new GradcheckError(
           `gradcheck failed for input ${k}${name} [${t.shape.join(', ')}] at element [${unravel(i, t.shape).join(', ')}]: ` +
-            `analytic ${a}, numeric ${numeric}, difference ${error}`,
+            `analytic ${a}, numeric ${numeric}, difference ${error} (rounding noise floor ${noiseFloor.toExponential(1)})`,
         );
       }
     }
   });
-  return { checked, maxAbsError };
+  return { checked, maxAbsError, noiseFloor };
 }
 
 /** Flat row-major index → multi-dimensional index. */

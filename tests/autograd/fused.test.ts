@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { causalAttention, layerNorm, softmaxCrossEntropy } from '../../src/autograd/fused';
+import {
+  attend,
+  attentionPattern,
+  causalAttention,
+  layerNorm,
+  softmaxCrossEntropy,
+} from '../../src/autograd/fused';
 import { gradcheck } from '../../src/autograd/gradcheck';
 import { backward } from '../../src/autograd/graph';
 import { fromArray, ones, randn, type Tensor, zeros } from '../../src/tensor/tensor';
@@ -129,6 +135,11 @@ describe('causalAttention', () => {
   it('passes gradcheck for q, k and v', () => {
     gradcheck(causalAttention, [r64(2, 2, 4, 3), r64(2, 2, 4, 3), r64(2, 2, 4, 3)]);
     gradcheck(causalAttention, [r64(1, 1, 6, 2), r64(1, 1, 6, 2), r64(1, 1, 6, 2)]);
+  });
+
+  it('its two steps, attentionPattern and attend, each pass gradcheck', () => {
+    gradcheck(attentionPattern, [r64(2, 2, 4, 3), r64(2, 2, 4, 3)]);
+    gradcheck(attend, [r64(2, 2, 4, 4), r64(2, 2, 4, 3)]);
   });
 
   it('matches a naive loop implementation', () => {

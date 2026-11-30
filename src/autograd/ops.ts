@@ -12,6 +12,7 @@
  *   matmul(a, b)       a·b                    ga += g·bᵀ;  gb += aᵀ·g
  *   matmulT(a, b)      a·bᵀ                   ga += g·b;   gb += gᵀ·a
  *   reshape(a, shape)  same data, new shape   ga += g (reshaped back)
+ *   sliceLast(a, s, e) a[..., s:e] (copy)      ga[..., s:e] += g
  *   permute(a, perm)   reorder dimensions     ga += g permuted back
  *   gelu(a)            gelu(a)                ga += g ⊙ gelu'(a)
  *   embedding(W, ids)  rows W[ids]            gW[ids[i]] += g[i]
@@ -179,6 +180,35 @@ export function reshape(a: Tensor, shape: readonly number[]): Tensor {
   const out = new Tensor(a.data, newShape);
   return record(out, 'reshape', [a], (g) => {
     axpy(1, g.data, gradOf(a).data);
+  });
+}
+
+/**
+ * Columns start..end-1 of the last dimension: a[..., start:end] (a copy).
+ * Attention uses it to split the fused q|k|v projection into its three parts.
+ */
+export function sliceLast(a: Tensor, start: number, end: number): Tensor {
+  const C = lastDim('sliceLast', a);
+  if (
+    !(Number.isInteger(start) && Number.isInteger(end) && 0 <= start && start < end && end <= C)
+  ) {
+    throw new RangeError(
+      `sliceLast: [${start}, ${end}) is not a valid range of the last dimension (${C})`,
+    );
+  }
+  const width = end - start;
+  const rows = a.numel / C;
+  const out = output([...a.shape.slice(0, -1), width], a);
+  for (let r = 0; r < rows; r++)
+    out.data.set(a.data.subarray(r * C + start, r * C + end), r * width);
+  return record(out, 'sliceLast', [a], (g) => {
+    const ga = gradOf(a).data;
+    for (let r = 0; r < rows; r++) {
+      for (let j = 0; j < width; j++) {
+        const i = r * C + start + j;
+        ga[i] = (ga[i] as number) + (g.data[r * width + j] as number);
+      }
+    }
   });
 }
 
