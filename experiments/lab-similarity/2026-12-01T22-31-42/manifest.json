@@ -1,0 +1,57 @@
+{
+  "format": "tinygpt-experiment",
+  "version": 1,
+  "experiment": "lab-similarity",
+  "runId": "2026-12-01T22-31-42",
+  "createdAt": "2026-12-01T22:31:42.933Z",
+  "git": {
+    "sha": "a2b4577a21fd73f7fb482c82150ee64b5f023fbd",
+    "dirty": true
+  },
+  "command": "Experiment Lab (pnpm lab): lab-similarity",
+  "checkpoint": {
+    "path": "checkpoints/shakespeare-baseline/step-002250",
+    "step": 2250,
+    "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38"
+  },
+  "dataset": {
+    "dir": "data/prepared/tinyshakespeare-4k",
+    "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4"
+  },
+  "config": {
+    "pairs": [
+      [
+        "king",
+        "queen"
+      ],
+      [
+        "father",
+        "mother"
+      ],
+      [
+        "day",
+        "night"
+      ],
+      [
+        "queen",
+        "sword"
+      ]
+    ],
+    "contexts": [
+      "I saw the {w} today.",
+      "O, the {w}!",
+      "What is the {w}?"
+    ],
+    "baselineWordCount": 100,
+    "randomPairs": 200,
+    "seed": "lab-similarity",
+    "neighbours": [
+      "king",
+      "love"
+    ]
+  },
+  "environment": {
+    "runtime": "browser",
+    "engine": "Chrome 158"
+  }
+}

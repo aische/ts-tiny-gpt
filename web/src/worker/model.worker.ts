@@ -11,7 +11,11 @@ interface WorkerScope {
   postMessage(message: WorkerMessage, transfer?: Transferable[]): void;
 }
 const scope = self as unknown as WorkerScope;
-const service = new ModelService();
+const service = new ModelService(async (dataset, file) => {
+  const response = await fetch(`/api/data/${dataset}/${file}`);
+  if (!response.ok) throw new Error(`${dataset}/${file}: HTTP ${response.status}`);
+  return response.arrayBuffer();
+});
 
 async function fetchFile(base: string, file: string, as: 'text' | 'bytes') {
   const response = await fetch(`/api/checkpoints/${base}/${file}`);
@@ -49,6 +53,12 @@ async function handle(
       return { result: service.conceptScore(...request.args), transfer: [] };
     case 'headSummaries':
       return { result: service.headSummaries(...request.args), transfer: [] };
+    case 'ablationProbe':
+      return { result: await service.ablationProbe(...request.args), transfer: [] };
+    case 'steeringProbe':
+      return { result: service.steeringProbe(...request.args), transfer: [] };
+    case 'similarityProbe':
+      return { result: await service.similarityProbe(...request.args), transfer: [] };
     case 'weightStats':
       return { result: service.weightStats(...request.args), transfer: [] };
     case 'record': {

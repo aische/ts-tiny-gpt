@@ -6,7 +6,6 @@
  * the record, and can rerun a record from its manifest and compare the
  * results with the stored ones.
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile, rename } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
@@ -18,7 +17,7 @@ import {
   EXPERIMENT_FORMAT,
   EXPERIMENT_VERSION,
   type ExperimentManifest,
-  runIdFor,
+  isRoundingDifference,
   toJson,
   validateManifest,
 } from '../../interp/experiment';
@@ -30,6 +29,7 @@ import { loadCheckpoint } from '../fs-checkpoint';
 import { type LoadedDataset, loadDataset, sha256 } from '../fs-dataset';
 import { writeFileAtomic } from '../fs-io';
 import { createWorkerBackend } from '../matmul-workers';
+import { buildManifest, NODE_ENVIRONMENT } from './manifest';
 
 export interface ExperimentContext {
   root: string;
@@ -177,14 +177,6 @@ export async function prepareContext(
   return ctx;
 }
 
-function git(root: string, ...args: string[]): string | null {
-  try {
-    return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
-  } catch {
-    return null;
-  }
-}
-
 /** Run with the worker backend when a model is involved (results are bit-identical to one thread). */
 async function withBackend<T>(useWorkers: boolean, fn: () => Promise<T>): Promise<T> {
   if (!useWorkers) return fn();
@@ -209,22 +201,15 @@ export async function runExperiment<C extends Record<string, unknown>>(
   const output = await withBackend(runner.useWorkers ?? runner.needs.checkpoint, () =>
     runner.run(ctx, config),
   );
-  const manifest: ExperimentManifest = {
-    format: EXPERIMENT_FORMAT,
-    version: EXPERIMENT_VERSION,
+  const manifest = buildManifest(root, {
     experiment: runner.name,
-    runId: runIdFor(createdAt),
-    createdAt: createdAt.toISOString(),
-    git: {
-      sha: git(root, 'rev-parse', 'HEAD'),
-      dirty: (git(root, 'status', '--porcelain', '--untracked-files=no') ?? '') !== '',
-    },
+    createdAt,
     command,
     ...(ctx.checkpoint ? { checkpoint: ctx.checkpoint.ref } : {}),
     ...(ctx.dataset ? { dataset: ctx.dataset.ref } : ctx.raw ? { dataset: ctx.raw.ref } : {}),
     config,
     ...(output.inputs ? { inputs: output.inputs } : {}),
-  };
+  });
   return { manifest, output };
 }
 
@@ -246,6 +231,14 @@ export async function writeRecord(
 export interface RerunOutcome {
   manifest: ExperimentManifest;
   differences: Difference[];
+  /**
+   * The record was computed by another JavaScript engine (e.g. in a browser)
+   * and every difference is a number agreeing to 12 significant digits: the
+   * engines round some Math functions differently. Counts as a match.
+   */
+  roundingOnly: boolean;
+  /** The engine that made the record (if recorded) and the one that reran it. */
+  engines: { recorded: string | null; rerun: string };
   /** Files compared byte for byte, and whether each matched. */
   files: { name: string; identical: boolean }[];
   output: RunOutput;
@@ -287,7 +280,18 @@ export async function rerunRecord(
     const bytes = typeof fresh === 'string' ? new TextEncoder().encode(fresh) : fresh;
     files.push({ name, identical: sha256(await readFile(path)) === sha256(bytes) });
   }
-  return { manifest, differences, files, output };
+  const recorded = manifest.environment?.engine ?? null;
+  const otherEngine = recorded !== null && recorded !== NODE_ENVIRONMENT.engine;
+  const roundingOnly =
+    otherEngine && differences.length > 0 && differences.every(isRoundingDifference);
+  return {
+    manifest,
+    differences,
+    roundingOnly,
+    engines: { recorded, rerun: NODE_ENVIRONMENT.engine },
+    files,
+    output,
+  };
 }
 
 /**

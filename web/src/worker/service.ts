@@ -9,6 +9,17 @@
 import { type GenerationResult, generate } from '../../../src/inference/generate';
 import { distribution } from '../../../src/inference/sampling';
 import { type HeadSummary, headSummaries } from '../../../src/interp/attention';
+import {
+  type AblationProbeConfig,
+  type AblationProbeResult,
+  ablationProbe,
+  type SimilarityProbeConfig,
+  type SimilarityProbeResult,
+  type SteeringProbeConfig,
+  type SteeringProbeResult,
+  similarityProbe,
+  steeringProbe,
+} from '../../../src/interp/lab';
 import { type ConceptScore, conceptScore } from '../../../src/interp/neurons';
 import { pca } from '../../../src/interp/pca';
 import {
@@ -40,12 +51,17 @@ export interface ModelInfo {
   /** Step of that evaluation (the last one before the checkpoint). */
   valStep: number | null;
   run: string | null;
+  /** The prepared dataset the checkpoint was trained on (data/prepared/<name>), if recorded. */
+  dataDir: string | null;
   hookSites: string[];
   loadMs: number;
 }
 
 /** Fetches one file of a checkpoint directory, as text or bytes. */
 export type FetchFile = (file: string, as: 'text' | 'bytes') => Promise<string | ArrayBuffer>;
+
+/** Fetches a split's token ids (train.bin | val.bin) of a prepared dataset, by its name. */
+export type FetchData = (dataset: string, file: 'train.bin' | 'val.bin') => Promise<ArrayBuffer>;
 
 export interface WireGenerateOptions {
   maxNewTokens: number;
@@ -107,6 +123,10 @@ export class ModelService {
   private model: GPT | null = null;
   private tokenizer: Tokenizer | null = null;
   private path: string | null = null;
+  private dataDir: string | null = null;
+  private readonly splits = new Map<string, Uint16Array>();
+
+  constructor(private readonly fetchData?: FetchData) {}
 
   /** Load a checkpoint (weights and tokenizer only; the optimizer state isn't needed). */
   async load(path: string, fetchFile: FetchFile): Promise<ModelInfo> {
@@ -125,6 +145,7 @@ export class ModelService {
     this.model = modelFromCheckpoint(ckpt);
     this.tokenizer = ckpt.tokenizer;
     this.path = path;
+    this.dataDir = ckpt.meta.data?.dir ?? null;
     const model = this.model;
     return {
       path,
@@ -140,6 +161,7 @@ export class ModelService {
       valLoss: ckpt.meta.training?.lastEval?.valLoss ?? null,
       valStep: ckpt.meta.training?.lastEval?.step ?? null,
       run: ckpt.meta.run ?? null,
+      dataDir: this.dataDir,
       hookSites: allSites(model.config),
       loadMs: performance.now() - t0,
     };
@@ -257,6 +279,38 @@ export class ModelService {
     return conceptScore(model, tokenizer, layer, neuron, positives, negatives, options);
   }
 
+  /** Token ids of a split of the checkpoint's dataset (fetched once, then cached). */
+  private async split(name: 'train' | 'val'): Promise<Uint16Array> {
+    if (!this.dataDir) throw new Error(`${this.path} does not name the dataset it was trained on`);
+    if (!this.fetchData) throw new Error('this model service cannot fetch datasets');
+    const dataset = this.dataDir.split('/').pop() as string;
+    const key = `${dataset}/${name}`;
+    let tokens = this.splits.get(key);
+    if (!tokens) {
+      tokens = new Uint16Array(await this.fetchData(dataset, `${name}.bin`));
+      this.splits.set(key, tokens);
+    }
+    return tokens;
+  }
+
+  // The Experiment Lab (805): the same functions `pnpm exp rerun` runs for a saved record.
+
+  async ablationProbe(config: AblationProbeConfig): Promise<AblationProbeResult> {
+    const { model, tokenizer } = this.loaded();
+    const val = config.mode === 'mean' ? await this.split('val') : new Uint16Array(0);
+    return ablationProbe(model, tokenizer, val, config);
+  }
+
+  steeringProbe(config: SteeringProbeConfig): SteeringProbeResult {
+    const { model, tokenizer } = this.loaded();
+    return steeringProbe(model, tokenizer, config);
+  }
+
+  async similarityProbe(config: SimilarityProbeConfig): Promise<SimilarityProbeResult> {
+    const { model, tokenizer } = this.loaded();
+    return similarityProbe(model, tokenizer, await this.split('train'), config);
+  }
+
   record(texts: string[], options: WireRecordOptions): RecordResult {
     const { model, tokenizer } = this.loaded();
     const sites = options.sites.map((s) => (typeof s === 'string' ? s : new RegExp(s.regex)));
@@ -281,6 +335,9 @@ export interface WorkerApi {
   embeddingPca(): EmbeddingProjection;
   weightStats(name: string, bins?: number): WeightStats;
   headSummaries(texts: string[]): HeadSummary[];
+  ablationProbe(config: AblationProbeConfig): AblationProbeResult;
+  steeringProbe(config: SteeringProbeConfig): SteeringProbeResult;
+  similarityProbe(config: SimilarityProbeConfig): SimilarityProbeResult;
   conceptScore(
     layer: number,
     neuron: number,

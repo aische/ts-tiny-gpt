@@ -1,7 +1,8 @@
 /**
- * The lab server (D-12, issue 702): read-only HTTP endpoints over the
+ * The lab server (D-12, issue 702): HTTP endpoints over the
  * project's checkpoints/, runs/ and experiments/, served by the Vite dev and
- * preview servers. Training stays a CLI process; the UI only reads.
+ * preview servers. Training stays a CLI process; the UI only reads, except
+ * that it can save an Experiment Lab result as a new record.
  *
  *   GET /api/checkpoints                              runs with their checkpoints (from meta.json)
  *   GET /api/checkpoints/<run>/<checkpoint>/<file>    meta.json | model.safetensors | tokenizer.json
@@ -14,6 +15,14 @@
  *   GET /api/data/<dataset>/<file>                    a prepared dataset's manifest.json | tokenizer.json |
  *                                                     train.bin | val.bin (token ids, e.g. for neuron contexts)
  *
+ *
+ * One write (issue 805, D-12):
+ *
+ *   POST /api/experiments                             save an Experiment Lab result as a record
+ *                                                     ({ experiment, checkpoint, config, results });
+ *                                                     only lab-* experiments, never overwriting, at
+ *                                                     most 4 MB; the server fills in hashes and git info
+ *
  * Every path segment must be a plain name (letters, digits, ".", "_", "-",
  * not starting with "."), so requests can't escape the three folders.
  */
@@ -22,6 +31,7 @@ import { open, readdir, readFile, stat } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
+import { SaveError, type SaveRequest, saveLabRecord } from '../src/node/experiments/lab';
 
 export interface LabRoots {
   checkpoints: string;
@@ -29,7 +39,11 @@ export interface LabRoots {
   experiments: string;
   /** Prepared datasets (data/prepared). */
   data: string;
+  /** The project root, which records refer to checkpoints and data from; saving needs it. */
+  project?: string;
 }
+
+export const MAX_SAVE_BYTES = 4 * 1024 * 1024;
 
 export interface LabResponse {
   status: number;
@@ -187,18 +201,61 @@ export async function handleLabRequest(
   return notFound(pathname);
 }
 
+/** Save an Experiment Lab result (the POST body, as JSON text) as a record. */
+export async function handleLabSave(
+  body: string,
+  roots: LabRoots,
+  userAgent = '',
+): Promise<LabResponse> {
+  if (!roots.project) return json({ error: 'saving is not enabled' }, 405);
+  if (body.length > MAX_SAVE_BYTES) return json({ error: 'too large' }, 413);
+  let request: SaveRequest;
+  try {
+    request = JSON.parse(body) as SaveRequest;
+  } catch {
+    return json({ error: 'body is not JSON' }, 400);
+  }
+  if (!request || typeof request !== 'object') return json({ error: 'body is not an object' }, 400);
+  try {
+    const dir = await saveLabRecord(roots.project, request, { userAgent });
+    return json({ dir, rerun: `pnpm exp rerun ${dir}` }, 201);
+  } catch (e) {
+    if (e instanceof SaveError) return json({ error: e.message }, e.status);
+    throw e;
+  }
+}
+
+async function readBody(req: IncomingMessage): Promise<string | null> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += (chunk as Buffer).length;
+    if (size > MAX_SAVE_BYTES) return null;
+    chunks.push(chunk as Buffer);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 /** Vite plugin serving the lab API from both the dev and the preview server. */
 export function labServer(roots: LabRoots): Plugin {
   const middleware = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const url = new URL(req.url ?? '/', 'http://lab');
     const pathname = url.pathname;
     if (!pathname.startsWith('/api/')) return next();
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
+    const save = req.method === 'POST' && pathname === '/api/experiments';
+    if (req.method !== 'GET' && req.method !== 'HEAD' && !save) {
       res.writeHead(405, { 'Content-Type': 'application/json' }).end('{"error":"read-only"}');
       return;
     }
     try {
-      const response = (await handleLabRequest(pathname, roots, url.searchParams)) as LabResponse;
+      let response: LabResponse;
+      if (save) {
+        const body = await readBody(req);
+        response =
+          body === null
+            ? json({ error: 'too large' }, 413)
+            : await handleLabSave(body, roots, req.headers['user-agent']);
+      } else response = (await handleLabRequest(pathname, roots, url.searchParams)) as LabResponse;
       res.writeHead(response.status, {
         'Content-Type': response.contentType,
         'Cache-Control': 'no-store',

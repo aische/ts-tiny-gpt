@@ -1,0 +1,212 @@
+{
+  "site": "blocks.3.mlp.hook_post",
+  "comparison": {
+    "kl": 0.1902758367086548,
+    "argmaxChanged": false,
+    "baseTop": [
+      {
+        "token": ":",
+        "id": 58,
+        "base": 0.874425768817524,
+        "ablated": 0.598807810022301
+      },
+      {
+        "token": "U",
+        "id": 85,
+        "base": 0.07181140376099437,
+        "ablated": 0.1883330523900545
+      },
+      {
+        "token": "V",
+        "id": 86,
+        "base": 0.014708622025109079,
+        "ablated": 0.06660231727013616
+      },
+      {
+        "token": "E",
+        "id": 69,
+        "base": 0.009090689901819507,
+        "ablated": 0.034666137111097214
+      },
+      {
+        "token": " M",
+        "id": 450,
+        "base": 0.004530848766021171,
+        "ablated": 0.009939386449225172
+      },
+      {
+        "token": "o",
+        "id": 111,
+        "base": 0.0016585021821094636,
+        "ablated": 0.012546182088734844
+      },
+      {
+        "token": "L",
+        "id": 76,
+        "base": 0.00148252621799022,
+        "ablated": 0.004041218300171347
+      },
+      {
+        "token": "T",
+        "id": 84,
+        "base": 0.0009915640254419945,
+        "ablated": 0.0028304943228101447
+      },
+      {
+        "token": "ARD",
+        "id": 487,
+        "base": 0.0009367915043125113,
+        "ablated": 0.0028518291640084767
+      },
+      {
+        "token": "D",
+        "id": 68,
+        "base": 0.0006397111626015744,
+        "ablated": 0.0020965494370439146
+      }
+    ],
+    "ablatedTop": [
+      {
+        "token": ":",
+        "id": 58,
+        "base": 0.874425768817524,
+        "ablated": 0.598807810022301
+      },
+      {
+        "token": "U",
+        "id": 85,
+        "base": 0.07181140376099437,
+        "ablated": 0.1883330523900545
+      },
+      {
+        "token": "V",
+        "id": 86,
+        "base": 0.014708622025109079,
+        "ablated": 0.06660231727013616
+      },
+      {
+        "token": "E",
+        "id": 69,
+        "base": 0.009090689901819507,
+        "ablated": 0.034666137111097214
+      },
+      {
+        "token": "o",
+        "id": 111,
+        "base": 0.0016585021821094636,
+        "ablated": 0.012546182088734844
+      },
+      {
+        "token": " M",
+        "id": 450,
+        "base": 0.004530848766021171,
+        "ablated": 0.009939386449225172
+      },
+      {
+        "token": "L",
+        "id": 76,
+        "base": 0.00148252621799022,
+        "ablated": 0.004041218300171347
+      },
+      {
+        "token": "ARD",
+        "id": 487,
+        "base": 0.0009367915043125113,
+        "ablated": 0.0028518291640084767
+      },
+      {
+        "token": "T",
+        "id": 84,
+        "base": 0.0009915640254419945,
+        "ablated": 0.0028304943228101447
+      },
+      {
+        "token": "O",
+        "id": 79,
+        "base": 0.000586650275898599,
+        "ablated": 0.0027920927791475997
+      }
+    ],
+    "biggestChanges": [
+      {
+        "token": ":",
+        "id": 58,
+        "base": 0.874425768817524,
+        "ablated": 0.598807810022301
+      },
+      {
+        "token": "U",
+        "id": 85,
+        "base": 0.07181140376099437,
+        "ablated": 0.1883330523900545
+      },
+      {
+        "token": "V",
+        "id": 86,
+        "base": 0.014708622025109079,
+        "ablated": 0.06660231727013616
+      },
+      {
+        "token": "E",
+        "id": 69,
+        "base": 0.009090689901819507,
+        "ablated": 0.034666137111097214
+      },
+      {
+        "token": "o",
+        "id": 111,
+        "base": 0.0016585021821094636,
+        "ablated": 0.012546182088734844
+      },
+      {
+        "token": " M",
+        "id": 450,
+        "base": 0.004530848766021171,
+        "ablated": 0.009939386449225172
+      },
+      {
+        "token": "L",
+        "id": 76,
+        "base": 0.00148252621799022,
+        "ablated": 0.004041218300171347
+      },
+      {
+        "token": "O",
+        "id": 79,
+        "base": 0.000586650275898599,
+        "ablated": 0.0027920927791475997
+      },
+      {
+        "token": "ARD",
+        "id": 487,
+        "base": 0.0009367915043125113,
+        "ablated": 0.0028518291640084767
+      },
+      {
+        "token": "T",
+        "id": 84,
+        "base": 0.0009915640254419945,
+        "ablated": 0.0028304943228101447
+      }
+    ],
+    "targets": [
+      {
+        "token": ":",
+        "id": 58,
+        "base": 0.874425768817524,
+        "ablated": 0.598807810022301,
+        "logitBase": 13.61373233795166,
+        "logitAblated": 11.903756141662598,
+        "rankBase": 1,
+        "rankAblated": 1
+      }
+    ]
+  },
+  "generation": {
+    "base": ":\nI have to do a scracian lay, if you\nwould speak, not to be one of you'ld nor pity.\n\nLUCENTIO:\nI will but I; you may not to my hand:\nAnd I will not have a stale but my heart,\n",
+    "ablated": ":\nI have the king, and I desireth not so\nI never heard, my goodness shall be a good\nOf any more.\n\nMARCIUS:\nO, you have\nFrom off\nOf his pastion.\n\nMARCIUS:\nI am glad to look to see",
+    "sameTokens": 4,
+    "total": 60,
+    "identical": false
+  }
+}

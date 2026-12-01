@@ -32,8 +32,8 @@ function Note() {
       <strong>Reading attention with care.</strong> An attention weight shows where a head{' '}
       <em>reads</em> information from, not <em>why</em> the model produced its output: the value
       vectors read can be small, later layers can ignore the result, and other paths contribute too.
-      Patterns here are hypotheses; testing them needs interventions such as ablation (Experiment
-      Lab, issue 802).
+      Patterns here are hypotheses; testing them needs interventions such as ablation (the button
+      below the pattern opens the head in the Experiment Lab).
     </aside>
   );
 }
@@ -157,7 +157,14 @@ function Summaries({ info }: { info: ModelInfo }) {
   );
 }
 
-export function AttentionExplorer({ info }: { info: ModelInfo | null }) {
+export function AttentionExplorer({
+  info,
+  onAblateHead,
+}: {
+  info: ModelInfo | null;
+  /** Open the Experiment Lab's ablation form for a head, with this text as the prompt. */
+  onAblateHead: (layer: number, head: number, prompt: string) => void;
+}) {
   const [text, setText] = useState(DEFAULT_TEXT);
   const [submitted, setSubmitted] = useState(DEFAULT_TEXT);
   const [result, setResult] = useState<RecordResult | null>(null);
@@ -310,6 +317,9 @@ export function AttentionExplorer({ info }: { info: ModelInfo | null }) {
             Rows: the token that reads · columns: the token it reads from · empty upper triangle:
             later tokens, which a causal model can't see.
           </p>
+          <button type="button" onClick={() => onAblateHead(layer, head, submitted)}>
+            Ablate layer {layer} head {head} in the Experiment Lab
+          </button>
         </div>
         <div className="card">
           <h2>All heads</h2>

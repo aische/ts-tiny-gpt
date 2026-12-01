@@ -144,7 +144,17 @@ function Shaded({
   );
 }
 
-function NeuronPage({ data, layer, neuron }: { data: LoadedSweep; layer: number; neuron: number }) {
+function NeuronPage({
+  data,
+  layer,
+  neuron,
+  onAblate,
+}: {
+  data: LoadedSweep;
+  layer: number;
+  neuron: number;
+  onAblate: () => void;
+}) {
   const { sweep, tokens, tokenizer } = data;
   const stats = sweep.stats(layer, neuron);
   const hist = sweep.histogram(layer, neuron);
@@ -154,9 +164,14 @@ function NeuronPage({ data, layer, neuron }: { data: LoadedSweep; layer: number;
   const decode = (id: number) => tokenizer.decode([id]);
   return (
     <div className="card">
-      <h2>
-        Layer {layer}, neuron {neuron}
-      </h2>
+      <div className="gen-head">
+        <h2>
+          Layer {layer}, neuron {neuron}
+        </h2>
+        <button type="button" onClick={onAblate}>
+          Ablate in the Experiment Lab
+        </button>
+      </div>
       <div className="stats">
         {[
           ['max', fmt(stats.max)],
@@ -453,9 +468,12 @@ function ConceptTest({ layer, neuron }: { layer: number; neuron: number }) {
 export function NeuronExplorer({
   info,
   onLoadCheckpoint,
+  onAblate,
 }: {
   info: ModelInfo | null;
   onLoadCheckpoint: (path: string) => void;
+  /** Open the Experiment Lab's ablation form for this neuron. */
+  onAblate: (layer: number, neuron: number) => void;
 }) {
   const [sweeps, setSweeps] = useState<ExperimentRecord[] | null>(null);
   const [sweepId, setSweepId] = useState<string>('');
@@ -599,7 +617,12 @@ export function NeuronExplorer({
               label={STAT_LABELS.find(([k]) => k === stat)?.[1] ?? stat}
             />
           </div>
-          <NeuronPage data={data} layer={layer} neuron={neuron} />
+          <NeuronPage
+            data={data}
+            layer={layer}
+            neuron={neuron}
+            onAblate={() => onAblate(layer, neuron)}
+          />
           {info ? (
             <>
               <Probe layer={layer} neuron={neuron} max={data.sweep.stats(layer, neuron).max} />

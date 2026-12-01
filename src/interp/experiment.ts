@@ -44,6 +44,42 @@ export interface ExperimentManifest {
   inputs?: Record<string, unknown>;
   /** The manifest as first written, for records migrated from an older format. */
   legacy?: unknown;
+  /** Where the results were computed (records from issue 805 on). */
+  environment?: Environment;
+}
+
+/**
+ * The JavaScript engine that computed a record's results. Engines may round
+ * Math.exp (and other functions ECMAScript leaves implementation-defined)
+ * differently in the last bit, so a record computed in a browser can differ
+ * from a Node rerun by that much (issue 805).
+ */
+export interface Environment {
+  runtime: 'node' | 'browser';
+  /** e.g. "Node 24.22.1 (V8 13.6.233.17-node.58)" or "Chrome 158". */
+  engine: string;
+}
+
+/** The browser and its major version from a User-Agent header, e.g. "Chrome 158". */
+export function browserEngine(userAgent: string): string {
+  for (const [name, re] of [
+    ['Edge', /Edg\/(\d+)/],
+    ['Chrome', /Chrome\/(\d+)/],
+    ['Firefox', /Firefox\/(\d+)/],
+    ['Safari', /Version\/(\d+)[^ ]* Safari\//],
+  ] as const) {
+    const m = re.exec(userAgent);
+    if (m) return `${name} ${m[1]}`;
+  }
+  return userAgent.slice(0, 120) || 'unknown browser';
+}
+
+/** Two finite numbers that agree to 12 significant digits: a difference only in rounding. */
+export function isRoundingDifference(d: Difference): boolean {
+  const { expected: a, actual: b } = d;
+  if (typeof a !== 'number' || typeof b !== 'number') return false;
+  if (!(Number.isFinite(a) && Number.isFinite(b))) return false;
+  return Math.abs(a - b) <= 1e-12 * Math.max(Math.abs(a), Math.abs(b));
 }
 
 /** A sortable, file-name-safe id from a date: 2026-12-01T18-18-29. */

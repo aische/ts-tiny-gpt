@@ -2,21 +2,21 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, type RunCheckpoints } from './api';
 import { modelClient } from './lab';
 import { AttentionExplorer } from './views/AttentionExplorer';
+import { type AblationLink, ExperimentLab } from './views/ExperimentLab';
 import { ModelExplorer } from './views/ModelExplorer';
 import { NeuronExplorer } from './views/NeuronExplorer';
-import { Placeholder } from './views/Placeholder';
 import { TextGeneration } from './views/TextGeneration';
 import { TrainingDashboard } from './views/TrainingDashboard';
 import type { ModelInfo } from './worker/service';
 
-/** The six sections of spec §11, and the issue that fills each one in. */
+/** The six sections of spec §11. */
 const SECTIONS = [
-  { id: 'model', label: 'Model Explorer', issue: null },
-  { id: 'generate', label: 'Text Generation', issue: null },
-  { id: 'attention', label: 'Attention Explorer', issue: null },
-  { id: 'neurons', label: 'Neuron Explorer', issue: null },
-  { id: 'training', label: 'Training Dashboard', issue: null },
-  { id: 'experiments', label: 'Experiment Lab', issue: 805 },
+  { id: 'model', label: 'Model Explorer' },
+  { id: 'generate', label: 'Text Generation' },
+  { id: 'attention', label: 'Attention Explorer' },
+  { id: 'neurons', label: 'Neuron Explorer' },
+  { id: 'training', label: 'Training Dashboard' },
+  { id: 'experiments', label: 'Experiment Lab' },
 ] as const;
 type SectionId = (typeof SECTIONS)[number]['id'];
 
@@ -71,6 +71,11 @@ export function App() {
     kind: 'idle',
   });
   const frameGap = useFrameGap();
+  const [labLink, setLabLink] = useState<AblationLink | null>(null);
+  const ablate = (link: Omit<AblationLink, 'nonce'>) => {
+    setLabLink({ ...link, nonce: (labLink?.nonce ?? 0) + 1 });
+    setSection('experiments');
+  };
 
   useEffect(() => {
     if (theme === 'system') delete document.documentElement.dataset.theme;
@@ -176,9 +181,18 @@ export function App() {
           ) : current.id === 'generate' ? (
             <TextGeneration info={info} runs={runs} />
           ) : current.id === 'attention' ? (
-            <AttentionExplorer info={info} />
+            <AttentionExplorer
+              info={info}
+              onAblateHead={(layer, head, prompt) =>
+                ablate({ layer, component: 'heads', index: head, prompt })
+              }
+            />
           ) : current.id === 'neurons' ? (
-            <NeuronExplorer info={info} onLoadCheckpoint={load} />
+            <NeuronExplorer
+              info={info}
+              onLoadCheckpoint={load}
+              onAblate={(layer, neuron) => ablate({ layer, component: 'neurons', index: neuron })}
+            />
           ) : current.id === 'training' ? (
             <TrainingDashboard
               onOpen={(path, target) => {
@@ -187,7 +201,7 @@ export function App() {
               }}
             />
           ) : (
-            <Placeholder title={current.label} issue={current.issue} />
+            <ExperimentLab info={info} link={labLink} onLoadCheckpoint={load} />
           )}
         </main>
       </div>

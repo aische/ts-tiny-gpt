@@ -120,7 +120,23 @@ async function main() {
     const ignored = runner?.volatile.length ? ` (ignoring ${runner.volatile.join(', ')})` : '';
     if (outcome.differences.length === 0)
       console.log(`✓ results identical to the record${ignored}`);
-    else {
+    else if (outcome.roundingOnly) {
+      const largest = Math.max(
+        ...outcome.differences.map(
+          (d) =>
+            Math.abs((d.expected as number) - (d.actual as number)) /
+            Math.max(Math.abs(d.expected as number), Math.abs(d.actual as number)),
+        ),
+      );
+      console.log(
+        `≈ results match the record up to rounding${ignored}: ${outcome.differences.length} number(s) differ in the last digits (largest relative difference ${largest.toExponential(1)}).`,
+      );
+      console.log(
+        `  The record was computed in ${outcome.engines.recorded}, this rerun in ${outcome.engines.rerun}; JavaScript engines may round Math.exp differently in the last bit.`,
+      );
+      for (const d of outcome.differences.slice(0, 5))
+        console.log(`  ${d.path}: recorded ${d.expected}, now ${d.actual}`);
+    } else {
       console.log(`✗ ${outcome.differences.length} difference(s)${ignored}:`);
       for (const d of outcome.differences)
         console.log(
@@ -139,7 +155,10 @@ async function main() {
         }
       }
     }
-    if (outcome.differences.length > 0 || outcome.files.some((f) => !f.identical))
+    if (
+      (outcome.differences.length > 0 && !outcome.roundingOnly) ||
+      outcome.files.some((f) => !f.identical)
+    )
       process.exitCode = 1;
     return;
   }

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { diffResults, runIdFor, toJson, validateManifest } from '../../src/interp/experiment';
+import {
+  browserEngine,
+  diffResults,
+  isRoundingDifference,
+  runIdFor,
+  toJson,
+  validateManifest,
+} from '../../src/interp/experiment';
 
 const manifest = {
   format: 'tinygpt-experiment',
@@ -68,5 +75,29 @@ describe('experiment records', () => {
     expect(diffs[0]).toEqual({ path: 'rows.0.loss', expected: 0.5, actual: 0.5000000001 });
     expect(diffResults({ a: 1 }, { a: 1 })).toEqual([]);
     expect(diffResults(Array(100).fill(0), Array(100).fill(1), [], 10)).toHaveLength(10);
+  });
+
+  it('names the browser from its User-Agent, and tells rounding from real differences', () => {
+    const chrome =
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.107 Safari/537.36';
+    expect(browserEngine(chrome)).toBe('Chrome 158');
+    expect(browserEngine(`${chrome} Edg/158.0.1`)).toBe('Edge 158');
+    expect(
+      browserEngine('Mozilla/5.0 (X11; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0'),
+    ).toBe('Firefox 150');
+    expect(
+      browserEngine(
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.1 Safari/605.1.15',
+      ),
+    ).toBe('Safari 19');
+    expect(browserEngine('')).toBe('unknown browser');
+
+    const d = (expected: unknown, actual: unknown) => ({ path: 'x', expected, actual });
+    expect(isRoundingDifference(d(0.023038925262052756, 0.02303892526205276))).toBe(true);
+    expect(isRoundingDifference(d(1, 1 + 1e-9))).toBe(false);
+    expect(isRoundingDifference(d(1e-300, 2e-300))).toBe(false);
+    expect(isRoundingDifference(d('a', 'b'))).toBe(false);
+    expect(isRoundingDifference(d(1, null))).toBe(false);
+    expect(isRoundingDifference(d(Number.NaN, 1))).toBe(false);
   });
 });

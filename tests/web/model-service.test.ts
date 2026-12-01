@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { generate } from '../../src/inference/generate';
+import { ablationProbe, similarityProbe, steeringProbe } from '../../src/interp/lab';
 import { encodeCheckpoint } from '../../src/io/checkpoint';
 import { TEST_TINY_CONFIG, withVocab } from '../../src/model/config';
 import { GPT } from '../../src/model/gpt';
 import { trainBpe } from '../../src/tokenizer/bpe-train';
 import { END_OF_TEXT, Tokenizer } from '../../src/tokenizer/tokenizer';
-import { type FetchFile, ModelService, type TokenEvent } from '../../web/src/worker/service';
+import {
+  type FetchData,
+  type FetchFile,
+  ModelService,
+  type TokenEvent,
+} from '../../web/src/worker/service';
 
 const tokenizer = new Tokenizer(
   trainBpe('Good night, good night! Parting is such sweet sorrow. '.repeat(6), {
@@ -138,5 +144,71 @@ describe('model worker service', () => {
         file === 'tokenizer.json' ? Promise.reject(new Error('HTTP 404')) : fetchFile(file, as),
       ),
     ).rejects.toThrow(/404/);
+  });
+
+  it('runs the Experiment Lab probes like the core, fetching each dataset split once', async () => {
+    const withData = encodeCheckpoint(model, {
+      tokenizer,
+      data: { dir: 'data/prepared/demo', manifestHash: 'x' },
+    });
+    const tokens = Uint16Array.from(
+      tokenizer.encode('Good night, good night! Parting is such sweet sorrow. '.repeat(20)),
+    );
+    const fetched: string[] = [];
+    const fetchData: FetchData = async (dataset, file) => {
+      fetched.push(`${dataset}/${file}`);
+      return tokens.slice().buffer;
+    };
+    const service = new ModelService(fetchData);
+    const info = await service.load('demo/step-000002', async (file, as) => {
+      const content = withData[file as keyof typeof withData];
+      return as === 'text'
+        ? (content as string)
+        : ((content as Uint8Array).slice().buffer as ArrayBuffer);
+    });
+    expect(info.dataDir).toBe('data/prepared/demo');
+    const generation = { maxNewTokens: 4, temperature: 1, topK: 10, seed: 1 };
+    const ablation = {
+      prompt: 'Good night',
+      layer: 0,
+      component: 'neurons' as const,
+      indices: [1],
+      mode: 'mean' as const,
+      targets: [],
+      generation,
+      meanBatches: 1,
+    };
+    expect(await service.ablationProbe(ablation)).toEqual(
+      ablationProbe(model, tokenizer, tokens, ablation),
+    );
+    await service.ablationProbe(ablation);
+    const steering = {
+      layer: 1,
+      groupA: ['Good night'],
+      groupB: ['sweet sorrow'],
+      scale: 2,
+      prompt: 'Good',
+      generation,
+      controlSeed: 'c',
+    };
+    expect(service.steeringProbe(steering)).toEqual(steeringProbe(model, tokenizer, steering));
+    const similarity = {
+      pairs: [['good', 'night']] as [string, string][],
+      contexts: ['Good {w}!'],
+      baselineWordCount: 3,
+      randomPairs: 3,
+      seed: 's',
+      neighbours: [],
+    };
+    await expect(
+      new ModelService(async () => Uint16Array.of(1, 2, 3).buffer).similarityProbe(similarity),
+    ).rejects.toThrow(/no checkpoint loaded/);
+    const r = await service.similarityProbe(similarity);
+    expect(r).toEqual(similarityProbe(model, tokenizer, tokens, similarity));
+    expect(structuredClone(r)).toEqual(r);
+    expect(fetched).toEqual(['demo/val.bin', 'demo/train.bin']);
+
+    const { service: noData } = await loaded(); // a checkpoint that doesn't name its dataset
+    await expect(noData.ablationProbe(ablation)).rejects.toThrow(/does not name the dataset/);
   });
 });

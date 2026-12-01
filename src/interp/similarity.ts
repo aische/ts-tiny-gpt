@@ -303,3 +303,25 @@ export function layerSweep(
     centeredBaseline: centeredBase.map(({ mean, sd }) => ({ mean, sd })),
   };
 }
+
+/**
+ * The `count` most frequent single-token lower-case words (" word", 3+ letters)
+ * in a token stream, without the leading space and excluding `exclude`: a
+ * baseline vocabulary for random word pairs. Ties keep first-occurrence order.
+ */
+export function frequentWords(
+  tokens: ArrayLike<number>,
+  tokenizer: Tokenizer,
+  count: number,
+  exclude: Set<string> = new Set(),
+): string[] {
+  const counts = new Map<number, number>();
+  for (let i = 0; i < tokens.length; i++)
+    counts.set(tokens[i] as number, (counts.get(tokens[i] as number) ?? 0) + 1);
+  return [...counts.entries()]
+    .map(([id, n]) => ({ text: tokenizer.decode([id]), n }))
+    .filter(({ text }) => /^ [a-z]{3,}$/.test(text) && !exclude.has(text.slice(1)))
+    .sort((a, b) => b.n - a.n)
+    .slice(0, count)
+    .map(({ text }) => text.slice(1));
+}

@@ -6,6 +6,7 @@
  */
 import {
   cosine,
+  frequentWords,
   layerSweep,
   nearestNeighbours,
   sentenceRepresentations,
@@ -78,14 +79,12 @@ async function run(ctx: ExperimentContext, config: Config) {
     return n;
   };
   const probeWords = new Set([...config.related, ...config.controls].flat());
-  const counts = new Map<number, number>();
-  for (const id of dataset.train) counts.set(id, (counts.get(id) ?? 0) + 1);
-  const baselineWords = [...counts.entries()]
-    .map(([id, n]) => ({ text: tokenizer.decode([id]), n }))
-    .filter(({ text }) => /^ [a-z]{3,}$/.test(text) && !probeWords.has(text.slice(1)))
-    .sort((a, b) => b.n - a.n)
-    .slice(0, config.baselineWordCount)
-    .map(({ text }) => text.slice(1));
+  const baselineWords = frequentWords(
+    dataset.train,
+    tokenizer,
+    config.baselineWordCount,
+    probeWords,
+  );
 
   ctx.log(`sweeping ${probeWords.size} probe words and ${baselineWords.length} baseline words…`);
   const sweep = layerSweep(model, tokenizer, {

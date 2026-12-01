@@ -1,0 +1,139 @@
+{
+  "site": "blocks.1.hook_resid_post",
+  "norm": 10.00324291075272,
+  "activationNorm": 34.34855680483657,
+  "relativePush": 0.5824549175436784,
+  "next": {
+    "base": [
+      {
+        "token": "\n",
+        "prob": 0.2335501094727656
+      },
+      {
+        "token": "And",
+        "prob": 0.05123540462187417
+      },
+      {
+        "token": "I",
+        "prob": 0.028358496703018998
+      },
+      {
+        "token": "The",
+        "prob": 0.022516816710015968
+      },
+      {
+        "token": "To",
+        "prob": 0.014672324208221501
+      },
+      {
+        "token": "A",
+        "prob": 0.014494362718350397
+      },
+      {
+        "token": "But",
+        "prob": 0.014487508180530625
+      },
+      {
+        "token": "For",
+        "prob": 0.011793665130627863
+      },
+      {
+        "token": "My",
+        "prob": 0.010978855072302035
+      },
+      {
+        "token": "O",
+        "prob": 0.01084480240477835
+      }
+    ],
+    "steered": [
+      {
+        "token": "\n",
+        "prob": 0.2557578323390571
+      },
+      {
+        "token": "Than",
+        "prob": 0.08223502249790882
+      },
+      {
+        "token": "I",
+        "prob": 0.06868012485559086
+      },
+      {
+        "token": "To",
+        "prob": 0.023038925262052756
+      },
+      {
+        "token": "And",
+        "prob": 0.021468169012408098
+      },
+      {
+        "token": "But",
+        "prob": 0.021052113868574335
+      },
+      {
+        "token": "My",
+        "prob": 0.018007119164822345
+      },
+      {
+        "token": "She",
+        "prob": 0.017738438361398223
+      },
+      {
+        "token": "Thy",
+        "prob": 0.013123603952188359
+      },
+      {
+        "token": "LADY",
+        "prob": 0.009239541257136058
+      }
+    ],
+    "control": [
+      {
+        "token": "\n",
+        "prob": 0.21947005943853162
+      },
+      {
+        "token": "And",
+        "prob": 0.05794186350307895
+      },
+      {
+        "token": "But",
+        "prob": 0.05421360335193082
+      },
+      {
+        "token": "I",
+        "prob": 0.022287061514463035
+      },
+      {
+        "token": "A",
+        "prob": 0.021262467625248596
+      },
+      {
+        "token": "What",
+        "prob": 0.019789118895514213
+      },
+      {
+        "token": "To",
+        "prob": 0.015174319776830165
+      },
+      {
+        "token": "For",
+        "prob": 0.012693947639457798
+      },
+      {
+        "token": "My",
+        "prob": 0.012189693745324196
+      },
+      {
+        "token": "If",
+        "prob": 0.0116265407578097
+      }
+    ]
+  },
+  "generation": {
+    "base": "\nLEONTES:\nI'll be so. What would I fear\nA ghostly!\n\nPAULINA:\nI have thee still belie my lord:\nO, my heart, the resembler in'tiquity\nTo block the more respected; but I'll",
+    "steered": "\nLUCIO:\n\nISABELLA:\nI crave none.\n\n\nFLORIZEL:\nI am well; I.\n\nShe speaks my lord.\nThan I have my dearly.\nShe speaks.\n\nPAULINA:\nI have for me.\nThan than love north than",
+    "control": "\nJULIET:\n\nJULIET:\nI humbly trust me hear my will serve me!\n\n\nNurse, what, WIf God save the lady Lucio\n\nBut wheree'Gitted cousin, go and Saint Laurence' will Irake?\n\nFor what shall"
+  }
+}

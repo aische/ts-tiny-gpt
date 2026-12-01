@@ -862,3 +862,54 @@ table.concept th[scope="row"] {
 td.actions {
   white-space: nowrap;
 }
+
+/* --- 805: Experiment Lab --- */
+.lab-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+label.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+label.stacked textarea {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.controls select {
+  font: inherit;
+}
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+/* The part of a generation after it first differs from the unchanged run. */
+mark.diverged {
+  background: color-mix(in srgb, var(--series-2) 18%, transparent);
+  color: inherit;
+  border-radius: 2px;
+}
+.scroll-x {
+  overflow-x: auto;
+}
+table.meta-table th[scope="row"] {
+  width: 7rem;
+}
+.report {
+  max-height: 520px;
+  overflow: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+h3 {
+  font-size: 1rem;
+  margin: 0.4rem 0;
+}
