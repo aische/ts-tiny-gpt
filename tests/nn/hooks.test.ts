@@ -161,7 +161,7 @@ describe('hooks', () => {
 });
 
 describe('hooks and gradients', () => {
-  const W0grad = (model: ToyModel) => model.layers.items[0]?.W.grad;
+  const firstWeightGrad = (model: ToyModel) => model.layers.items[0]?.W.grad;
 
   it('a reading hook leaves gradients unchanged', () => {
     const plain = new ToyModel();
@@ -169,7 +169,9 @@ describe('hooks and gradients', () => {
     const hooked = new ToyModel();
     hooked.hooks.add(/.*/, () => undefined);
     backward(sum(hooked.forward(input())));
-    expect(Array.from(W0grad(hooked)?.data ?? [])).toEqual(Array.from(W0grad(plain)?.data ?? []));
+    expect(Array.from(firstWeightGrad(hooked)?.data ?? [])).toEqual(
+      Array.from(firstWeightGrad(plain)?.data ?? []),
+    );
   });
 
   it('a replacement computed from the activation keeps the gradient flowing', () => {
@@ -178,8 +180,8 @@ describe('hooks and gradients', () => {
     const doubled = new ToyModel();
     doubled.hooks.add('hook_out', (act) => scale(act, 2));
     backward(sum(doubled.forward(input())));
-    const g1 = Array.from(W0grad(plain)?.data ?? []);
-    const g2 = Array.from(W0grad(doubled)?.data ?? []);
+    const g1 = Array.from(firstWeightGrad(plain)?.data ?? []);
+    const g2 = Array.from(firstWeightGrad(doubled)?.data ?? []);
     g2.forEach((v, i) => {
       expect(v).toBeCloseTo(2 * (g1[i] as number), 13);
     });
@@ -192,7 +194,7 @@ describe('hooks and gradients', () => {
       fromArray(Array.from(act.data), act.shape, 'f64'),
     );
     backward(sum(model.forward(input())));
-    expect(W0grad(model)).toBeNull(); // layer 0 is before the cut: no gradient reaches it
+    expect(firstWeightGrad(model)).toBeNull(); // layer 0 is before the cut: no gradient reaches it
     expect(model.layers.items[1]?.W.grad).not.toBeNull(); // layer 1 is after it and still learns
   });
 });

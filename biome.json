@@ -28,7 +28,15 @@
   },
   "overrides": [
     {
-      "includes": ["src/node/**", "scripts/**", "tests/**", "tools/**", "*.config.ts"],
+      "includes": [
+        "src/node/**",
+        "scripts/**",
+        "tests/**",
+        "tools/**",
+        "*.config.ts",
+        "web/lab-server.ts",
+        "web/vite.config.ts"
+      ],
       "linter": {
         "rules": {
           "correctness": {

@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest --tags-filter '!slow'",
     "test:fast": "vitest run --tags-filter '!slow'",
-    "typecheck": "tsc",
+    "typecheck": "tsc && tsc -p web",
     "lint": "biome check .",
     "format": "biome format --write .",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
@@ -26,13 +26,23 @@
     "parity:export": "tsx scripts/export-parity.ts",
     "data:prep": "tsx scripts/data-prep.ts",
     "train": "tsx scripts/train.ts",
-    "generate": "tsx scripts/generate.ts"
+    "generate": "tsx scripts/generate.ts",
+    "lab": "vite --config web/vite.config.ts",
+    "lab:build": "vite build --config web/vite.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

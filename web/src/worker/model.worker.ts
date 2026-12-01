@@ -1,0 +1,59 @@
+/**
+ * The model runs here, off the main thread (D-12), so the UI stays
+ * responsive during forward passes. Requests are handled one at a time;
+ * generation streams its text back as 'token' events. Recorded activation
+ * arrays are transferred, not copied.
+ */
+import { ModelService, type WorkerMessage, type WorkerRequest } from './service';
+
+interface WorkerScope {
+  onmessage: ((event: MessageEvent<WorkerRequest>) => void) | null;
+  postMessage(message: WorkerMessage, transfer?: Transferable[]): void;
+}
+const scope = self as unknown as WorkerScope;
+const service = new ModelService();
+
+async function fetchFile(base: string, file: string, as: 'text' | 'bytes') {
+  const response = await fetch(`/api/checkpoints/${base}/${file}`);
+  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+  return as === 'text' ? response.text() : response.arrayBuffer();
+}
+
+async function handle(
+  request: WorkerRequest,
+): Promise<{ result: unknown; transfer: Transferable[] }> {
+  switch (request.method) {
+    case 'load': {
+      const [path] = request.args;
+      return {
+        result: await service.load(path, (file, as) => fetchFile(path, file, as)),
+        transfer: [],
+      };
+    }
+    case 'tokenize':
+      return { result: service.tokenize(...request.args), transfer: [] };
+    case 'nextTokens':
+      return { result: service.nextTokens(...request.args), transfer: [] };
+    case 'generate': {
+      const [prompt, options] = request.args;
+      const result = service.generate(prompt, options, (delta) =>
+        scope.postMessage({ id: request.id, event: 'token', delta }),
+      );
+      return { result, transfer: [] };
+    }
+    case 'record': {
+      const result = service.record(...request.args);
+      return { result, transfer: result.records.map((r) => r.data.buffer as ArrayBuffer) };
+    }
+  }
+}
+
+scope.onmessage = async (event) => {
+  const request = event.data;
+  try {
+    const { result, transfer } = await handle(request);
+    scope.postMessage({ id: request.id, ok: true, result }, transfer);
+  } catch (e) {
+    scope.postMessage({ id: request.id, ok: false, error: (e as Error).message });
+  }
+};
