@@ -23,6 +23,7 @@
     "neuron-sweep": "tsx scripts/neuron-sweep.ts",
     "exp:similarity": "tsx scripts/exp-similarity.ts",
     "exp:ablation": "tsx scripts/exp-ablation.ts",
+    "exp:steering": "tsx scripts/exp-steering.ts",
     "bench": "tsx scripts/bench.ts",
     "demo:xor": "tsx scripts/demo-xor.ts",
     "demo:bigram": "tsx scripts/demo-bigram.ts",

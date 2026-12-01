@@ -48,6 +48,7 @@ pnpm check      # typecheck + lint + tests
 | `pnpm neuron-sweep --ckpt <checkpoint>`                      | Record what makes every MLP neuron fire, over the validation split (writes to `experiments/neuron-sweep/`)                      |
 | `pnpm exp:similarity`                                        | Compare word and sentence representations across layers against a random-pair baseline (writes to `experiments/similarity/`)    |
 | `pnpm exp:ablation`                                          | Switch heads and neurons off and measure the effect on loss, predictions and generated text (writes to `experiments/ablation/`) |
+| `pnpm exp:steering`                                          | Steer generation with a love − war direction, against a random-direction control (writes to `experiments/steering/`)            |
 | `pnpm bench kernels [--threads 1,8]`                         | Measure matmul speed (GFLOP/s) on training-step shapes, per thread count                                                        |
 | `pnpm bench model [--threads 1,8]`                           | Time full training steps of the spec model                                                                                      |
 | `pnpm demo:xor`                                              | A small MLP learns XOR (Phase 2 milestone)                                                                                      |

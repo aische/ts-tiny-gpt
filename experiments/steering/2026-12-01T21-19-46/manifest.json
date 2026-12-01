@@ -1,0 +1,102 @@
+{
+  "experiment": "steering",
+  "runId": "2026-12-01T21-19-46",
+  "createdAt": "2026-12-01T21:19:46.761Z",
+  "git": {
+    "sha": "1df8f553c0d9ad72dc075753f5910b179ae632b8",
+    "dirty": true
+  },
+  "command": "pnpm exp:steering",
+  "checkpoint": "checkpoints/shakespeare-baseline/step-002250",
+  "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38",
+  "data": {
+    "dir": "data/prepared/tinyshakespeare-4k",
+    "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4"
+  },
+  "config": {
+    "love": [
+      "My love is sweet as summer breath.",
+      "Thy gentle heart hath won my heart.",
+      "O fair beloved, kiss me once again.",
+      "Her eyes are bright with tender love.",
+      "I love thee more than words can tell.",
+      "Sweet lady, my heart is thine.",
+      "Come, gentle love, and rest with me.",
+      "His love for her was true and fair.",
+      "With kisses sweet I woo thee, love.",
+      "My dearest love, be kind to me.",
+      "Fair maid, thy beauty steals my heart.",
+      "Love sighs and sings of her delight."
+    ],
+    "war": [
+      "To arms! The enemy is at the gate.",
+      "Draw thy sword and fight, thou villain.",
+      "The battle rages and the soldiers fall.",
+      "Blood and death upon the bloody field.",
+      "Our army marches to the war at dawn.",
+      "Strike him down with sword and spear.",
+      "The drums of war call every soldier forth.",
+      "He fell in battle, slain by his foe.",
+      "Let slaughter rule this cruel day.",
+      "The soldiers fight with fury and with fire.",
+      "Arm, arm! the foe comes on apace.",
+      "With fire and sword we shall destroy them."
+    ],
+    "loveWords": [
+      " love",
+      " sweet",
+      " heart",
+      " fair",
+      " gentle",
+      " kiss",
+      " beauty",
+      " lady",
+      " dear"
+    ],
+    "warWords": [
+      " sword",
+      " blood",
+      " war",
+      " death",
+      " battle",
+      " soldiers",
+      " enemy",
+      " fight",
+      " foe",
+      " arms"
+    ],
+    "prompts": [
+      "And then he spoke of",
+      "I tell thee, sir, the",
+      "What news? The",
+      "O, my",
+      "Now let us speak of",
+      "Thou art a",
+      "She said that",
+      "Here comes the"
+    ],
+    "scales": [
+      0,
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "generation": {
+      "prompt": "\n",
+      "maxNewTokens": 60,
+      "temperature": 0.8,
+      "topK": 40,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "lossTokens": "first 1,024 validation tokens"
+  }
+}

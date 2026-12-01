@@ -8,6 +8,8 @@ runs/
 
 # large numeric experiment outputs (regenerate from the record's manifest.json)
 experiments/**/*.safetensors
+# …except small steering directions (1 KB), which are inputs for later experiments
+!experiments/steering/**/direction.safetensors
 
 # build output
 web/dist/

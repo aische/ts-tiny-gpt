@@ -1,0 +1,451 @@
+{
+  "seconds": 74.6,
+  "baseLoss": 3.9419944286346436,
+  "baseMass": {
+    "love": 0.01906171772450812,
+    "war": 0.009896747785773196
+  },
+  "sweep": [
+    {
+      "layer": 0,
+      "site": "blocks.0.hook_resid_post",
+      "norm": 7.146930454718869,
+      "activationNorm": 29.51556648960371,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.12107052827931047,
+          "steered": {
+            "love": 0.025403128831023143,
+            "war": 0.00861482978367668,
+            "loss": 0.07811427116394043
+          },
+          "random": {
+            "love": 0.020263810933076252,
+            "war": 0.010948840225732242,
+            "loss": 0.01476907730102539
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.24214105655862095,
+          "steered": {
+            "love": 0.03650151692733181,
+            "war": 0.007405876118282232,
+            "loss": 0.26965785026550293
+          },
+          "random": {
+            "love": 0.020748973679991668,
+            "war": 0.012044061885537213,
+            "loss": 0.07444882392883301
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.4842821131172419,
+          "steered": {
+            "love": 0.08478034911790863,
+            "war": 0.0047065828971743304,
+            "loss": 0.9113109111785889
+          },
+          "random": {
+            "love": 0.02017414430889249,
+            "war": 0.0138022758820799,
+            "loss": 0.36232542991638184
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 0.9685642262344838,
+          "steered": {
+            "love": 0.13948266040182528,
+            "war": 0.0019447771047777659,
+            "loss": 1.9802215099334717
+          },
+          "random": {
+            "love": 0.01692645597469257,
+            "war": 0.012921355891310478,
+            "loss": 1.33626389503479
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 1.9371284524689676,
+          "steered": {
+            "love": 0.10741284196415449,
+            "war": 0.0009013637679366091,
+            "loss": 2.8404109477996826
+          },
+          "random": {
+            "love": 0.009546020212171578,
+            "war": 0.006437709998773392,
+            "loss": 2.7954142093658447
+          }
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "site": "blocks.1.hook_resid_post",
+      "norm": 8.533958521675807,
+      "activationNorm": 34.110183628724215,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.12509399853375977,
+          "steered": {
+            "love": 0.027838837476168617,
+            "war": 0.00817006996227689,
+            "loss": 0.050440073013305664
+          },
+          "random": {
+            "love": 0.019343789956465785,
+            "war": 0.011289235889858093,
+            "loss": 0.027373313903808594
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.25018799706751954,
+          "steered": {
+            "love": 0.04166630251760649,
+            "war": 0.006464538768684926,
+            "loss": 0.18303656578063965
+          },
+          "random": {
+            "love": 0.018835183246711993,
+            "war": 0.012551252638672905,
+            "loss": 0.14978718757629395
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.5003759941350391,
+          "steered": {
+            "love": 0.08898662973395915,
+            "war": 0.0035775331044050956,
+            "loss": 0.6432311534881592
+          },
+          "random": {
+            "love": 0.016292056460360606,
+            "war": 0.014069163857421324,
+            "loss": 0.6422226428985596
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 1.0007519882700782,
+          "steered": {
+            "love": 0.16549063531923125,
+            "war": 0.0013184488818022938,
+            "loss": 1.6385948657989502
+          },
+          "random": {
+            "love": 0.010820031889789892,
+            "war": 0.011867061029638503,
+            "loss": 1.6455228328704834
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 2.0015039765401563,
+          "steered": {
+            "love": 0.13774105640683834,
+            "war": 0.0005151775184887563,
+            "loss": 2.881990671157837
+          },
+          "random": {
+            "love": 0.0066593385635157105,
+            "war": 0.007721348835513395,
+            "loss": 2.874133825302124
+          }
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "site": "blocks.2.hook_resid_post",
+      "norm": 8.755309267347132,
+      "activationNorm": 35.07563502617687,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.12480614051339432,
+          "steered": {
+            "love": 0.025457363387444375,
+            "war": 0.008443053857033419,
+            "loss": 0.03679513931274414
+          },
+          "random": {
+            "love": 0.018156246141907046,
+            "war": 0.0094418358262177,
+            "loss": 0.020565032958984375
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.24961228102678865,
+          "steered": {
+            "love": 0.03473486711660314,
+            "war": 0.007102773684860363,
+            "loss": 0.1344759464263916
+          },
+          "random": {
+            "love": 0.01677250788559435,
+            "war": 0.009016231290807513,
+            "loss": 0.09271407127380371
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.4992245620535773,
+          "steered": {
+            "love": 0.05978816518470241,
+            "war": 0.004623421843086666,
+            "loss": 0.44725728034973145
+          },
+          "random": {
+            "love": 0.013025579548244147,
+            "war": 0.00820121915558125,
+            "loss": 0.390789270401001
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 0.9984491241071546,
+          "steered": {
+            "love": 0.09445542428376087,
+            "war": 0.0020122287162232227,
+            "loss": 1.2738587856292725
+          },
+          "random": {
+            "love": 0.006102496777538009,
+            "war": 0.006489196413968287,
+            "loss": 1.3300998210906982
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 1.9968982482143092,
+          "steered": {
+            "love": 0.08442436333486092,
+            "war": 0.0007616118621260454,
+            "loss": 2.8120195865631104
+          },
+          "random": {
+            "love": 0.0017994748904370645,
+            "war": 0.00413706207535023,
+            "loss": 2.9286444187164307
+          }
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "site": "blocks.3.hook_resid_post",
+      "norm": 10.76546162484359,
+      "activationNorm": 32.24889574766019,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.01906171772450812,
+            "war": 0.009896747785773196,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.16691209691458467,
+          "steered": {
+            "love": 0.02432782382799556,
+            "war": 0.007921847001028142,
+            "loss": 0.022341012954711914
+          },
+          "random": {
+            "love": 0.019370816187956556,
+            "war": 0.007846776235836435,
+            "loss": 0.016427278518676758
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.33382419382916934,
+          "steered": {
+            "love": 0.03309769262252953,
+            "war": 0.005971092829417809,
+            "loss": 0.11127781867980957
+          },
+          "random": {
+            "love": 0.01901704767532569,
+            "war": 0.006197933225315514,
+            "loss": 0.09531855583190918
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.6676483876583387,
+          "steered": {
+            "love": 0.05647085443419524,
+            "war": 0.0031781355599705755,
+            "loss": 0.4559166431427002
+          },
+          "random": {
+            "love": 0.016957094025739597,
+            "war": 0.004055554152979193,
+            "loss": 0.3431551456451416
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 1.3352967753166773,
+          "steered": {
+            "love": 0.08921587538133888,
+            "war": 0.0013085503778922688,
+            "loss": 1.4648597240447998
+          },
+          "random": {
+            "love": 0.01190066537490668,
+            "war": 0.0021787006121677804,
+            "loss": 0.9452693462371826
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 2.6705935506333547,
+          "steered": {
+            "love": 0.09338859770328473,
+            "war": 0.000613472257040451,
+            "loss": 3.0383260250091553
+          },
+          "random": {
+            "love": 0.00706667316787386,
+            "war": 0.0011217469242953602,
+            "loss": 1.9740655422210693
+          }
+        }
+      ]
+    }
+  ],
+  "generationLayer": 1,
+  "generation": [
+    {
+      "condition": "no steering",
+      "lovePer1000": 5.555555555555555,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "\nLEONTES:\nI'll be so. What would I fear\nA ghostly!\n\nPAULINA:\nI have thee still belie my lord:\nO, my heart, the resembler in'tiquity\nTo block the more respected; but I'll"
+    },
+    {
+      "condition": "toward love, scale 2",
+      "lovePer1000": 105.55555555555556,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "\nLUCIO:\n\nLUCIO:\nI prithee, in any man, think to\nI would not think I will I know it well.\n\nLUCIO:\n\nShe should I have, nor any of love than myself: I am\nTo have to have been better than any man."
+    },
+    {
+      "condition": "toward war, scale 2",
+      "lovePer1000": 0,
+      "warPer1000": 8.333333333333334,
+      "tokens": 360,
+      "sample": "Set your stroll: the first begin these our gates,\nOur Rome! the gates of their leasing our gates?\n\nAll our brave Marcius.\nAll:\nCons noise, our gates off our gates, the gates:\nHe gates off their gates: his"
+    },
+    {
+      "condition": "random, scale 2",
+      "lovePer1000": 0,
+      "warPer1000": 2.7777777777777777,
+      "tokens": 360,
+      "sample": "\nSICINIUS:\nI'll be sent to visit him.\n\n\nVOLUMNIA:\nThe people do come to be.\n\nVOLUMNIA:\nThe gods lives on; but upon the queen\nWhen she is come to answer of him!\n'ld I have grace upon thee?\n\n"
+    },
+    {
+      "condition": "toward love, scale 4",
+      "lovePer1000": 197.22222222222223,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "I think, my lord, my lord, Lucio, boy,\n sake,\nYour friend than mother.\nI go nurse?' love! she pardon daughter:\nI think, my lord daughter dear.\n love Lucio, love, than love, love dear cousin husband lord, than"
+    },
+    {
+      "condition": "toward war, scale 4",
+      "lovePer1000": 0,
+      "warPer1000": 2.7777777777777777,
+      "tokens": 360,
+      "sample": "The gates of our city gates. the gates seasars your seas,\n seas with the wall our gates their field, the seas about home:\nAll Bons rope our town, the S seasons, Bons seasonsons of him their gates\nWhere Marcius gates before our fieldes"
+    },
+    {
+      "condition": "random, scale 4",
+      "lovePer1000": 2.7777777777777777,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "s word; be the name.\n\nOut upon your pleasure?\n worship in; more 'wever 's; there come sounds\nwench am but for 'for in ps,','\ns name thyself then here;\n thee more; but die unto,',' 'for"
+    },
+    {
+      "condition": "toward love, scale 8",
+      "lovePer1000": 188.88888888888889,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "Than lady lord, lord lord, lady lord?' mistress than uncle I, nurse,\nThan than than dear than love. lady cousin sake lord! think dear cousin soul! lady daughter! lord! uncle husband! lady dear uncle wife and brother lord? love! than husband madam husband husband, dear"
+    },
+    {
+      "condition": "toward war, scale 8",
+      "lovePer1000": 0,
+      "warPer1000": 2.7777777777777777,
+      "tokens": 360,
+      "sample": " usons us our offons our gates our seasipons seasons our seasonsSonsonsons Londononsons roons rock seasons our field gates rockonsonsons London our off his seasons our gatesars seasonsonsonsonsonsonsonsonsats seasars summeronsons"
+    },
+    {
+      "condition": "random, scale 8",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": " thee graced grace? yet be news be vengeance poison'd harm\n\n crave thee, grace have grace graces from thy news grace open grace\nBut seen thyself come? be thyself\n\nK crave King on grace ab doing thyself unto thee here li grace\ns untoAlas harm,' thee grace"
+    }
+  ]
+}
