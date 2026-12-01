@@ -3,12 +3,13 @@ import { api, type RunCheckpoints } from './api';
 import { modelClient } from './lab';
 import { ModelExplorer } from './views/ModelExplorer';
 import { Placeholder } from './views/Placeholder';
+import { TextGeneration } from './views/TextGeneration';
 import type { ModelInfo } from './worker/service';
 
 /** The six sections of spec §11, and the issue that fills each one in. */
 const SECTIONS = [
   { id: 'model', label: 'Model Explorer', issue: null },
-  { id: 'generate', label: 'Text Generation', issue: 703 },
+  { id: 'generate', label: 'Text Generation', issue: null },
   { id: 'attention', label: 'Attention Explorer', issue: 704 },
   { id: 'neurons', label: 'Neuron Explorer', issue: 706 },
   { id: 'training', label: 'Training Dashboard', issue: 707 },
@@ -169,6 +170,8 @@ export function App() {
         <main className="content">
           {current.id === 'model' ? (
             <ModelExplorer info={info} />
+          ) : current.id === 'generate' ? (
+            <TextGeneration info={info} runs={runs} />
           ) : (
             <Placeholder title={current.label} issue={current.issue} />
           )}

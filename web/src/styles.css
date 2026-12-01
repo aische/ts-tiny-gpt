@@ -212,3 +212,322 @@ summary {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* --- 703: Model Explorer and Text Generation --- */
+input {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.25rem 0.45rem;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+button.link {
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  text-align: left;
+}
+.spaced {
+  margin-top: 1rem;
+}
+.content {
+  max-width: 1280px;
+}
+.explorer {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+.arch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  position: sticky;
+  top: 0.5rem;
+}
+.arch-stage {
+  border-left: 3px solid var(--border);
+  padding-left: 0.6rem;
+}
+.arch-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.arch-part {
+  margin: 0.2rem 0;
+}
+.arch-part.boxed {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.25rem 0.4rem;
+}
+.arch-part-title {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.chip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.8rem;
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.6rem 0;
+}
+.tab {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.6rem;
+}
+.tab.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.heatmap {
+  margin-top: 0.6rem;
+  overflow-x: auto;
+}
+.heatmap-body {
+  display: flex;
+}
+.heatmap-label {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 6px;
+  text-align: right;
+  color: var(--muted);
+}
+.heatmap-label.active {
+  color: var(--text);
+  font-weight: 600;
+}
+.heatmap canvas {
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+.heatmap-foot {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.legend-bar {
+  display: inline-block;
+  width: 140px;
+  height: 10px;
+  border-radius: 3px;
+}
+.readout {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.3em;
+}
+.scroll {
+  max-height: 420px;
+  overflow-y: auto;
+}
+tr.active td {
+  background: var(--border);
+}
+.share {
+  display: inline-block;
+  width: 80px;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  vertical-align: middle;
+  overflow: hidden;
+}
+.share-bar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.chart .axis {
+  stroke: #c2c2c2;
+}
+.chart .bar {
+  fill: var(--accent);
+}
+.chart .tick {
+  fill: var(--muted);
+  font-size: 11px;
+}
+:root[data-theme="dark"] .chart .axis {
+  stroke: #474747;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .chart .axis {
+    stroke: #474747;
+  }
+}
+
+.prompt {
+  width: 100%;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.6rem 0;
+  align-items: flex-end;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--muted);
+  gap: 0.15rem;
+}
+.controls input[type="number"] {
+  width: 6.5rem;
+}
+label.check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text);
+}
+.row.compare {
+  margin-top: 0.6rem;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.bands {
+  display: flex;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  align-items: center;
+}
+.gen-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.gen-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.output {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+.prompt-text {
+  color: var(--muted);
+}
+.tok {
+  border-radius: 3px;
+}
+.tok {
+  cursor: pointer;
+}
+.tok:focus-visible,
+.tok.pinned {
+  outline: 2px solid var(--accent);
+}
+/* Probability bands: palette blues, text stays in the primary ink. */
+.band-1 {
+  background: #cce3fd;
+}
+.band-2 {
+  background: #9dc8f7;
+}
+.band-3 {
+  background: #6aabf1;
+}
+:root[data-theme="dark"] .band-1 {
+  background: #0e3d7e;
+}
+:root[data-theme="dark"] .band-2 {
+  background: #1757ac;
+}
+:root[data-theme="dark"] .band-3 {
+  background: #2370cd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .band-1 {
+    background: #0e3d7e;
+  }
+  :root:where(:not([data-theme="light"])) .band-2 {
+    background: #1757ac;
+  }
+  :root:where(:not([data-theme="light"])) .band-3 {
+    background: #2370cd;
+  }
+}
+.bands .tok {
+  padding: 0 0.3rem;
+  border: 1px solid var(--border);
+}
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-size: 0.85rem;
+  min-width: 180px;
+  pointer-events: none;
+}
+.tooltip table {
+  margin-top: 0.3rem;
+}
+.tooltip table td {
+  padding: 0.05rem 0.3rem;
+}

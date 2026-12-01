@@ -5,7 +5,7 @@ import { TEST_TINY_CONFIG, withVocab } from '../../src/model/config';
 import { GPT } from '../../src/model/gpt';
 import { trainBpe } from '../../src/tokenizer/bpe-train';
 import { END_OF_TEXT, Tokenizer } from '../../src/tokenizer/tokenizer';
-import { type FetchFile, ModelService } from '../../web/src/worker/service';
+import { type FetchFile, ModelService, type TokenEvent } from '../../web/src/worker/service';
 
 const tokenizer = new Tokenizer(
   trainBpe('Good night, good night! Parting is such sweet sorrow. '.repeat(6), {
@@ -56,11 +56,53 @@ describe('model worker service', () => {
     expect(next).toHaveLength(5);
     expect(next[0]?.prob).toBeGreaterThanOrEqual(next[4]?.prob as number);
 
-    const deltas: string[] = [];
-    const options = { maxNewTokens: 20, temperature: 0.9, topK: 30, seed: 3, stopAtEot: false };
-    const result = service.generate('Good', options, (d) => deltas.push(d));
+    const events: TokenEvent[] = [];
+    const options = {
+      maxNewTokens: 20,
+      temperature: 0.9,
+      topK: 30,
+      seed: 3,
+      stopAtEot: false,
+      alternatives: 10,
+    };
+    const result = service.generate('Good', options, (e) => events.push(e));
     expect(result.ids).toEqual(generate(model, tokenizer, 'Good', options).ids);
-    expect(deltas.join('')).toBe(result.text);
+    expect(events.map((e) => e.delta).join('')).toBe(result.text);
+    // Each event carries what the UI shows: the token, its probability and 10 named alternatives.
+    events.forEach((e, i) => {
+      const step = result.steps[i];
+      expect(e.id).toBe(step?.id);
+      expect(e.prob).toBe(step?.prob);
+      expect(e.token).toBe(tokenizer.decode([e.id]));
+      expect(e.alternatives).toHaveLength(10);
+      expect(e.alternatives.map((a) => a.token)).toEqual(
+        step?.alternatives.map((a) => tokenizer.decode([a.id])),
+      );
+    });
+  });
+
+  it('projects the token embeddings onto two principal components', async () => {
+    const { service } = await loaded();
+    const p = service.embeddingPca();
+    expect(p.x).toHaveLength(tokenizer.vocabSize);
+    expect(p.tokens[100]).toBe(tokenizer.decode([100]));
+    expect(p.explained[0]).toBeGreaterThanOrEqual(p.explained[1]);
+    expect(p.explained[0] + p.explained[1]).toBeLessThanOrEqual(1);
+    const mean = p.x.reduce((a, b) => a + b, 0) / p.x.length;
+    expect(Math.abs(mean)).toBeLessThan(1e-4); // centered
+  });
+
+  it('summarizes a weight tensor with a histogram', async () => {
+    const { service } = await loaded();
+    const w = service.weightStats('blocks.0.mlp.w_in', 20);
+    const data = Array.from(model.blocks.items[0]?.mlp.w_in.data ?? []);
+    expect(w.counts).toHaveLength(20);
+    expect(w.counts.reduce((a, b) => a + b, 0)).toBe(data.length);
+    expect(w.min).toBe(Math.min(...data));
+    expect(w.max).toBe(Math.max(...data));
+    expect(w.mean).toBeCloseTo(data.reduce((a, b) => a + b, 0) / data.length, 10);
+    expect(w.std).toBeCloseTo(0.02, 2); // GPT-2 init
+    expect(() => service.weightStats('nope')).toThrow(/no parameter/);
   });
 
   it('records with site names and regex patterns', async () => {

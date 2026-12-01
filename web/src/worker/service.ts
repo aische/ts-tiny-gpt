@@ -8,6 +8,7 @@
  */
 import { type GenerationResult, generate } from '../../../src/inference/generate';
 import { distribution } from '../../../src/inference/sampling';
+import { pca } from '../../../src/interp/pca';
 import {
   type ActivationRecord,
   allSites,
@@ -60,6 +61,38 @@ export interface WireRecordOptions {
   positions?: 'all' | 'last' | number[];
   heads?: number[];
   maxBytes?: number;
+}
+
+/** One generated token as the UI shows it: its text, probability and the alternatives. */
+export interface TokenEvent {
+  /** Text completed by this token (empty while a character is still incomplete). */
+  delta: string;
+  id: number;
+  /** The token on its own (bytes that aren't valid UTF-8 alone show as U+FFFD). */
+  token: string;
+  /** The model's probability for it (temperature 1, no filtering). */
+  prob: number;
+  alternatives: { token: string; prob: number }[];
+}
+
+export interface EmbeddingProjection {
+  /** Coordinates of every token on the first two principal components. */
+  x: Float32Array;
+  y: Float32Array;
+  tokens: string[];
+  /** Fraction of the embedding variance along each component. */
+  explained: [number, number];
+}
+
+export interface WeightStats {
+  name: string;
+  shape: number[];
+  mean: number;
+  std: number;
+  min: number;
+  max: number;
+  /** Histogram counts over [min, max] in equal bins. */
+  counts: number[];
 }
 
 export interface RecordResult {
@@ -136,13 +169,72 @@ export class ModelService {
   generate(
     prompt: string,
     options: WireGenerateOptions,
-    onToken?: (delta: string) => void,
+    onToken?: (event: TokenEvent) => void,
   ): GenerationResult {
     const { model, tokenizer } = this.loaded();
+    const show = (id: number) => tokenizer.decode([id]);
     return generate(model, tokenizer, prompt, {
       ...options,
-      ...(onToken ? { onToken: (delta: string) => onToken(delta) } : {}),
+      ...(onToken
+        ? {
+            onToken: (delta, step) =>
+              onToken({
+                delta,
+                id: step.id,
+                token: show(step.id),
+                prob: step.prob,
+                alternatives: step.alternatives.map((a) => ({ token: show(a.id), prob: a.prob })),
+              }),
+          }
+        : {}),
     });
+  }
+
+  /** The token embeddings (rows of wte) projected onto their first two principal components. */
+  embeddingPca(): EmbeddingProjection {
+    const { model, tokenizer } = this.loaded();
+    const [V, d] = model.wte.shape as [number, number];
+    const r = pca(model.wte.data, V, d, 2);
+    const x = new Float32Array(V);
+    const y = new Float32Array(V);
+    for (let i = 0; i < V; i++) {
+      x[i] = r.projections[2 * i] as number;
+      y[i] = r.projections[2 * i + 1] as number;
+    }
+    return {
+      x,
+      y,
+      tokens: Array.from({ length: V }, (_, id) => tokenizer.decode([id])),
+      explained: [
+        (r.variances[0] as number) / r.totalVariance,
+        (r.variances[1] as number) / r.totalVariance,
+      ],
+    };
+  }
+
+  /** Summary statistics and a histogram of one parameter tensor. */
+  weightStats(name: string, bins = 40): WeightStats {
+    const { model } = this.loaded();
+    const t = [...model.namedParameters()].find(([n]) => n === name)?.[1];
+    if (!t) throw new Error(`no parameter "${name}"`);
+    let min = Number.POSITIVE_INFINITY;
+    let max = Number.NEGATIVE_INFINITY;
+    let sum = 0;
+    for (const v of t.data) {
+      min = Math.min(min, v);
+      max = Math.max(max, v);
+      sum += v;
+    }
+    const mean = sum / t.numel;
+    let sq = 0;
+    for (const v of t.data) sq += (v - mean) ** 2;
+    const counts = new Array<number>(bins).fill(0);
+    const width = (max - min) / bins || 1;
+    for (const v of t.data) {
+      const b = Math.min(bins - 1, Math.floor((v - min) / width));
+      counts[b] = (counts[b] as number) + 1;
+    }
+    return { name, shape: [...t.shape], mean, std: Math.sqrt(sq / t.numel), min, max, counts };
   }
 
   record(texts: string[], options: WireRecordOptions): RecordResult {
@@ -166,6 +258,8 @@ export interface WorkerApi {
   nextTokens(text: string, k?: number): ReturnType<ModelService['nextTokens']>;
   generate(prompt: string, options: WireGenerateOptions): GenerationResult;
   record(texts: string[], options: WireRecordOptions): RecordResult;
+  embeddingPca(): EmbeddingProjection;
+  weightStats(name: string, bins?: number): WeightStats;
 }
 
 export type WorkerRequest = {
@@ -175,4 +269,4 @@ export type WorkerRequest = {
 export type WorkerMessage =
   | { id: number; ok: true; result: unknown }
   | { id: number; ok: false; error: string }
-  | { id: number; event: 'token'; delta: string };
+  | { id: number; event: 'token'; token: TokenEvent };

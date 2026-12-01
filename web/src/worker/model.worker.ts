@@ -36,11 +36,17 @@ async function handle(
       return { result: service.nextTokens(...request.args), transfer: [] };
     case 'generate': {
       const [prompt, options] = request.args;
-      const result = service.generate(prompt, options, (delta) =>
-        scope.postMessage({ id: request.id, event: 'token', delta }),
+      const result = service.generate(prompt, options, (token) =>
+        scope.postMessage({ id: request.id, event: 'token', token }),
       );
       return { result, transfer: [] };
     }
+    case 'embeddingPca': {
+      const result = service.embeddingPca();
+      return { result, transfer: [result.x.buffer, result.y.buffer] };
+    }
+    case 'weightStats':
+      return { result: service.weightStats(...request.args), transfer: [] };
     case 'record': {
       const result = service.record(...request.args);
       return { result, transfer: result.records.map((r) => r.data.buffer as ArrayBuffer) };
