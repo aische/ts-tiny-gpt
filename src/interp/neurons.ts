@@ -20,7 +20,7 @@ import { noGrad } from '../autograd/graph';
 import type { GPT } from '../model/gpt';
 import type { Tokenizer } from '../tokenizer/tokenizer';
 import { Rng } from '../util/rng';
-import { record } from './recorder';
+import { type ActivationRecord, record } from './recorder';
 
 export interface SweepOptions {
   /** Layers to analyse (default all). */
@@ -412,4 +412,44 @@ export function conceptScore(
     pValue: (extreme + 1) / (permutations + 1),
     permutations,
   };
+}
+
+/** One neuron's activation at every recorded position of an `mlp.hook_post` record. */
+export function neuronValues(record: ActivationRecord, neuron: number): number[] {
+  if (!/mlp\.hook_(post|pre)$/.test(record.site))
+    throw new RangeError(`${record.site} is not an MLP site`);
+  const width = record.shape[1] as number;
+  if (neuron < 0 || neuron >= width)
+    throw new RangeError(`neuron ${neuron} not in 0..${width - 1}`);
+  return record.positions.map((_, p) => record.data[p * width + neuron] as number);
+}
+
+/**
+ * Per layer, the k neurons with the highest activation anywhere in the
+ * recorded text (and where): "which neurons does this text light up?".
+ */
+export function mostActive(
+  records: ActivationRecord[],
+  k = 5,
+): { layer: number; neurons: { neuron: number; max: number; position: number }[] }[] {
+  return records
+    .filter((r) => /mlp\.hook_post$/.test(r.site))
+    .map((r) => {
+      const width = r.shape[1] as number;
+      const best = Array.from({ length: width }, (_, n) => {
+        let max = Number.NEGATIVE_INFINITY;
+        let position = -1;
+        r.positions.forEach((pos, p) => {
+          const v = r.data[p * width + n] as number;
+          if (v > max) {
+            max = v;
+            position = pos;
+          }
+        });
+        return { neuron: n, max, position };
+      });
+      best.sort((a, b) => b.max - a.max || a.neuron - b.neuron);
+      return { layer: r.layer as number, neurons: best.slice(0, k) };
+    })
+    .sort((a, b) => a.layer - b.layer);
 }

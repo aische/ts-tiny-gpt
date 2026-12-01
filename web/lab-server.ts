@@ -9,6 +9,8 @@
  *   GET /api/runs/<run>/<file>                        config.json | metrics.jsonl
  *   GET /api/experiments                              experiment records and their files
  *   GET /api/experiments/<experiment>/<run-id>/<file>
+ *   GET /api/data/<dataset>/<file>                    a prepared dataset's manifest.json | tokenizer.json |
+ *                                                     train.bin | val.bin (token ids, e.g. for neuron contexts)
  *
  * Every path segment must be a plain name (letters, digits, ".", "_", "-",
  * not starting with "."), so requests can't escape the three folders.
@@ -23,6 +25,8 @@ export interface LabRoots {
   checkpoints: string;
   runs: string;
   experiments: string;
+  /** Prepared datasets (data/prepared). */
+  data: string;
 }
 
 export interface LabResponse {
@@ -34,12 +38,14 @@ export interface LabResponse {
 const NAME = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
 const CHECKPOINT_FILES = new Set(['meta.json', 'model.safetensors', 'tokenizer.json']);
 const RUN_FILES = new Set(['config.json', 'metrics.jsonl']);
+const DATA_FILES = new Set(['manifest.json', 'tokenizer.json', 'train.bin', 'val.bin']);
 const TYPES: Record<string, string> = {
   '.json': 'application/json',
   '.jsonl': 'application/x-ndjson',
   '.md': 'text/markdown; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.safetensors': 'application/octet-stream',
+  '.bin': 'application/octet-stream',
 };
 
 const json = (value: unknown, status = 200): LabResponse => ({
@@ -148,6 +154,11 @@ export async function handleLabRequest(
     }
     if (rest.length === 3)
       return file(join(roots.experiments, ...(rest as [string, string, string])));
+  } else if (area === 'data') {
+    const [dataset, name] = rest;
+    if (rest.length === 2 && DATA_FILES.has(name as string)) {
+      return file(join(roots.data, dataset as string, name as string));
+    }
   }
   return notFound(pathname);
 }

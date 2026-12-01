@@ -648,3 +648,74 @@ label.check {
 .arc-token.future {
   opacity: 0.35;
 }
+
+/* --- 706: Neuron Explorer --- */
+h3 {
+  font-size: 0.95rem;
+  margin: 0.8rem 0 0.3rem;
+}
+.controls-row {
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+.neuron-grid {
+  cursor: pointer;
+  display: block;
+}
+.small-stat {
+  min-width: 120px;
+}
+.small-stat .stat-value {
+  font-size: 1.15rem;
+}
+.columns.tight {
+  gap: 0.5rem;
+}
+.contexts {
+  padding-left: 1.4rem;
+  margin: 0;
+}
+.contexts li {
+  margin: 0.2rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctx-value {
+  display: inline-block;
+  width: 3.2rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.shaded {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+.shade {
+  border-radius: 3px;
+}
+.contexts .shaded {
+  white-space: pre;
+}
+.probe-output {
+  margin: 0.6rem 0;
+}
+.probe-values {
+  max-width: 420px;
+}
+label.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+label.stacked textarea {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+table.concept th[scope="row"] {
+  width: 11rem;
+}

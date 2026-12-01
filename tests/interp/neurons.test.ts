@@ -4,11 +4,14 @@ import { decodeSweep, encodeSweep } from '../../src/interp/neuron-store';
 import {
   conceptScore,
   context,
+  mostActive,
   neuronIndex,
+  neuronValues,
   rankTokens,
   sweep,
   sweepWindows,
 } from '../../src/interp/neurons';
+import { record } from '../../src/interp/recorder';
 import { TEST_TINY_CONFIG, withVocab } from '../../src/model/config';
 import { GPT } from '../../src/model/gpt';
 import { trainBpe } from '../../src/tokenizer/bpe-train';
@@ -240,5 +243,29 @@ describe('conceptScore', () => {
     expect(c.effectSize).toBe(0);
     expect(c.pValue).toBe(1);
     expect(() => conceptScore(model, tokenizer, 0, 3, ['one'], groupA)).toThrow(/at least 2/);
+  });
+});
+
+describe('probe helpers', () => {
+  it('neuronValues reads one neuron at every token; mostActive ranks each layer’s neurons', () => {
+    const store = record(model, tokenizer, ['Good morrow, cousin. Is the day'], {
+      sites: /mlp\.hook_post$/,
+    });
+    const r = store.get('blocks.1.mlp.hook_post', 0);
+    const values = neuronValues(r, 7);
+    expect(values).toEqual(r.positions.map((_, p) => r.data[p * config.dFF + 7]));
+    const ranked = mostActive(store.records, 3);
+    expect(ranked.map((l) => l.layer)).toEqual([0, 1]);
+    const layer1 = ranked[1]?.neurons ?? [];
+    expect(layer1).toHaveLength(3);
+    const maxes = Array.from({ length: config.dFF }, (_, n) => Math.max(...neuronValues(r, n)));
+    const expected = [...maxes.keys()]
+      .sort((a, b) => (maxes[b] as number) - (maxes[a] as number))
+      .slice(0, 3);
+    expect(layer1.map((x) => x.neuron)).toEqual(expected);
+    expect(neuronValues(r, layer1[0]?.neuron as number)[layer1[0]?.position as number]).toBe(
+      layer1[0]?.max,
+    );
+    expect(() => neuronValues(store.get('blocks.0.mlp.hook_post', 0), 999)).toThrow(/neuron 999/);
   });
 });

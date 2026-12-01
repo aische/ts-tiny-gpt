@@ -25,6 +25,7 @@ beforeAll(async () => {
     checkpoints: join(root, 'checkpoints'),
     runs: join(root, 'runs'),
     experiments: join(root, 'experiments'),
+    data: join(root, 'data'),
   };
   const model = new GPT(TEST_TINY_CONFIG);
   const trainer = new Trainer(
@@ -50,6 +51,9 @@ beforeAll(async () => {
   await writeFile(join(roots.runs, 'demo', 'metrics.jsonl'), '{"type":"train","step":1}\n');
   await mkdir(join(roots.experiments, 'exp', '2026-01-01'), { recursive: true });
   await writeFile(join(roots.experiments, 'exp', '2026-01-01', 'report.md'), '# Report');
+  await mkdir(join(roots.data, 'shakes'), { recursive: true });
+  await writeFile(join(roots.data, 'shakes', 'val.bin'), new Uint8Array([1, 0, 2, 0]));
+  await writeFile(join(roots.data, 'shakes', 'secret.txt'), 'nope');
   // A file next to the served folders that a traversal would reach.
   await mkdir(join(root, 'outside'), { recursive: true });
   await writeFile(join(root, 'outside', 'report.md'), 'SECRET');
@@ -101,6 +105,14 @@ describe('lab server', () => {
     const report = await get('/api/experiments/exp/2026-01-01/report.md');
     expect(report.contentType).toContain('text/markdown');
     expect(text(report.body)).toBe('# Report');
+  });
+
+  it('serves prepared token files, and nothing else from data/', async () => {
+    const r = await get('/api/data/shakes/val.bin');
+    expect(r.status).toBe(200);
+    expect(Array.from(r.body as Uint8Array)).toEqual([1, 0, 2, 0]);
+    expect((await get('/api/data/shakes/secret.txt')).status).toBe(404);
+    expect((await get('/api/data/%2e%2e/outside/report.md')).status).toBe(400);
   });
 
   it('never leaves its three folders, even when ".." segments would reach a real file', async () => {

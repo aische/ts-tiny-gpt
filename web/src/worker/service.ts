@@ -9,6 +9,7 @@
 import { type GenerationResult, generate } from '../../../src/inference/generate';
 import { distribution } from '../../../src/inference/sampling';
 import { type HeadSummary, headSummaries } from '../../../src/interp/attention';
+import { type ConceptScore, conceptScore } from '../../../src/interp/neurons';
 import { pca } from '../../../src/interp/pca';
 import {
   type ActivationRecord,
@@ -244,6 +245,18 @@ export class ModelService {
     return headSummaries(record(model, tokenizer, texts, { sites: /attn\.hook_pattern$/ }).records);
   }
 
+  /** Does a neuron respond more to one group of texts than the other? (705) */
+  conceptScore(
+    layer: number,
+    neuron: number,
+    positives: string[],
+    negatives: string[],
+    options: { statistic?: 'max' | 'mean'; permutations?: number } = {},
+  ): ConceptScore {
+    const { model, tokenizer } = this.loaded();
+    return conceptScore(model, tokenizer, layer, neuron, positives, negatives, options);
+  }
+
   record(texts: string[], options: WireRecordOptions): RecordResult {
     const { model, tokenizer } = this.loaded();
     const sites = options.sites.map((s) => (typeof s === 'string' ? s : new RegExp(s.regex)));
@@ -268,6 +281,13 @@ export interface WorkerApi {
   embeddingPca(): EmbeddingProjection;
   weightStats(name: string, bins?: number): WeightStats;
   headSummaries(texts: string[]): HeadSummary[];
+  conceptScore(
+    layer: number,
+    neuron: number,
+    positives: string[],
+    negatives: string[],
+    options?: { statistic?: 'max' | 'mean'; permutations?: number },
+  ): ConceptScore;
 }
 
 export type WorkerRequest = {

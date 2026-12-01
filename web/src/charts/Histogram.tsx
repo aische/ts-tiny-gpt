@@ -4,18 +4,22 @@ export function Histogram({
   min,
   max,
   label,
+  log = false,
 }: {
   counts: number[];
   min: number;
   max: number;
   label: string;
+  /** Logarithmic heights (log10(1 + count)), so rare values in a long tail stay visible. */
+  log?: boolean;
 }) {
   const W = 520;
   const H = 160;
   const m = { left: 44, right: 8, top: 8, bottom: 24 };
-  const peak = Math.max(...counts, 1);
+  const h = (c: number) => (log ? Math.log10(1 + c) : c);
+  const peak = Math.max(...counts.map(h), 1e-9);
   const bw = (W - m.left - m.right) / counts.length;
-  const y = (c: number) => m.top + (H - m.top - m.bottom) * (1 - c / peak);
+  const y = (c: number) => m.top + (H - m.top - m.bottom) * (1 - h(c) / peak);
   const fmt = (v: number) => (Math.abs(v) < 0.01 && v !== 0 ? v.toExponential(1) : v.toFixed(3));
   return (
     <svg className="chart" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={label}>
@@ -44,8 +48,13 @@ export function Histogram({
         {fmt(max)}
       </text>
       <text className="tick" x={m.left - 6} y={m.top + 10} textAnchor="end">
-        {peak}
+        {Math.max(...counts)}
       </text>
+      {log && (
+        <text className="tick" x={W - m.right} y={m.top + 10} textAnchor="end">
+          log scale
+        </text>
+      )}
       <text className="tick" x={m.left - 6} y={H - m.bottom} textAnchor="end">
         0
       </text>

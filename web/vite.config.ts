@@ -14,6 +14,7 @@ export default defineConfig({
       checkpoints: join(ROOT, 'checkpoints'),
       runs: join(ROOT, 'runs'),
       experiments: join(ROOT, 'experiments'),
+      data: join(ROOT, 'data', 'prepared'),
     }),
   ],
   server: { fs: { allow: [ROOT] } },
