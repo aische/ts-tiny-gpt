@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "layers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "dFF": 512,
+  "vocabSize": 4000,
+  "topK": 20,
+  "tokens": 38540,
+  "range": [
+    -0.2,
+    4
+  ],
+  "bins": 60,
+  "rankK": 20,
+  "rankMinCount": 5,
+  "source": {
+    "checkpoint": "checkpoints/shakespeare-baseline/step-002250",
+    "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38",
+    "data": {
+      "dir": "data/prepared/tinyshakespeare-4k",
+      "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4",
+      "split": "val"
+    },
+    "options": {
+      "layers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seqLen": 128,
+      "minContext": 32,
+      "batchSize": 8,
+      "topK": 20
+    }
+  }
+}

@@ -20,6 +20,7 @@
     "tok": "tsx scripts/tok.ts",
     "exp:tokenizers": "tsx scripts/exp-tokenizer-compare.ts",
     "exp:shakespeare": "tsx scripts/exp-shakespeare.ts",
+    "neuron-sweep": "tsx scripts/neuron-sweep.ts",
     "bench": "tsx scripts/bench.ts",
     "demo:xor": "tsx scripts/demo-xor.ts",
     "demo:bigram": "tsx scripts/demo-bigram.ts",

@@ -45,6 +45,7 @@ pnpm check      # typecheck + lint + tests
 | `pnpm tok inspect --tok <json> [--file <f>]`                 | Summarize a tokenizer, optionally its use on a file                                                         |
 | `pnpm exp:tokenizers`                                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`)                                                    |
 | `pnpm exp:shakespeare --run <name>`                          | Write the experiment record of a training run (losses, baselines, samples, chart)                           |
+| `pnpm neuron-sweep --ckpt <checkpoint>`                      | Record what makes every MLP neuron fire, over the validation split (writes to `experiments/neuron-sweep/`)  |
 | `pnpm bench kernels [--threads 1,8]`                         | Measure matmul speed (GFLOP/s) on training-step shapes, per thread count                                    |
 | `pnpm bench model [--threads 1,8]`                           | Time full training steps of the spec model                                                                  |
 | `pnpm demo:xor`                                              | A small MLP learns XOR (Phase 2 milestone)                                                                  |

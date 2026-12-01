@@ -6,6 +6,9 @@ data/
 checkpoints/
 runs/
 
+# large numeric experiment outputs (regenerate from the record's manifest.json)
+experiments/**/*.safetensors
+
 # build output
 web/dist/
 *.tsbuildinfo
