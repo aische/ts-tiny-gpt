@@ -22,6 +22,7 @@
     "exp:shakespeare": "tsx scripts/exp-shakespeare.ts",
     "neuron-sweep": "tsx scripts/neuron-sweep.ts",
     "exp:similarity": "tsx scripts/exp-similarity.ts",
+    "exp:ablation": "tsx scripts/exp-ablation.ts",
     "bench": "tsx scripts/bench.ts",
     "demo:xor": "tsx scripts/demo-xor.ts",
     "demo:bigram": "tsx scripts/demo-bigram.ts",

@@ -24,34 +24,35 @@ pnpm check      # typecheck + lint + tests
 
 ## Commands
 
-| Command                                                      | What it does                                                                                                                 |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm test`                                                  | Run the test suite once, including the learning runs (~12 s)                                                                 |
-| `pnpm test:fast`                                             | Run the tests without the slow learning runs (~2 s)                                                                          |
-| `pnpm test:watch`                                            | Run tests in watch mode (skips the slow learning runs)                                                                       |
-| `pnpm typecheck`                                             | Type-check everything with `tsc`                                                                                             |
-| `pnpm lint`                                                  | Lint and check formatting with Biome                                                                                         |
-| `pnpm format`                                                | Format all files with Biome                                                                                                  |
-| `pnpm check`                                                 | Typecheck, lint and test                                                                                                     |
-| `pnpm data:fetch`                                            | Download Tiny Shakespeare to `data/raw/`                                                                                     |
-| `pnpm data:prep --input <file> --vocab <n>`                  | Clean, split, tokenize and save a training dataset to `data/prepared/`                                                       |
-| `pnpm train --data <dir> --run <name>`                       | Train a model on all CPU cores; writes `runs/<name>/` and `checkpoints/<name>/`                                              |
-| `pnpm train --resume checkpoints/<run>`                      | Continue a stopped run from its latest checkpoint (Ctrl-C saves one)                                                         |
-| `pnpm generate --ckpt checkpoints/<run> --prompt "ROMEO:\n"` | Generate text; `--steps 250,3000` compares checkpoints, `--show-probs`, `--interactive`                                      |
-| `pnpm lab`                                                   | Open the research lab in the browser (model in a Web Worker; reads `checkpoints/`, `runs/`, `experiments/`)                  |
-| `pnpm tok train --input <file> --vocab <n>`                  | Train a BPE tokenizer (saved to `data/tokenizers/`)                                                                          |
-| `pnpm tok encode --tok <json> <text>`                        | Show how text is split into tokens                                                                                           |
-| `pnpm tok decode --tok <json> <ids>`                         | Turn token ids back into text                                                                                                |
-| `pnpm tok inspect --tok <json> [--file <f>]`                 | Summarize a tokenizer, optionally its use on a file                                                                          |
-| `pnpm exp:tokenizers`                                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`)                                                                     |
-| `pnpm exp:shakespeare --run <name>`                          | Write the experiment record of a training run (losses, baselines, samples, chart)                                            |
-| `pnpm neuron-sweep --ckpt <checkpoint>`                      | Record what makes every MLP neuron fire, over the validation split (writes to `experiments/neuron-sweep/`)                   |
-| `pnpm exp:similarity`                                        | Compare word and sentence representations across layers against a random-pair baseline (writes to `experiments/similarity/`) |
-| `pnpm bench kernels [--threads 1,8]`                         | Measure matmul speed (GFLOP/s) on training-step shapes, per thread count                                                     |
-| `pnpm bench model [--threads 1,8]`                           | Time full training steps of the spec model                                                                                   |
-| `pnpm demo:xor`                                              | A small MLP learns XOR (Phase 2 milestone)                                                                                   |
-| `pnpm demo:bigram`                                           | A neural bigram language model on Tiny Shakespeare                                                                           |
-| `pnpm parity:export`                                         | Export a model for the PyTorch parity check (see `tools/README.md`)                                                          |
+| Command                                                      | What it does                                                                                                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`                                                  | Run the test suite once, including the learning runs (~12 s)                                                                    |
+| `pnpm test:fast`                                             | Run the tests without the slow learning runs (~2 s)                                                                             |
+| `pnpm test:watch`                                            | Run tests in watch mode (skips the slow learning runs)                                                                          |
+| `pnpm typecheck`                                             | Type-check everything with `tsc`                                                                                                |
+| `pnpm lint`                                                  | Lint and check formatting with Biome                                                                                            |
+| `pnpm format`                                                | Format all files with Biome                                                                                                     |
+| `pnpm check`                                                 | Typecheck, lint and test                                                                                                        |
+| `pnpm data:fetch`                                            | Download Tiny Shakespeare to `data/raw/`                                                                                        |
+| `pnpm data:prep --input <file> --vocab <n>`                  | Clean, split, tokenize and save a training dataset to `data/prepared/`                                                          |
+| `pnpm train --data <dir> --run <name>`                       | Train a model on all CPU cores; writes `runs/<name>/` and `checkpoints/<name>/`                                                 |
+| `pnpm train --resume checkpoints/<run>`                      | Continue a stopped run from its latest checkpoint (Ctrl-C saves one)                                                            |
+| `pnpm generate --ckpt checkpoints/<run> --prompt "ROMEO:\n"` | Generate text; `--steps 250,3000` compares checkpoints, `--show-probs`, `--interactive`                                         |
+| `pnpm lab`                                                   | Open the research lab in the browser (model in a Web Worker; reads `checkpoints/`, `runs/`, `experiments/`)                     |
+| `pnpm tok train --input <file> --vocab <n>`                  | Train a BPE tokenizer (saved to `data/tokenizers/`)                                                                             |
+| `pnpm tok encode --tok <json> <text>`                        | Show how text is split into tokens                                                                                              |
+| `pnpm tok decode --tok <json> <ids>`                         | Turn token ids back into text                                                                                                   |
+| `pnpm tok inspect --tok <json> [--file <f>]`                 | Summarize a tokenizer, optionally its use on a file                                                                             |
+| `pnpm exp:tokenizers`                                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`)                                                                        |
+| `pnpm exp:shakespeare --run <name>`                          | Write the experiment record of a training run (losses, baselines, samples, chart)                                               |
+| `pnpm neuron-sweep --ckpt <checkpoint>`                      | Record what makes every MLP neuron fire, over the validation split (writes to `experiments/neuron-sweep/`)                      |
+| `pnpm exp:similarity`                                        | Compare word and sentence representations across layers against a random-pair baseline (writes to `experiments/similarity/`)    |
+| `pnpm exp:ablation`                                          | Switch heads and neurons off and measure the effect on loss, predictions and generated text (writes to `experiments/ablation/`) |
+| `pnpm bench kernels [--threads 1,8]`                         | Measure matmul speed (GFLOP/s) on training-step shapes, per thread count                                                        |
+| `pnpm bench model [--threads 1,8]`                           | Time full training steps of the spec model                                                                                      |
+| `pnpm demo:xor`                                              | A small MLP learns XOR (Phase 2 milestone)                                                                                      |
+| `pnpm demo:bigram`                                           | A neural bigram language model on Tiny Shakespeare                                                                              |
+| `pnpm parity:export`                                         | Export a model for the PyTorch parity check (see `tools/README.md`)                                                             |
 
 More commands (interpretability) arrive with later phases.
 
