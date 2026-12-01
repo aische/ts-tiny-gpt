@@ -531,3 +531,120 @@ label.check {
 .tooltip table td {
   padding: 0.05rem 0.3rem;
 }
+
+/* --- 704: Attention Explorer --- */
+.note {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0.5rem 0 1rem;
+}
+.small {
+  font-size: 0.8rem;
+}
+.strong {
+  font-weight: 650;
+}
+.token-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.token-chip {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8rem;
+  white-space: pre;
+}
+.token-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.columns.attention {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+.selectors .tabs {
+  flex-wrap: wrap;
+}
+.heatmap canvas.masked {
+  /* Masked cells are transparent: the empty card surface shows through. */
+  background: transparent;
+}
+.heatmap-collabels {
+  display: flex;
+  height: 64px;
+  align-items: flex-end;
+}
+.heatmap-collabel {
+  overflow: visible;
+  height: 64px;
+  position: relative;
+}
+.heatmap-collabel span {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform-origin: left bottom;
+  transform: rotate(-60deg);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  white-space: pre;
+  color: var(--muted);
+}
+.heatmap-collabel.active span {
+  color: var(--text);
+  font-weight: 600;
+}
+.head-grid {
+  display: grid;
+  gap: 0.35rem;
+  align-items: center;
+  justify-items: center;
+}
+.head-row {
+  display: contents;
+}
+.thumb-button {
+  padding: 2px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 6px;
+}
+.thumb-button.active {
+  border-color: var(--accent);
+}
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.thumb-button {
+  width: 100%;
+}
+.arcs {
+  overflow-x: auto;
+}
+.arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+.arc-token {
+  fill: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+}
+.arc-token.active {
+  fill: var(--text);
+  font-weight: 700;
+}
+.arc-token.future {
+  opacity: 0.35;
+}

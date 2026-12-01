@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, type RunCheckpoints } from './api';
 import { modelClient } from './lab';
+import { AttentionExplorer } from './views/AttentionExplorer';
 import { ModelExplorer } from './views/ModelExplorer';
 import { Placeholder } from './views/Placeholder';
 import { TextGeneration } from './views/TextGeneration';
@@ -10,7 +11,7 @@ import type { ModelInfo } from './worker/service';
 const SECTIONS = [
   { id: 'model', label: 'Model Explorer', issue: null },
   { id: 'generate', label: 'Text Generation', issue: null },
-  { id: 'attention', label: 'Attention Explorer', issue: 704 },
+  { id: 'attention', label: 'Attention Explorer', issue: null },
   { id: 'neurons', label: 'Neuron Explorer', issue: 706 },
   { id: 'training', label: 'Training Dashboard', issue: 707 },
   { id: 'experiments', label: 'Experiment Lab', issue: 805 },
@@ -172,6 +173,8 @@ export function App() {
             <ModelExplorer info={info} />
           ) : current.id === 'generate' ? (
             <TextGeneration info={info} runs={runs} />
+          ) : current.id === 'attention' ? (
+            <AttentionExplorer info={info} />
           ) : (
             <Placeholder title={current.label} issue={current.issue} />
           )}

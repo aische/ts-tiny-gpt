@@ -13,6 +13,8 @@ import type { EmbeddingProjection, ModelInfo, RecordResult, WeightStats } from '
 
 const fmt = (n: number) => n.toLocaleString('en');
 const show = (token: string) => JSON.stringify(token).slice(1, -1);
+/** Keys after the query don't exist for causal attention: drawn empty. */
+const causalMask = (q: number, k: number) => k > q;
 
 /** Parameters per part of the model: embeddings, each block, the final LayerNorm. */
 function groups(info: ModelInfo) {
@@ -155,7 +157,7 @@ function Activations({ info, site }: { info: ModelInfo; site: string }) {
             isPattern ? `attends to "${show(tokens[c] ?? '')}" (pos ${c})` : `${colName} ${c}`
           }
           scale={isPattern ? 'sequential' : 'diverging'}
-          {...(isPattern ? { range: [0, 1] as [number, number] } : {})}
+          {...(isPattern ? { range: [0, 1] as [number, number], mask: causalMask } : {})}
           ariaLabel={`${site} activations for the prompt`}
         />
       )}

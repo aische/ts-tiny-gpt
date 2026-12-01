@@ -45,6 +45,8 @@ async function handle(
       const result = service.embeddingPca();
       return { result, transfer: [result.x.buffer, result.y.buffer] };
     }
+    case 'headSummaries':
+      return { result: service.headSummaries(...request.args), transfer: [] };
     case 'weightStats':
       return { result: service.weightStats(...request.args), transfer: [] };
     case 'record': {

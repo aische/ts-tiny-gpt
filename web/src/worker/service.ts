@@ -8,6 +8,7 @@
  */
 import { type GenerationResult, generate } from '../../../src/inference/generate';
 import { distribution } from '../../../src/inference/sampling';
+import { type HeadSummary, headSummaries } from '../../../src/interp/attention';
 import { pca } from '../../../src/interp/pca';
 import {
   type ActivationRecord,
@@ -237,6 +238,12 @@ export class ModelService {
     return { name, shape: [...t.shape], mean, std: Math.sqrt(sq / t.numel), min, max, counts };
   }
 
+  /** Per-head attention summaries over a batch of texts (each at most nCtx tokens). */
+  headSummaries(texts: string[]): HeadSummary[] {
+    const { model, tokenizer } = this.loaded();
+    return headSummaries(record(model, tokenizer, texts, { sites: /attn\.hook_pattern$/ }).records);
+  }
+
   record(texts: string[], options: WireRecordOptions): RecordResult {
     const { model, tokenizer } = this.loaded();
     const sites = options.sites.map((s) => (typeof s === 'string' ? s : new RegExp(s.regex)));
@@ -260,6 +267,7 @@ export interface WorkerApi {
   record(texts: string[], options: WireRecordOptions): RecordResult;
   embeddingPca(): EmbeddingProjection;
   weightStats(name: string, bins?: number): WeightStats;
+  headSummaries(texts: string[]): HeadSummary[];
 }
 
 export type WorkerRequest = {
