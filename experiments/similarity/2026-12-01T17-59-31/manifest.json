@@ -1,0 +1,257 @@
+{
+  "experiment": "similarity",
+  "runId": "2026-12-01T17-59-31",
+  "createdAt": "2026-12-01T17:59:31.269Z",
+  "git": {
+    "sha": "4db6365a8fad12e4db2dd2abff8a31ea08b1a39a",
+    "dirty": true
+  },
+  "command": "pnpm exp:similarity",
+  "checkpoint": "checkpoints/shakespeare-baseline/step-002250",
+  "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38",
+  "data": {
+    "dir": "data/prepared/tinyshakespeare-4k",
+    "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4"
+  },
+  "config": {
+    "related": [
+      [
+        "king",
+        "queen"
+      ],
+      [
+        "dog",
+        "cat"
+      ],
+      [
+        "happy",
+        "joyful"
+      ],
+      [
+        "car",
+        "automobile"
+      ],
+      [
+        "lord",
+        "lady"
+      ],
+      [
+        "father",
+        "mother"
+      ],
+      [
+        "day",
+        "night"
+      ],
+      [
+        "sword",
+        "dagger"
+      ]
+    ],
+    "controls": [
+      [
+        "king",
+        "cat"
+      ],
+      [
+        "dog",
+        "joyful"
+      ],
+      [
+        "happy",
+        "automobile"
+      ],
+      [
+        "queen",
+        "sword"
+      ],
+      [
+        "father",
+        "night"
+      ]
+    ],
+    "contexts": [
+      "I saw the {w} today.",
+      "O, the {w}!",
+      "And there the {w} stood,",
+      "What is the {w}?",
+      "Speak not of the {w}."
+    ],
+    "randomPairs": 400,
+    "baselineWords": [
+      "the",
+      "and",
+      "you",
+      "that",
+      "not",
+      "with",
+      "your",
+      "for",
+      "his",
+      "have",
+      "this",
+      "him",
+      "thou",
+      "will",
+      "thy",
+      "but",
+      "all",
+      "her",
+      "shall",
+      "our",
+      "thee",
+      "are",
+      "what",
+      "good",
+      "from",
+      "more",
+      "them",
+      "now",
+      "their",
+      "was",
+      "would",
+      "here",
+      "they",
+      "love",
+      "man",
+      "sir",
+      "then",
+      "say",
+      "she",
+      "let",
+      "hath",
+      "well",
+      "one",
+      "come",
+      "know",
+      "may",
+      "must",
+      "make",
+      "were",
+      "there",
+      "than",
+      "like",
+      "should",
+      "death",
+      "upon",
+      "had",
+      "see",
+      "which",
+      "yet",
+      "did",
+      "out",
+      "too",
+      "speak",
+      "some",
+      "when",
+      "how",
+      "time",
+      "can",
+      "mine",
+      "heart",
+      "brother",
+      "such",
+      "these",
+      "life",
+      "give",
+      "hear",
+      "take",
+      "son",
+      "think",
+      "tell",
+      "art",
+      "much",
+      "most",
+      "made",
+      "blood",
+      "men",
+      "where",
+      "fair",
+      "hand",
+      "true",
+      "honour",
+      "noble",
+      "cannot",
+      "never",
+      "any",
+      "been",
+      "look",
+      "who",
+      "part",
+      "doth",
+      "own",
+      "great",
+      "fear",
+      "again",
+      "name",
+      "sweet",
+      "done",
+      "way",
+      "nor",
+      "grace",
+      "world",
+      "before",
+      "both",
+      "very",
+      "off",
+      "down",
+      "call",
+      "heaven",
+      "myself",
+      "dead",
+      "other",
+      "hast",
+      "live",
+      "eyes",
+      "friends",
+      "bear",
+      "thus",
+      "leave",
+      "die",
+      "being",
+      "poor",
+      "head",
+      "stand",
+      "ever",
+      "away",
+      "many",
+      "crown",
+      "soul",
+      "stay",
+      "set",
+      "rest",
+      "wife",
+      "old",
+      "gone",
+      "word",
+      "comes",
+      "house",
+      "those",
+      "against",
+      "nothing"
+    ],
+    "sentences": [
+      [
+        "The king is dead.",
+        "The queen is dead.",
+        "a word swapped for a related one"
+      ],
+      [
+        "The king is dead.",
+        "Long live the king!",
+        "same topic, different words"
+      ],
+      [
+        "The king is dead.",
+        "Give me some wine.",
+        "unrelated"
+      ],
+      [
+        "I love thee well.",
+        "I hate thee well.",
+        "one word swapped for its opposite"
+      ]
+    ],
+    "seed": "similarity"
+  }
+}
