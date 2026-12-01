@@ -6,9 +6,9 @@
  * several B·H·T·T intermediates per layer.
  */
 
+import { getBackend } from '../tensor/backend';
 import { scale as scaleKernel } from '../tensor/kernels/elementwise';
 import { LAYERNORM_EPS, layerNormBackward, layerNormForward } from '../tensor/kernels/layernorm';
-import { batchedMatmul, batchedMatmulABt, batchedMatmulAtB } from '../tensor/kernels/matmul';
 import { causalSoftmax, softmaxBackward } from '../tensor/kernels/softmax';
 import { crossEntropy } from '../tensor/kernels/xent';
 import { allocate, Tensor } from '../tensor/tensor';
@@ -142,7 +142,7 @@ export function attentionPattern(q: Tensor, k: Tensor): Tensor {
   const BH = B * H;
   const invSqrtD = 1 / Math.sqrt(D);
   const P = new Tensor(allocate(q.dtype, BH * T * T), [B, H, T, T]);
-  batchedMatmulABt(q.data, k.data, P.data, BH, T, D, T); // S = q·kᵀ
+  getBackend().batchedMatmulABt(q.data, k.data, P.data, BH, T, D, T); // S = q·kᵀ
   scaleKernel(P.data, invSqrtD, P.data);
   causalSoftmax(P.data, P.data, T); // P = causalSoftmax(S / √D), in place
 
@@ -150,8 +150,9 @@ export function attentionPattern(q: Tensor, k: Tensor): Tensor {
     const dS = allocate(q.dtype, BH * T * T);
     softmaxBackward(P.data, dP.data, dS, BH * T, T);
     scaleKernel(dS, invSqrtD, dS);
-    if (q.requiresGrad) batchedMatmul(dS, k.data, gradOf(q).data, BH, T, T, D, true); // dq += dS·k/√D
-    if (k.requiresGrad) batchedMatmulAtB(dS, q.data, gradOf(k).data, BH, T, T, D, true); // dk += dSᵀ·q/√D
+    if (q.requiresGrad) getBackend().batchedMatmul(dS, k.data, gradOf(q).data, BH, T, T, D, true); // dq += dS·k/√D
+    if (k.requiresGrad)
+      getBackend().batchedMatmulAtB(dS, q.data, gradOf(k).data, BH, T, T, D, true); // dk += dSᵀ·q/√D
   });
 }
 
@@ -166,10 +167,12 @@ export function attend(P: Tensor, v: Tensor): Tensor {
   if (P.dtype !== v.dtype) throw new TypeError('attend: mixed dtypes');
   const BH = B * H;
   const out = new Tensor(allocate(v.dtype, numel(v.shape)), v.shape);
-  batchedMatmul(P.data, v.data, out.data, BH, T, T, D);
+  getBackend().batchedMatmul(P.data, v.data, out.data, BH, T, T, D);
 
   return record(out, 'attend', [P, v], (dO) => {
-    if (v.requiresGrad) batchedMatmulAtB(P.data, dO.data, gradOf(v).data, BH, T, T, D, true); // dv += Pᵀ·dO
-    if (P.requiresGrad) batchedMatmulABt(dO.data, v.data, gradOf(P).data, BH, T, D, T, true); // dP += dO·vᵀ
+    if (v.requiresGrad)
+      getBackend().batchedMatmulAtB(P.data, dO.data, gradOf(v).data, BH, T, T, D, true); // dv += Pᵀ·dO
+    if (P.requiresGrad)
+      getBackend().batchedMatmulABt(dO.data, v.data, gradOf(P).data, BH, T, D, T, true); // dP += dO·vᵀ
   });
 }

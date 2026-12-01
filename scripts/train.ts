@@ -9,6 +9,8 @@
  * Training (defaults in DEFAULT_TRAIN_CONFIG): --steps --batch --seq --accum --lr
  * --min-lr-ratio --warmup --wd --clip --eval-every --eval-batches (a number or "all")
  * --ckpt-every --layer-stats-every --seed.
+ * Speed: --backend workers|cpu (default workers: matmuls on all cores, bit-identical
+ * results to cpu), --threads N (default: all cores).
  * Other: --keep-last N (keep only the newest N checkpoints), --print-every 1, --force.
  *
  * Writes runs/<run>/config.json, runs/<run>/metrics.jsonl and
@@ -32,6 +34,8 @@ import { listCheckpoints, loadCheckpoint, saveCheckpoint } from '../src/node/fs-
 import { loadDataset } from '../src/node/fs-dataset';
 import { writeFileAtomic } from '../src/node/fs-io';
 import { JsonlWriter, toJson, truncateMetrics } from '../src/node/fs-metrics';
+import { createWorkerBackend } from '../src/node/matmul-workers';
+import { setBackend } from '../src/tensor/backend';
 import {
   DEFAULT_TRAIN_CONFIG,
   type TrainConfig,
@@ -79,6 +83,8 @@ const { values } = parseArgs({
     'ckpt-every': { type: 'string' },
     'layer-stats-every': { type: 'string' },
     seed: { type: 'string' },
+    backend: { type: 'string', default: 'workers' },
+    threads: { type: 'string' },
     'keep-last': { type: 'string', default: '0' },
     'print-every': { type: 'string', default: '1' },
     force: { type: 'boolean', default: false },
@@ -193,6 +199,17 @@ const gitInfo = {
   dirty: (git('status', '--porcelain', '--untracked-files=no') ?? '') !== '',
 };
 const dataInfo = { dir: relative(ROOT, dataDir), manifestHash: dataset.manifestHash };
+
+// Backends give bit-identical results, so they can differ between a run and its resume.
+if (values.backend !== 'cpu' && values.backend !== 'workers') {
+  fail(`Unknown --backend "${values.backend}" (use workers or cpu)`);
+}
+const backend =
+  values.backend === 'workers'
+    ? await createWorkerBackend(values.threads ? { threads: Number(values.threads) } : {})
+    : undefined;
+if (backend) setBackend(backend);
+const backendName = backend?.name ?? 'cpu';
 const modelSeed = values['model-seed'] ?? 'gpt';
 const model = new GPT(modelConfig, { seed: modelSeed, dtype: ckpt?.meta.model.dtype ?? 'f32' });
 
@@ -255,13 +272,15 @@ if (ckpt) {
       checkpoint: relative(ROOT, ckpt.dir),
       step: trainer.step,
       git: gitInfo,
+      backend: backendName,
       droppedMetricLines: dropped,
     },
   ];
   await writeFileAtomic(configPath, `${toJson(config, 2)}\n`);
   console.log(
     `Resuming run ${run} from ${relative(ROOT, ckpt.dir)} at step ${trainer.step}/${trainConfig.steps}` +
-      (dropped > 0 ? ` (dropped ${dropped} metric lines after that step)` : ''),
+      (dropped > 0 ? ` (dropped ${dropped} metric lines after that step)` : '') +
+      `, backend ${backendName}`,
   );
 } else {
   await writeFileAtomic(
@@ -283,14 +302,18 @@ if (ckpt) {
           trainTokens: dataset.train.length,
           valTokens: dataset.val.length,
         },
-        runtime: { node: process.version, platform: `${process.platform}-${process.arch}` },
+        runtime: {
+          node: process.version,
+          platform: `${process.platform}-${process.arch}`,
+          backend: backendName,
+        },
       },
       2,
     )}\n`,
   );
   console.log(
     `Run ${run}: ${presetName} model (${fmt(model.paramCount())} params, vocab ${fmt(modelConfig.vocabSize)}), ` +
-      `${fmt(dataset.train.length)} training tokens, ${trainConfig.steps} steps of ${trainConfig.batchSize}×${trainConfig.seqLen} tokens`,
+      `${fmt(dataset.train.length)} training tokens, ${trainConfig.steps} steps of ${trainConfig.batchSize}×${trainConfig.seqLen} tokens, backend ${backendName}`,
   );
 }
 

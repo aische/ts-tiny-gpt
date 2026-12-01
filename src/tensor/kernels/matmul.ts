@@ -9,7 +9,8 @@
  *   matmulAtB  C[K,N] = A[M,K]ᵀ · B[M,N]    dW = Xᵀ·dY
  *
  * Each loop order keeps the innermost loop walking memory contiguously, which
- * is most of what makes a JS matmul fast.
+ * is most of what makes a JS matmul fast. The loops live in matmul-core.ts, so
+ * the worker-thread backend runs exactly the same code on slices of rows.
  *
  * With `accumulate`, results are added to `out` instead of overwriting it.
  * Backward passes use this to sum gradients without a temporary array.
@@ -21,6 +22,7 @@
  */
 import type { Data } from '../tensor';
 import { checkLength, checkNoOverlap } from './check';
+import { matmulABtRows, matmulAtBRows, matmulRows } from './matmul-core';
 
 /** C[M,N] = A[M,K] · B[K,N]. Loop order i-k-j: the inner loop runs along rows of B and C. */
 export function matmul(
@@ -38,18 +40,7 @@ export function matmul(
   checkNoOverlap(out, a, 'A', 'matmul');
   checkNoOverlap(out, b, 'B', 'matmul');
 
-  for (let i = 0; i < M; i++) {
-    const cRow = i * N;
-    if (!accumulate) out.fill(0, cRow, cRow + N);
-    const aRow = i * K;
-    for (let k = 0; k < K; k++) {
-      const aik = a[aRow + k] as number;
-      const bRow = k * N;
-      for (let j = 0; j < N; j++) {
-        out[cRow + j] = (out[cRow + j] as number) + aik * (b[bRow + j] as number);
-      }
-    }
-  }
+  matmulRows(a, b, out, K, N, 0, M, accumulate);
 }
 
 /** C[M,N] = A[M,K] · Bᵀ, where B is stored as [N,K]. Each entry is a dot product of two rows. */
@@ -68,16 +59,7 @@ export function matmulABt(
   checkNoOverlap(out, a, 'A', 'matmulABt');
   checkNoOverlap(out, b, 'B', 'matmulABt');
 
-  for (let i = 0; i < M; i++) {
-    const aRow = i * K;
-    const cRow = i * N;
-    for (let j = 0; j < N; j++) {
-      const bRow = j * K;
-      let sum = 0;
-      for (let k = 0; k < K; k++) sum += (a[aRow + k] as number) * (b[bRow + k] as number);
-      out[cRow + j] = accumulate ? (out[cRow + j] as number) + sum : sum;
-    }
-  }
+  matmulABtRows(a, b, out, K, N, 0, M, accumulate);
 }
 
 /** C[K,N] = Aᵀ · B, where A is [M,K] and B is [M,N]. Loop order m-k-j: each row pair adds an outer product. */
@@ -96,18 +78,7 @@ export function matmulAtB(
   checkNoOverlap(out, a, 'A', 'matmulAtB');
   checkNoOverlap(out, b, 'B', 'matmulAtB');
 
-  if (!accumulate) out.fill(0);
-  for (let m = 0; m < M; m++) {
-    const aRow = m * K;
-    const bRow = m * N;
-    for (let k = 0; k < K; k++) {
-      const amk = a[aRow + k] as number;
-      const cRow = k * N;
-      for (let j = 0; j < N; j++) {
-        out[cRow + j] = (out[cRow + j] as number) + amk * (b[bRow + j] as number);
-      }
-    }
-  }
+  matmulAtBRows(a, b, out, M, K, N, 0, K, accumulate);
 }
 
 type MatmulKernel = typeof matmul;
