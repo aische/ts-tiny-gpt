@@ -24,27 +24,28 @@ pnpm check      # typecheck + lint + tests
 
 ## Commands
 
-| Command                                      | What it does                                                        |
-| -------------------------------------------- | ------------------------------------------------------------------- |
-| `pnpm test`                                  | Run the test suite once                                             |
-| `pnpm test:watch`                            | Run tests in watch mode                                             |
-| `pnpm typecheck`                             | Type-check everything with `tsc`                                    |
-| `pnpm lint`                                  | Lint and check formatting with Biome                                |
-| `pnpm format`                                | Format all files with Biome                                         |
-| `pnpm check`                                 | Typecheck, lint and test                                            |
-| `pnpm data:fetch`                            | Download Tiny Shakespeare to `data/raw/`                            |
-| `pnpm tok train --input <file> --vocab <n>`  | Train a BPE tokenizer (saved to `data/tokenizers/`)                 |
-| `pnpm tok encode --tok <json> <text>`        | Show how text is split into tokens                                  |
-| `pnpm tok decode --tok <json> <ids>`         | Turn token ids back into text                                       |
-| `pnpm tok inspect --tok <json> [--file <f>]` | Summarize a tokenizer, optionally its use on a file                 |
-| `pnpm exp:tokenizers`                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`)            |
-| `pnpm bench kernels`                         | Measure matmul speed (GFLOP/s) on training-step shapes              |
-| `pnpm bench model`                           | Time full training steps of the spec model                          |
-| `pnpm demo:xor`                              | A small MLP learns XOR (Phase 2 milestone)                          |
-| `pnpm demo:bigram`                           | A neural bigram language model on Tiny Shakespeare                  |
-| `pnpm parity:export`                         | Export a model for the PyTorch parity check (see `tools/README.md`) |
+| Command                                      | What it does                                                           |
+| -------------------------------------------- | ---------------------------------------------------------------------- |
+| `pnpm test`                                  | Run the test suite once                                                |
+| `pnpm test:watch`                            | Run tests in watch mode                                                |
+| `pnpm typecheck`                             | Type-check everything with `tsc`                                       |
+| `pnpm lint`                                  | Lint and check formatting with Biome                                   |
+| `pnpm format`                                | Format all files with Biome                                            |
+| `pnpm check`                                 | Typecheck, lint and test                                               |
+| `pnpm data:fetch`                            | Download Tiny Shakespeare to `data/raw/`                               |
+| `pnpm data:prep --input <file> --vocab <n>`  | Clean, split, tokenize and save a training dataset to `data/prepared/` |
+| `pnpm tok train --input <file> --vocab <n>`  | Train a BPE tokenizer (saved to `data/tokenizers/`)                    |
+| `pnpm tok encode --tok <json> <text>`        | Show how text is split into tokens                                     |
+| `pnpm tok decode --tok <json> <ids>`         | Turn token ids back into text                                          |
+| `pnpm tok inspect --tok <json> [--file <f>]` | Summarize a tokenizer, optionally its use on a file                    |
+| `pnpm exp:tokenizers`                        | Compare 2k/4k/8k vocabularies (writes to `experiments/`)               |
+| `pnpm bench kernels`                         | Measure matmul speed (GFLOP/s) on training-step shapes                 |
+| `pnpm bench model`                           | Time full training steps of the spec model                             |
+| `pnpm demo:xor`                              | A small MLP learns XOR (Phase 2 milestone)                             |
+| `pnpm demo:bigram`                           | A neural bigram language model on Tiny Shakespeare                     |
+| `pnpm parity:export`                         | Export a model for the PyTorch parity check (see `tools/README.md`)    |
 
-More commands (data preparation, training, generation, interpretability) arrive with later phases.
+More commands (training, generation, interpretability) arrive with later phases.
 
 ## Roadmap
 
