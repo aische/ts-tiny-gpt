@@ -7,6 +7,8 @@
  *   GET /api/checkpoints/<run>/<checkpoint>/<file>    meta.json | model.safetensors | tokenizer.json
  *   GET /api/runs                                     runs with their config.json
  *   GET /api/runs/<run>/<file>                        config.json | metrics.jsonl
+ *                                                     (?from=<byte> returns only what was appended after that
+ *                                                     offset, so a dashboard can follow a running training)
  *   GET /api/experiments                              experiment records and their files
  *   GET /api/experiments/<experiment>/<run-id>/<file>
  *   GET /api/data/<dataset>/<file>                    a prepared dataset's manifest.json | tokenizer.json |
@@ -16,7 +18,7 @@
  * not starting with "."), so requests can't escape the three folders.
  */
 import { existsSync } from 'node:fs';
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { open, readdir, readFile, stat } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
@@ -64,12 +66,23 @@ async function dirs(path: string): Promise<string[]> {
     .sort();
 }
 
-async function file(path: string): Promise<LabResponse> {
+/** A file, or with `from` only its bytes from that offset on. */
+async function file(path: string, from = 0): Promise<LabResponse> {
   if (!existsSync(path) || !(await stat(path)).isFile())
     return notFound(path.split('/').slice(-3).join('/'));
   const ext = path.slice(path.lastIndexOf('.'));
   const type = TYPES[ext] ?? 'application/octet-stream';
-  return { status: 200, contentType: type, body: new Uint8Array(await readFile(path)) };
+  if (from === 0)
+    return { status: 200, contentType: type, body: new Uint8Array(await readFile(path)) };
+  const handle = await open(path, 'r');
+  try {
+    const { size } = await handle.stat();
+    const body = new Uint8Array(Math.max(0, size - from));
+    if (body.length > 0) await handle.read(body, 0, body.length, from);
+    return { status: 200, contentType: type, body };
+  } finally {
+    await handle.close();
+  }
 }
 
 async function readJson(path: string): Promise<unknown> {
@@ -96,6 +109,8 @@ async function listCheckpoints(root: string) {
         valLoss: meta.training?.lastEval?.valLoss ?? null,
         valStep: meta.training?.lastEval?.step ?? null,
         params: meta.model?.params ?? null,
+        bytes:
+          (await stat(join(root, run, name, 'model.safetensors')).catch(() => null))?.size ?? null,
         createdAt: meta.createdAt ?? null,
       });
     }
@@ -112,6 +127,7 @@ async function listCheckpoints(root: string) {
 export async function handleLabRequest(
   pathname: string,
   roots: LabRoots,
+  search: URLSearchParams = new URLSearchParams(),
 ): Promise<LabResponse | null> {
   if (!pathname.startsWith('/api/')) return null;
   const parts = pathname.slice('/api/'.length).split('/').filter(Boolean).map(decodeURIComponent);
@@ -128,17 +144,25 @@ export async function handleLabRequest(
     if (rest.length === 0) {
       const runs = [];
       for (const run of await dirs(roots.runs)) {
+        const metrics = await stat(join(roots.runs, run, 'metrics.jsonl')).catch(() => null);
         runs.push({
           run,
           config: await readJson(join(roots.runs, run, 'config.json')),
-          hasMetrics: existsSync(join(roots.runs, run, 'metrics.jsonl')),
+          hasMetrics: metrics !== null,
+          metricsBytes: metrics?.size ?? 0,
+          /** Last write, to tell a run in progress from a finished one. */
+          metricsModifiedMs: metrics?.mtimeMs ?? null,
         });
       }
       return json(runs);
     }
     const [run, name] = rest;
-    if (rest.length === 2 && RUN_FILES.has(name as string))
-      return file(join(roots.runs, run as string, name as string));
+    if (rest.length === 2 && RUN_FILES.has(name as string)) {
+      const from = Number(search.get('from') ?? 0);
+      if (!(Number.isInteger(from) && from >= 0))
+        return json({ error: 'from must be a byte offset' }, 400);
+      return file(join(roots.runs, run as string, name as string), from);
+    }
   } else if (area === 'experiments') {
     if (rest.length === 0) {
       const records = [];
@@ -166,14 +190,15 @@ export async function handleLabRequest(
 /** Vite plugin serving the lab API from both the dev and the preview server. */
 export function labServer(roots: LabRoots): Plugin {
   const middleware = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
-    const pathname = new URL(req.url ?? '/', 'http://lab').pathname;
+    const url = new URL(req.url ?? '/', 'http://lab');
+    const pathname = url.pathname;
     if (!pathname.startsWith('/api/')) return next();
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, { 'Content-Type': 'application/json' }).end('{"error":"read-only"}');
       return;
     }
     try {
-      const response = (await handleLabRequest(pathname, roots)) as LabResponse;
+      const response = (await handleLabRequest(pathname, roots, url.searchParams)) as LabResponse;
       res.writeHead(response.status, {
         'Content-Type': response.contentType,
         'Cache-Control': 'no-store',

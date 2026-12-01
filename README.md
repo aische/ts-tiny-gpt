@@ -8,7 +8,7 @@ The aim is understanding: build the smallest useful language model whose interna
 
 ## Status
 
-Early development. Phases 0–6 are done: foundations, a BPE tokenizer, a from-scratch numerical engine (tensors, kernels, autograd, AdamW), the Transformer components with named parameters and interpretability hooks, the full GPT model (checked against PyTorch), training (dataset preparation, batching, the training loop with metrics, checkpoints with exact resume, a multi-threaded matmul backend), and text generation (temperature, top-k, top-p, checkpoint comparison). The first Tiny Shakespeare model reaches a validation loss of 4.50 nats/token (bigram baseline 5.07) in 82 minutes on a laptop; see [`experiments/tinyshakespeare-baseline/`](experiments/tinyshakespeare-baseline/). Next: the activation explorer and web UI (Phase 7).
+Early development. Phases 0–7 are done: foundations, a BPE tokenizer, a from-scratch numerical engine (tensors, kernels, autograd, AdamW), the Transformer components with named parameters and interpretability hooks, the full GPT model (checked against PyTorch), training (dataset preparation, batching, the training loop with metrics, checkpoints with exact resume, a multi-threaded matmul backend), text generation (temperature, top-k, top-p, checkpoint comparison), and a browser research lab (`pnpm lab`): Model, Attention and Neuron Explorers, Text Generation and a live Training Dashboard. The first Tiny Shakespeare model reaches a validation loss of 4.50 nats/token (bigram baseline 5.07) in 82 minutes on a laptop; see [`experiments/tinyshakespeare-baseline/`](experiments/tinyshakespeare-baseline/). Next: interpretability experiments — similarity, ablation, steering (Phase 8).
 
 ## Requirements
 

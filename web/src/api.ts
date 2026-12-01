@@ -11,6 +11,8 @@ export interface CheckpointSummary {
   valLoss: number | null;
   valStep: number | null;
   params: number | null;
+  /** Size of model.safetensors. */
+  bytes: number | null;
   createdAt: string | null;
 }
 

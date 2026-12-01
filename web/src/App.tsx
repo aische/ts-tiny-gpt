@@ -6,6 +6,7 @@ import { ModelExplorer } from './views/ModelExplorer';
 import { NeuronExplorer } from './views/NeuronExplorer';
 import { Placeholder } from './views/Placeholder';
 import { TextGeneration } from './views/TextGeneration';
+import { TrainingDashboard } from './views/TrainingDashboard';
 import type { ModelInfo } from './worker/service';
 
 /** The six sections of spec §11, and the issue that fills each one in. */
@@ -14,7 +15,7 @@ const SECTIONS = [
   { id: 'generate', label: 'Text Generation', issue: null },
   { id: 'attention', label: 'Attention Explorer', issue: null },
   { id: 'neurons', label: 'Neuron Explorer', issue: null },
-  { id: 'training', label: 'Training Dashboard', issue: 707 },
+  { id: 'training', label: 'Training Dashboard', issue: null },
   { id: 'experiments', label: 'Experiment Lab', issue: 805 },
 ] as const;
 type SectionId = (typeof SECTIONS)[number]['id'];
@@ -178,6 +179,13 @@ export function App() {
             <AttentionExplorer info={info} />
           ) : current.id === 'neurons' ? (
             <NeuronExplorer info={info} onLoadCheckpoint={load} />
+          ) : current.id === 'training' ? (
+            <TrainingDashboard
+              onOpen={(path, target) => {
+                load(path);
+                setSection(target);
+              }}
+            />
           ) : (
             <Placeholder title={current.label} issue={current.issue} />
           )}

@@ -74,6 +74,7 @@ describe('lab server', () => {
       'demo/step-000001',
       'demo/step-000002',
     ]);
+    expect(runs[0].checkpoints[0].bytes).toBeGreaterThan(1000);
     expect(runs[0].checkpoints[0]).toMatchObject({
       step: 1,
       params: new GPT(TEST_TINY_CONFIG).paramCount(),
@@ -95,7 +96,10 @@ describe('lab server', () => {
 
   it('serves runs and experiment records', async () => {
     const runs = JSON.parse(text((await get('/api/runs')).body));
-    expect(runs).toEqual([{ run: 'demo', config: { run: 'demo' }, hasMetrics: true }]);
+    expect(runs).toMatchObject([
+      { run: 'demo', config: { run: 'demo' }, hasMetrics: true, metricsBytes: 26 },
+    ]);
+    expect(typeof runs[0].metricsModifiedMs).toBe('number');
     expect(text((await get('/api/runs/demo/metrics.jsonl')).body)).toBe(
       '{"type":"train","step":1}\n',
     );
@@ -105,6 +109,28 @@ describe('lab server', () => {
     const report = await get('/api/experiments/exp/2026-01-01/report.md');
     expect(report.contentType).toContain('text/markdown');
     expect(text(report.body)).toBe('# Report');
+  });
+
+  it('returns only the metrics appended after a byte offset (for following a running training)', async () => {
+    const all = text((await get('/api/runs/demo/metrics.jsonl')).body);
+    const rest = await handleLabRequest(
+      '/api/runs/demo/metrics.jsonl',
+      roots,
+      new URLSearchParams({ from: '10' }),
+    );
+    expect(text(rest?.body as Uint8Array)).toBe(all.slice(10));
+    const none = await handleLabRequest(
+      '/api/runs/demo/metrics.jsonl',
+      roots,
+      new URLSearchParams({ from: '999' }),
+    );
+    expect((none as { body: Uint8Array }).body.length).toBe(0);
+    const bad = await handleLabRequest(
+      '/api/runs/demo/metrics.jsonl',
+      roots,
+      new URLSearchParams({ from: '-1' }),
+    );
+    expect(bad?.status).toBe(400);
   });
 
   it('serves prepared token files, and nothing else from data/', async () => {
