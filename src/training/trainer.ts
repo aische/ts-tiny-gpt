@@ -12,7 +12,7 @@
  *
  * Every `evalEvery` steps (and at the start and end) the loss on validation
  * batches is measured without a graph. Every `ckptEvery` steps the checkpoint
- * callback runs (issue 504 writes the files).
+ * callback runs (src/io/checkpoint.ts builds the files, issue 504).
  *
  * The trainer is pure: it reads no files and writes no files. Metrics go to
  * callbacks, and `getState`/`setState` let checkpoints capture everything
@@ -149,6 +149,9 @@ export class Trainer {
   step = 0;
   tokensSeen = 0;
   elapsedMs = 0;
+  /** The latest step and evaluation records (saved in checkpoints). */
+  lastTrain: TrainStepRecord | undefined;
+  lastEval: EvalRecord | undefined;
   private stopRequested = false;
 
   constructor(
@@ -243,6 +246,7 @@ export class Trainer {
       elapsedMs: this.elapsedMs,
       ...(layers ? { layerGradNorms: layers } : {}),
     };
+    this.lastTrain = record;
     this.callbacks.onStep?.(record);
     return record;
   }
@@ -276,6 +280,7 @@ export class Trainer {
       valTokens: tokens,
       evalMs: performance.now() - t0,
     };
+    this.lastEval = record;
     this.callbacks.onEval?.(record);
     return record;
   }

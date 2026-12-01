@@ -1,25 +1,37 @@
 /**
- * Train a GPT on a prepared dataset (issue 503).
+ * Train a GPT on a prepared dataset (issues 503, 504).
  *
  *   pnpm train --data data/prepared/tinyshakespeare-4k --run shakespeare-1
+ *   pnpm train --resume checkpoints/shakespeare-1          (latest checkpoint of the run)
+ *   pnpm train --resume checkpoints/shakespeare-1/step-000500
  *
  * Model: --model default|tiny (vocabulary from the dataset's tokenizer), --model-seed.
  * Training (defaults in DEFAULT_TRAIN_CONFIG): --steps --batch --seq --accum --lr
  * --min-lr-ratio --warmup --wd --clip --eval-every --eval-batches (a number or "all")
- * --ckpt-every --layer-stats-every --seed. Other: --print-every 1, --force.
+ * --ckpt-every --layer-stats-every --seed.
+ * Other: --keep-last N (keep only the newest N checkpoints), --print-every 1, --force.
  *
- * Writes runs/<run>/config.json and runs/<run>/metrics.jsonl.
- * Ctrl-C stops after the current step; press it again to quit immediately.
+ * Writes runs/<run>/config.json, runs/<run>/metrics.jsonl and
+ * checkpoints/<run>/step-NNNNNN/ (every --ckpt-every steps, at the end, and on Ctrl-C).
+ * Ctrl-C stops after the current step and saves a checkpoint; press it again to quit
+ * immediately (the previous checkpoint stays intact).
+ *
+ * --resume continues a run with its saved model and training settings (training
+ * options can't be changed, so the result equals an uninterrupted run), reusing
+ * its dataset unless --data is given. Metrics after the checkpoint's step are dropped.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { readFile, rm } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { encodeCheckpoint, restoreTrainer } from '../src/io/checkpoint';
 import { DEFAULT_CONFIG, type ModelConfig, TEST_TINY_CONFIG, withVocab } from '../src/model/config';
 import { GPT } from '../src/model/gpt';
+import { listCheckpoints, loadCheckpoint, saveCheckpoint } from '../src/node/fs-checkpoint';
 import { loadDataset } from '../src/node/fs-dataset';
 import { writeFileAtomic } from '../src/node/fs-io';
-import { JsonlWriter, toJson } from '../src/node/fs-metrics';
+import { JsonlWriter, toJson, truncateMetrics } from '../src/node/fs-metrics';
 import {
   DEFAULT_TRAIN_CONFIG,
   type TrainConfig,
@@ -28,12 +40,31 @@ import {
 } from '../src/training/trainer';
 
 const ROOT = join(import.meta.dirname, '..');
+const TRAIN_OPTIONS = [
+  'model',
+  'model-seed',
+  'steps',
+  'batch',
+  'seq',
+  'accum',
+  'lr',
+  'min-lr-ratio',
+  'warmup',
+  'wd',
+  'clip',
+  'eval-every',
+  'eval-batches',
+  'ckpt-every',
+  'layer-stats-every',
+  'seed',
+] as const;
 const { values } = parseArgs({
   options: {
     data: { type: 'string' },
     run: { type: 'string' },
-    model: { type: 'string', default: 'default' },
-    'model-seed': { type: 'string', default: 'gpt' },
+    resume: { type: 'string' },
+    model: { type: 'string' },
+    'model-seed': { type: 'string' },
     steps: { type: 'string' },
     batch: { type: 'string' },
     seq: { type: 'string' },
@@ -48,36 +79,74 @@ const { values } = parseArgs({
     'ckpt-every': { type: 'string' },
     'layer-stats-every': { type: 'string' },
     seed: { type: 'string' },
+    'keep-last': { type: 'string', default: '0' },
     'print-every': { type: 'string', default: '1' },
     force: { type: 'boolean', default: false },
   },
 });
-
-if (!values.data || !values.run) {
-  console.error('Usage: pnpm train --data <prepared dataset dir> --run <name> [options]');
+const fail = (message: string): never => {
+  console.error(message);
   process.exit(1);
-}
-const presets: Record<string, ModelConfig> = { default: DEFAULT_CONFIG, tiny: TEST_TINY_CONFIG };
-const preset = presets[values.model];
-if (!preset) {
-  console.error(`Unknown --model "${values.model}" (use default or tiny)`);
-  process.exit(1);
-}
+};
 
-const runDir = join(ROOT, 'runs', values.run);
-if (existsSync(join(runDir, 'metrics.jsonl')) && !values.force) {
-  console.error(
-    `runs/${values.run} already has metrics; choose another --run name or pass --force`,
+// --- What to train: a new run, or the continuation of a saved one ---
+const ckpt = values.resume
+  ? await loadCheckpoint(resolve(values.resume)).catch((e: Error) =>
+      fail(`Cannot resume: ${e.message}`),
+    )
+  : undefined;
+const saved = ckpt?.meta.training;
+if (ckpt) {
+  if (!saved) fail(`${values.resume} holds weights only, no training state to resume`);
+  if (saved && saved.step >= saved.config.steps) {
+    fail(
+      `${relative(ROOT, ckpt.dir)} is the end of its run (step ${saved.step} of ${saved.config.steps})`,
+    );
+  }
+  const changed = TRAIN_OPTIONS.filter((o) => values[o] !== undefined);
+  if (changed.length > 0) {
+    fail(
+      `--resume continues the run with its saved settings; remove ${changed.map((o) => `--${o}`).join(', ')}`,
+    );
+  }
+} else if (!values.data || !values.run) {
+  fail(
+    'Usage: pnpm train --data <prepared dataset dir> --run <name> [options]\n' +
+      '       pnpm train --resume <checkpoint or checkpoints/<run> dir>',
   );
-  process.exit(1);
+}
+const run = (values.run ?? ckpt?.meta.run) as string;
+if (!run) fail('The checkpoint has no run name; pass --run');
+
+const dataArg = values.data ?? (ckpt?.meta.data?.dir ? join(ROOT, ckpt.meta.data.dir) : undefined);
+if (!dataArg) fail('The checkpoint does not say which dataset it was trained on; pass --data');
+const dataDir = resolve(dataArg as string);
+const dataset = await loadDataset(dataDir);
+if (ckpt && ckpt.meta.data?.manifestHash !== dataset.manifestHash && !values.force) {
+  fail(
+    `${relative(ROOT, dataDir)} is not the dataset this run was trained on (manifest hash differs); pass --force to continue anyway`,
+  );
 }
 
-const dataDir = resolve(values.data);
-const dataset = await loadDataset(dataDir);
-const modelConfig = withVocab(preset, dataset.tokenizer.vocabSize);
+const presetName = values.model ?? 'default';
+let modelConfig: ModelConfig;
+if (ckpt) {
+  modelConfig = ckpt.meta.model.config;
+  if (modelConfig.vocabSize !== dataset.tokenizer.vocabSize) {
+    fail(
+      `The checkpoint's vocabulary (${modelConfig.vocabSize}) doesn't match the dataset's tokenizer (${dataset.tokenizer.vocabSize})`,
+    );
+  }
+} else {
+  const presets: Record<string, ModelConfig> = { default: DEFAULT_CONFIG, tiny: TEST_TINY_CONFIG };
+  const preset =
+    presets[presetName] ?? fail(`Unknown --model "${presetName}" (use default or tiny)`);
+  modelConfig = withVocab(preset, dataset.tokenizer.vocabSize);
+}
+
 const num = (v: string | undefined, fallback: number) => (v === undefined ? fallback : Number(v));
 const D = DEFAULT_TRAIN_CONFIG;
-const trainConfig: TrainConfig = {
+const trainConfig: TrainConfig = saved?.config ?? {
   steps: num(values.steps, D.steps),
   batchSize: num(values.batch, D.batchSize),
   seqLen: num(values.seq, Math.min(D.seqLen, modelConfig.nCtx)),
@@ -97,7 +166,21 @@ const trainConfig: TrainConfig = {
   seed: values.seed ?? D.seed,
 };
 
-const model = new GPT(modelConfig, { seed: values['model-seed'] });
+// --- Output locations ---
+const runDir = join(ROOT, 'runs', run);
+const ckptDir = join(ROOT, 'checkpoints', run);
+const metricsPath = join(runDir, 'metrics.jsonl');
+if (!ckpt) {
+  const existing = existsSync(metricsPath) || (await listCheckpoints(ckptDir)).length > 0;
+  if (existing && !values.force) {
+    fail(
+      `Run "${run}" already has metrics or checkpoints; choose another --run name, --resume it, or pass --force to start over`,
+    );
+  }
+  await rm(metricsPath, { force: true });
+  await rm(ckptDir, { recursive: true, force: true });
+}
+
 const git = (...args: string[]) => {
   try {
     return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -105,7 +188,14 @@ const git = (...args: string[]) => {
     return null;
   }
 };
-const metrics = new JsonlWriter(join(runDir, 'metrics.jsonl'));
+const gitInfo = {
+  sha: git('rev-parse', 'HEAD'),
+  dirty: (git('status', '--porcelain', '--untracked-files=no') ?? '') !== '',
+};
+const dataInfo = { dir: relative(ROOT, dataDir), manifestHash: dataset.manifestHash };
+const modelSeed = values['model-seed'] ?? 'gpt';
+const model = new GPT(modelConfig, { seed: modelSeed, dtype: ckpt?.meta.model.dtype ?? 'f32' });
+
 const fmt = (n: number) => n.toLocaleString('en');
 const duration = (ms: number) => {
   const s = Math.round(ms / 1000);
@@ -115,15 +205,19 @@ const duration = (ms: number) => {
 };
 
 const printEvery = Number(values['print-every']);
+const keepLast = Number(values['keep-last']);
+let startStep = 0;
+let startElapsed = 0;
+const metrics = new JsonlWriter(metricsPath);
 const trainer = new Trainer(model, { train: dataset.train, val: dataset.val }, trainConfig, {
   onStep: (r) => {
     metrics.append(r);
     if (r.step % printEvery !== 0 && r.step !== trainConfig.steps) return;
-    const eta = (r.elapsedMs / (r.step - startStep || 1)) * (trainConfig.steps - r.step);
+    const msPerStep = (r.elapsedMs - startElapsed) / (r.step - startStep);
     console.log(
       `step ${String(r.step).padStart(String(trainConfig.steps).length)}/${trainConfig.steps}  loss ${r.trainLoss.toFixed(4)}  ` +
         `lr ${r.lr.toExponential(2)}  grad ${r.gradNorm.toFixed(3)}${r.clipped ? '*' : ' '}  ` +
-        `${fmt(Math.round(r.tokensPerSec))} tok/s  ${(r.stepMs / 1000).toFixed(1)} s/step  ETA ${duration(eta)}`,
+        `${fmt(Math.round(r.tokensPerSec))} tok/s  ${(r.stepMs / 1000).toFixed(1)} s/step  ETA ${duration(msPerStep * (trainConfig.steps - r.step))}`,
     );
   },
   onEval: (r) => {
@@ -132,54 +226,92 @@ const trainer = new Trainer(model, { train: dataset.train, val: dataset.val }, t
       `eval at step ${r.step}: val loss ${r.valLoss.toFixed(4)} (${fmt(r.valTokens)} tokens, ${(r.evalMs / 1000).toFixed(1)} s)`,
     );
   },
+  onCheckpoint: async (t, reason) => {
+    if (reason === 'stopped') console.log('Saving checkpoint…');
+    const files = encodeCheckpoint(t.model, {
+      trainer: t,
+      tokenizer: dataset.tokenizer,
+      run,
+      data: dataInfo,
+      git: gitInfo,
+    });
+    const dir = await saveCheckpoint(ckptDir, t.step, files, { keepLast });
+    console.log(`checkpoint (${reason}): ${relative(ROOT, dir)}`);
+  },
 });
-const startStep = trainer.step;
 
-await writeFileAtomic(
-  join(runDir, 'config.json'),
-  `${toJson(
+// --- Run record ---
+const configPath = join(runDir, 'config.json');
+if (ckpt) {
+  restoreTrainer(trainer, ckpt);
+  startStep = trainer.step;
+  startElapsed = trainer.elapsedMs;
+  const dropped = truncateMetrics(metricsPath, trainer.step);
+  const config = existsSync(configPath) ? JSON.parse(await readFile(configPath, 'utf8')) : { run };
+  config.resumes = [
+    ...(config.resumes ?? []),
     {
-      run: values.run,
-      createdAt: new Date().toISOString(),
-      git: {
-        sha: git('rev-parse', 'HEAD'),
-        dirty: (git('status', '--porcelain', '--untracked-files=no') ?? '') !== '',
-      },
-      model: {
-        preset: values.model,
-        seed: values['model-seed'],
-        config: modelConfig,
-        params: model.paramCount(),
-      },
-      train: trainConfig,
-      data: {
-        dir: relative(ROOT, dataDir),
-        manifestHash: dataset.manifestHash,
-        trainTokens: dataset.train.length,
-        valTokens: dataset.val.length,
-      },
-      runtime: { node: process.version, platform: `${process.platform}-${process.arch}` },
+      at: new Date().toISOString(),
+      checkpoint: relative(ROOT, ckpt.dir),
+      step: trainer.step,
+      git: gitInfo,
+      droppedMetricLines: dropped,
     },
-    2,
-  )}\n`,
-);
+  ];
+  await writeFileAtomic(configPath, `${toJson(config, 2)}\n`);
+  console.log(
+    `Resuming run ${run} from ${relative(ROOT, ckpt.dir)} at step ${trainer.step}/${trainConfig.steps}` +
+      (dropped > 0 ? ` (dropped ${dropped} metric lines after that step)` : ''),
+  );
+} else {
+  await writeFileAtomic(
+    configPath,
+    `${toJson(
+      {
+        run,
+        createdAt: new Date().toISOString(),
+        git: gitInfo,
+        model: {
+          preset: presetName,
+          seed: modelSeed,
+          config: modelConfig,
+          params: model.paramCount(),
+        },
+        train: trainConfig,
+        data: {
+          ...dataInfo,
+          trainTokens: dataset.train.length,
+          valTokens: dataset.val.length,
+        },
+        runtime: { node: process.version, platform: `${process.platform}-${process.arch}` },
+      },
+      2,
+    )}\n`,
+  );
+  console.log(
+    `Run ${run}: ${presetName} model (${fmt(model.paramCount())} params, vocab ${fmt(modelConfig.vocabSize)}), ` +
+      `${fmt(dataset.train.length)} training tokens, ${trainConfig.steps} steps of ${trainConfig.batchSize}×${trainConfig.seqLen} tokens`,
+  );
+}
 
-console.log(
-  `Run ${values.run}: ${values.model} model (${fmt(model.paramCount())} params, vocab ${fmt(modelConfig.vocabSize)}), ` +
-    `${fmt(dataset.train.length)} training tokens, ${trainConfig.steps} steps of ${trainConfig.batchSize}×${trainConfig.seqLen} tokens`,
-);
 let interrupts = 0;
 process.on('SIGINT', () => {
   interrupts++;
   if (interrupts > 1) process.exit(130);
-  console.log('\nStopping after this step (press Ctrl-C again to quit immediately)…');
+  console.log(
+    '\nStopping after this step to save a checkpoint (press Ctrl-C again to quit immediately)…',
+  );
   trainer.stop();
 });
 
 try {
   const outcome = await trainer.run();
   console.log(
-    `${outcome === 'end' ? 'Finished' : 'Stopped'} at step ${trainer.step}, training time ${duration(trainer.elapsedMs)}. Metrics: ${relative(ROOT, metrics.path)}`,
+    `${outcome === 'end' ? 'Finished' : 'Stopped'} at step ${trainer.step}, training time ${duration(trainer.elapsedMs)}. ` +
+      `Metrics: ${relative(ROOT, metricsPath)}` +
+      (outcome === 'stopped'
+        ? `. Continue with: pnpm train --resume ${relative(ROOT, ckptDir)}`
+        : ''),
   );
 } catch (e) {
   if (e instanceof TrainingDivergedError) {

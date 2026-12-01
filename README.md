@@ -8,7 +8,7 @@ The aim is understanding: build the smallest useful language model whose interna
 
 ## Status
 
-Early development. Phases 0–3 are done: foundations, a BPE tokenizer, a from-scratch numerical engine (tensors, kernels, autograd, AdamW), and the Transformer components (embeddings, causal multi-head attention, MLP, LayerNorm, blocks) with named parameters and interpretability hooks. Next: the full GPT model (Phase 4).
+Early development. Phases 0–4 are done: foundations, a BPE tokenizer, a from-scratch numerical engine (tensors, kernels, autograd, AdamW), the Transformer components with named parameters and interpretability hooks, and the full GPT model (checked against PyTorch). Phase 5 (training) is under way: dataset preparation, batching, the training loop with metrics, and checkpoints with exact resume work.
 
 ## Requirements
 
@@ -34,7 +34,8 @@ pnpm check      # typecheck + lint + tests
 | `pnpm check`                                 | Typecheck, lint and test                                               |
 | `pnpm data:fetch`                            | Download Tiny Shakespeare to `data/raw/`                               |
 | `pnpm data:prep --input <file> --vocab <n>`  | Clean, split, tokenize and save a training dataset to `data/prepared/` |
-| `pnpm train --data <dir> --run <name>`       | Train a model; writes `runs/<name>/config.json` and `metrics.jsonl`    |
+| `pnpm train --data <dir> --run <name>`       | Train a model; writes `runs/<name>/` metrics and `checkpoints/<name>/` |
+| `pnpm train --resume checkpoints/<run>`      | Continue a stopped run from its latest checkpoint (Ctrl-C saves one)   |
 | `pnpm tok train --input <file> --vocab <n>`  | Train a BPE tokenizer (saved to `data/tokenizers/`)                    |
 | `pnpm tok encode --tok <json> <text>`        | Show how text is split into tokens                                     |
 | `pnpm tok decode --tok <json> <ids>`         | Turn token ids back into text                                          |
@@ -46,7 +47,7 @@ pnpm check      # typecheck + lint + tests
 | `pnpm demo:bigram`                           | A neural bigram language model on Tiny Shakespeare                     |
 | `pnpm parity:export`                         | Export a model for the PyTorch parity check (see `tools/README.md`)    |
 
-More commands (checkpoints, generation, interpretability) arrive with later phases.
+More commands (generation, interpretability) arrive with later phases.
 
 ## Roadmap
 

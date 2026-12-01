@@ -63,6 +63,11 @@ export class AdamW implements Optimizer {
     );
   }
 
+  /** The optimized parameters, in the order of the `state()` arrays. */
+  get params(): Tensor[] {
+    return this.entries.map((e) => e.param);
+  }
+
   /** Number of steps taken so far. */
   get stepCount(): number {
     return this.t;
