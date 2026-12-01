@@ -22,7 +22,8 @@
     "demo:xor": "tsx scripts/demo-xor.ts",
     "demo:bigram": "tsx scripts/demo-bigram.ts",
     "parity:export": "tsx scripts/export-parity.ts",
-    "data:prep": "tsx scripts/data-prep.ts"
+    "data:prep": "tsx scripts/data-prep.ts",
+    "train": "tsx scripts/train.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

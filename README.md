@@ -34,6 +34,7 @@ pnpm check      # typecheck + lint + tests
 | `pnpm check`                                 | Typecheck, lint and test                                               |
 | `pnpm data:fetch`                            | Download Tiny Shakespeare to `data/raw/`                               |
 | `pnpm data:prep --input <file> --vocab <n>`  | Clean, split, tokenize and save a training dataset to `data/prepared/` |
+| `pnpm train --data <dir> --run <name>`       | Train a model; writes `runs/<name>/config.json` and `metrics.jsonl`    |
 | `pnpm tok train --input <file> --vocab <n>`  | Train a BPE tokenizer (saved to `data/tokenizers/`)                    |
 | `pnpm tok encode --tok <json> <text>`        | Show how text is split into tokens                                     |
 | `pnpm tok decode --tok <json> <ids>`         | Turn token ids back into text                                          |
@@ -45,7 +46,7 @@ pnpm check      # typecheck + lint + tests
 | `pnpm demo:bigram`                           | A neural bigram language model on Tiny Shakespeare                     |
 | `pnpm parity:export`                         | Export a model for the PyTorch parity check (see `tools/README.md`)    |
 
-More commands (training, generation, interpretability) arrive with later phases.
+More commands (checkpoints, generation, interpretability) arrive with later phases.
 
 ## Roadmap
 
