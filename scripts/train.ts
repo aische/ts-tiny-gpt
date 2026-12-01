@@ -11,7 +11,8 @@
  * --ckpt-every --layer-stats-every --seed.
  * Speed: --backend workers|cpu (default workers: matmuls on all cores, bit-identical
  * results to cpu), --threads N (default: all cores).
- * Other: --keep-last N (keep only the newest N checkpoints), --print-every 1, --force.
+ * Other: --keep-last N (keep only the newest N checkpoints), --stop-after N (stop and save a
+ * checkpoint after step N, like Ctrl-C; the schedule still runs to --steps), --print-every 1, --force.
  *
  * Writes runs/<run>/config.json, runs/<run>/metrics.jsonl and
  * checkpoints/<run>/step-NNNNNN/ (every --ckpt-every steps, at the end, and on Ctrl-C).
@@ -86,6 +87,7 @@ const { values } = parseArgs({
     backend: { type: 'string', default: 'workers' },
     threads: { type: 'string' },
     'keep-last': { type: 'string', default: '0' },
+    'stop-after': { type: 'string' },
     'print-every': { type: 'string', default: '1' },
     force: { type: 'boolean', default: false },
   },
@@ -223,12 +225,14 @@ const duration = (ms: number) => {
 
 const printEvery = Number(values['print-every']);
 const keepLast = Number(values['keep-last']);
+const stopAfter = values['stop-after'] === undefined ? undefined : Number(values['stop-after']);
 let startStep = 0;
 let startElapsed = 0;
 const metrics = new JsonlWriter(metricsPath);
 const trainer = new Trainer(model, { train: dataset.train, val: dataset.val }, trainConfig, {
   onStep: (r) => {
     metrics.append(r);
+    if (r.step === stopAfter) trainer.stop();
     if (r.step % printEvery !== 0 && r.step !== trainConfig.steps) return;
     const msPerStep = (r.elapsedMs - startElapsed) / (r.step - startStep);
     console.log(

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="system-ui, -apple-system, sans-serif" font-size="12" role="img" aria-label="Training and validation loss of run shakespeare-baseline">
+<style>
+  .bg { fill: #ffffff } .text { fill: #191919 } .muted { fill: #666666 } .grid { stroke: #e6e6e6 }
+  .ref { stroke: #9c9c9c } .train { stroke: #257de0 } .val { stroke: #f47230 } .valdot { fill: #f47230; stroke: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #191919 } .text { fill: #efefef } .muted { fill: #9c9c9c } .grid { stroke: #333333 }
+    .ref { stroke: #666666 } .train { stroke: #338ced } .val { stroke: #e76624 } .valdot { fill: #e76624; stroke: #191919 }
+  }
+</style>
+<rect class="bg" width="720" height="400"/>
+<line class="grid" x1="56" x2="588" y1="356" y2="356"/><text class="muted" x="48" y="360" text-anchor="end">3.0</text>
+<line class="grid" x1="56" x2="588" y1="325.8181818181818" y2="325.8181818181818"/><text class="muted" x="48" y="329.8181818181818" text-anchor="end">3.5</text>
+<line class="grid" x1="56" x2="588" y1="295.6363636363636" y2="295.6363636363636"/><text class="muted" x="48" y="299.6363636363636" text-anchor="end">4.0</text>
+<line class="grid" x1="56" x2="588" y1="265.4545454545455" y2="265.4545454545455"/><text class="muted" x="48" y="269.4545454545455" text-anchor="end">4.5</text>
+<line class="grid" x1="56" x2="588" y1="235.27272727272728" y2="235.27272727272728"/><text class="muted" x="48" y="239.27272727272728" text-anchor="end">5.0</text>
+<line class="grid" x1="56" x2="588" y1="205.09090909090907" y2="205.09090909090907"/><text class="muted" x="48" y="209.09090909090907" text-anchor="end">5.5</text>
+<line class="grid" x1="56" x2="588" y1="174.9090909090909" y2="174.9090909090909"/><text class="muted" x="48" y="178.9090909090909" text-anchor="end">6.0</text>
+<line class="grid" x1="56" x2="588" y1="144.72727272727275" y2="144.72727272727275"/><text class="muted" x="48" y="148.72727272727275" text-anchor="end">6.5</text>
+<line class="grid" x1="56" x2="588" y1="114.54545454545453" y2="114.54545454545453"/><text class="muted" x="48" y="118.54545454545453" text-anchor="end">7.0</text>
+<line class="grid" x1="56" x2="588" y1="84.36363636363637" y2="84.36363636363637"/><text class="muted" x="48" y="88.36363636363637" text-anchor="end">7.5</text>
+<line class="grid" x1="56" x2="588" y1="54.18181818181819" y2="54.18181818181819"/><text class="muted" x="48" y="58.18181818181819" text-anchor="end">8.0</text>
+<line class="grid" x1="56" x2="588" y1="24" y2="24"/><text class="muted" x="48" y="28" text-anchor="end">8.5</text>
+<text class="muted" x="56" y="374" text-anchor="middle">0</text>
+<text class="muted" x="144.66666666666666" y="374" text-anchor="middle">500</text>
+<text class="muted" x="233.33333333333331" y="374" text-anchor="middle">1000</text>
+<text class="muted" x="322" y="374" text-anchor="middle">1500</text>
+<text class="muted" x="410.66666666666663" y="374" text-anchor="middle">2000</text>
+<text class="muted" x="499.33333333333337" y="374" text-anchor="middle">2500</text>
+<text class="muted" x="588" y="374" text-anchor="middle">3000</text>
+<text class="muted" x="322" y="394" text-anchor="middle">optimizer step</text>
+<text class="muted" x="14" y="190" text-anchor="middle" transform="rotate(-90 14 190)">loss (nats per token)</text>
+<line class="ref" x1="56" x2="588" y1="36.43191263384124" y2="36.43191263384124" stroke-width="1.5" stroke-dasharray="4 4"/><text class="muted" x="594" y="40.43191263384124">uniform 8.29</text>
+<line class="ref" x1="56" x2="588" y1="159.28293975417827" y2="159.28293975417827" stroke-width="1.5" stroke-dasharray="4 4"/><text class="muted" x="594" y="163.28293975417827">unigram 6.26</text>
+<line class="ref" x1="56" x2="588" y1="230.9631975534318" y2="230.9631975534318" stroke-width="1.5" stroke-dasharray="4 4"/><text class="muted" x="594" y="234.9631975534318">bigram 5.07</text>
+<path class="train" d="M60.4,70.4L64.9,153.5L69.3,187.5L73.7,206.3L78.2,217.2L82.6,229.0L87.0,232.8L91.5,234.5L95.9,242.9L100.3,243.8L104.8,246.1L109.2,248.5L113.6,247.5L118.1,251.2L122.5,255.0L126.9,259.2L131.4,261.3L135.8,263.2L140.2,267.1L144.7,269.2L149.1,268.2L153.5,271.5L158.0,273.8L162.4,273.5L166.8,275.7L171.3,279.4L175.7,278.0L180.1,279.5L184.6,281.3L189.0,282.7L193.4,284.0L197.9,286.3L202.3,284.8L206.7,285.9L211.2,285.2L215.6,288.1L220.0,290.6L224.5,290.3L228.9,293.4L233.3,293.5L237.8,293.6L242.2,293.9L246.6,295.2L251.1,297.1L255.5,298.0L259.9,298.8L264.4,299.0L268.8,298.7L273.2,301.9L277.7,303.0L282.1,302.9L286.5,307.1L291.0,305.1L295.4,304.2L299.8,309.7L304.3,306.5L308.7,306.3L313.1,309.4L317.6,310.5L322.0,310.5L326.4,312.7L330.9,313.2L335.3,313.6L339.7,315.0L344.2,315.8L348.6,317.4L353.0,318.1L357.5,319.3L361.9,320.8L366.3,318.8L370.8,321.4L375.2,322.9L379.6,321.5L384.1,323.6L388.5,325.0L392.9,326.9L397.4,325.8L401.8,327.0L406.2,330.2L410.7,329.2L415.1,330.1L419.5,329.0L424.0,332.4L428.4,326.4L432.8,333.3L437.3,333.3L441.7,331.9L446.1,333.4L450.6,333.9L455.0,334.5L459.4,335.6L463.9,338.7L468.3,338.4L472.7,339.6L477.2,336.5L481.6,339.0L486.0,340.2L490.5,342.3L494.9,340.0L499.3,340.1L503.8,339.5L508.2,340.1L512.6,338.9L517.1,340.5L521.5,341.9L525.9,344.5L530.4,342.6L534.8,344.8L539.2,345.3L543.7,343.5L548.1,345.8L552.5,345.6L557.0,343.3L561.4,347.1L565.8,348.8L570.3,347.6L574.7,347.0L579.1,346.9L583.6,349.0L588.0,349.1" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<path class="val" d="M56.0,36.4L73.7,200.7L91.5,220.3L109.2,231.9L126.9,239.8L144.7,240.6L162.4,248.2L180.1,251.5L197.9,249.6L215.6,255.3L233.3,260.1L251.1,259.9L268.8,261.4L286.5,258.9L304.3,262.1L322.0,261.8L339.7,262.6L357.5,263.0L375.2,264.3L392.9,263.2L410.7,262.3L428.4,263.6L446.1,264.6L463.9,264.7L481.6,264.7L499.3,264.3L517.1,263.7L534.8,263.5L552.5,262.3L570.3,262.1L588.0,261.1" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="valdot" cx="56" cy="36.44612639348552" r="4" stroke-width="2"><title>step 0: validation 8.294</title></circle>
+<circle class="valdot" cx="73.73333333333333" cy="200.72449019883413" r="4" stroke-width="2"><title>step 100: validation 5.572</title></circle>
+<circle class="valdot" cx="91.46666666666667" cy="220.28455774462213" r="4" stroke-width="2"><title>step 200: validation 5.248</title></circle>
+<circle class="valdot" cx="109.2" cy="231.86567013417078" r="4" stroke-width="2"><title>step 300: validation 5.056</title></circle>
+<circle class="valdot" cx="126.93333333333334" cy="239.79556498848683" r="4" stroke-width="2"><title>step 400: validation 4.925</title></circle>
+<circle class="valdot" cx="144.66666666666666" cy="240.62209193910297" r="4" stroke-width="2"><title>step 500: validation 4.911</title></circle>
+<circle class="valdot" cx="162.4" cy="248.24199164853434" r="4" stroke-width="2"><title>step 600: validation 4.785</title></circle>
+<circle class="valdot" cx="180.13333333333333" cy="251.48916799141466" r="4" stroke-width="2"><title>step 700: validation 4.731</title></circle>
+<circle class="valdot" cx="197.86666666666667" cy="249.60882998218494" r="4" stroke-width="2"><title>step 800: validation 4.763</title></circle>
+<circle class="valdot" cx="215.6" cy="255.30911331844987" r="4" stroke-width="2"><title>step 900: validation 4.668</title></circle>
+<circle class="valdot" cx="233.33333333333331" cy="260.09654780450956" r="4" stroke-width="2"><title>step 1000: validation 4.589</title></circle>
+<circle class="valdot" cx="251.06666666666666" cy="259.9334765209312" r="4" stroke-width="2"><title>step 1100: validation 4.591</title></circle>
+<circle class="valdot" cx="268.8" cy="261.43368698368977" r="4" stroke-width="2"><title>step 1200: validation 4.567</title></circle>
+<circle class="valdot" cx="286.5333333333333" cy="258.9405858608143" r="4" stroke-width="2"><title>step 1300: validation 4.608</title></circle>
+<circle class="valdot" cx="304.26666666666665" cy="262.1315821143876" r="4" stroke-width="2"><title>step 1400: validation 4.555</title></circle>
+<circle class="valdot" cx="322" cy="261.8403566660603" r="4" stroke-width="2"><title>step 1500: validation 4.560</title></circle>
+<circle class="valdot" cx="339.73333333333335" cy="262.6325375802637" r="4" stroke-width="2"><title>step 1600: validation 4.547</title></circle>
+<circle class="valdot" cx="357.46666666666664" cy="262.9891660224272" r="4" stroke-width="2"><title>step 1700: validation 4.541</title></circle>
+<circle class="valdot" cx="375.2" cy="264.3404922773384" r="4" stroke-width="2"><title>step 1800: validation 4.518</title></circle>
+<circle class="valdot" cx="392.93333333333334" cy="263.2204673108073" r="4" stroke-width="2"><title>step 1900: validation 4.537</title></circle>
+<circle class="valdot" cx="410.66666666666663" cy="262.2994444849123" r="4" stroke-width="2"><title>step 2000: validation 4.552</title></circle>
+<circle class="valdot" cx="428.4" cy="263.5654796000083" r="4" stroke-width="2"><title>step 2100: validation 4.531</title></circle>
+<circle class="valdot" cx="446.1333333333333" cy="264.6242598980368" r="4" stroke-width="2"><title>step 2200: validation 4.514</title></circle>
+<circle class="valdot" cx="463.8666666666667" cy="264.748607643563" r="4" stroke-width="2"><title>step 2300: validation 4.512</title></circle>
+<circle class="valdot" cx="481.6" cy="264.6883496509438" r="4" stroke-width="2"><title>step 2400: validation 4.513</title></circle>
+<circle class="valdot" cx="499.33333333333337" cy="264.33476357098544" r="4" stroke-width="2"><title>step 2500: validation 4.519</title></circle>
+<circle class="valdot" cx="517.0666666666666" cy="263.6831943934794" r="4" stroke-width="2"><title>step 2600: validation 4.529</title></circle>
+<circle class="valdot" cx="534.8" cy="263.54664248665523" r="4" stroke-width="2"><title>step 2700: validation 4.532</title></circle>
+<circle class="valdot" cx="552.5333333333333" cy="262.29081360503864" r="4" stroke-width="2"><title>step 2800: validation 4.552</title></circle>
+<circle class="valdot" cx="570.2666666666667" cy="262.0840445714067" r="4" stroke-width="2"><title>step 2900: validation 4.556</title></circle>
+<circle class="valdot" cx="588" cy="261.1055817749521" r="4" stroke-width="2"><title>step 3000: validation 4.572</title></circle>
+<text class="text" x="596" y="353.0978439261697">train 3.11</text>
+<text class="text" x="596" y="265.1055817749521">validation 4.57</text>
+<g transform="translate(68,32)">
+  <rect class="bg" x="-6" y="-12" width="250" height="22" opacity="0.9"/>
+  <line class="train" x1="0" x2="18" y1="0" y2="0" stroke-width="2"/><text class="text" x="24" y="4">training (mean of 25 steps)</text>
+  <line class="val" x1="170" x2="188" y1="0" y2="0" stroke-width="2"/><text class="text" x="194" y="4">validation</text>
+</g>
+</svg>
