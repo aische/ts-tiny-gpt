@@ -26,8 +26,9 @@ pnpm check      # typecheck + lint + tests
 
 | Command                                      | What it does                                                           |
 | -------------------------------------------- | ---------------------------------------------------------------------- |
-| `pnpm test`                                  | Run the test suite once                                                |
-| `pnpm test:watch`                            | Run tests in watch mode                                                |
+| `pnpm test`                                  | Run the test suite once, including the learning runs (~12 s)           |
+| `pnpm test:fast`                             | Run the tests without the slow learning runs (~2 s)                    |
+| `pnpm test:watch`                            | Run tests in watch mode (skips the slow learning runs)                 |
 | `pnpm typecheck`                             | Type-check everything with `tsc`                                       |
 | `pnpm lint`                                  | Lint and check formatting with Biome                                   |
 | `pnpm format`                                | Format all files with Biome                                            |
