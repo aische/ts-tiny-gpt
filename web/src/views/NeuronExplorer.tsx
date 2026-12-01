@@ -183,7 +183,7 @@ function NeuronPage({ data, layer, neuron }: { data: LoadedSweep; layer: number;
           />
           <p className="muted small">
             {hist[0]} below {lo} · {hist.at(-1)} above {hi} · over{' '}
-            {sweep.meta.tokens.toLocaleString('en')} {data.manifest.data.split} tokens
+            {sweep.meta.tokens.toLocaleString('en')} {data.manifest.config.split} tokens
           </p>
         </div>
         <div>
@@ -493,7 +493,7 @@ export function NeuronExplorer({
     () => data?.sweep.statForLayer(layer, stat) ?? null,
     [data, layer, stat],
   );
-  const sweepCheckpoint = data?.manifest.checkpoint.replace(/^checkpoints\//, '');
+  const sweepCheckpoint = data?.manifest.checkpoint.path.replace(/^checkpoints\//, '');
 
   return (
     <section>
@@ -519,8 +519,8 @@ export function NeuronExplorer({
           </label>
           {data && (
             <span className="muted">
-              {data.manifest.checkpoint} · {data.sweep.meta.tokens.toLocaleString('en')}{' '}
-              {data.manifest.data.split} tokens
+              {data.manifest.checkpoint.path} · {data.sweep.meta.tokens.toLocaleString('en')}{' '}
+              {data.manifest.config.split} tokens
             </span>
           )}
         </div>

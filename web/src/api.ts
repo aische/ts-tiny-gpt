@@ -40,12 +40,13 @@ export interface ExperimentRecord {
   files: string[];
 }
 
+/** The parts of a neuron-sweep record's manifest (src/interp/experiment.ts) the explorer uses. */
 export interface SweepManifest {
   runId: string;
   createdAt: string;
-  checkpoint: string;
-  data: { dir: string; manifestHash: string; split: 'val' | 'train' };
-  options: Record<string, unknown>;
+  checkpoint: { path: string; step: number | null; modelSha256: string };
+  dataset: { dir: string; manifestHash: string };
+  config: { split: 'val' | 'train' } & Record<string, unknown>;
 }
 
 /** A neuron sweep (705) with the token stream and tokenizer needed to show its contexts. */
@@ -66,9 +67,9 @@ async function loadSweep(runId: string): Promise<LoadedSweep> {
     fetch(`${base}/neurons.json`).then((r) => r.text()),
     getBytes(`${base}/neurons.safetensors`),
   ]);
-  const dataset = manifest.data.dir.split('/').pop() as string;
+  const dataset = manifest.dataset.dir.split('/').pop() as string;
   const [tokenBytes, tokenizerJson, dataManifest] = await Promise.all([
-    getBytes(`/api/data/${dataset}/${manifest.data.split}.bin`),
+    getBytes(`/api/data/${dataset}/${manifest.config.split}.bin`),
     getJson<unknown>(`/api/data/${dataset}/tokenizer.json`),
     fetch(`/api/data/${dataset}/manifest.json`).then((r) => r.text()),
   ]);
@@ -80,7 +81,7 @@ async function loadSweep(runId: string): Promise<LoadedSweep> {
     sweep: decodeSweep({ 'neurons.safetensors': store, 'neurons.json': meta }),
     tokens: new Uint16Array(tokenBytes),
     tokenizer: fromJSON(parseTokenizerJSON(tokenizerJson)),
-    dataMatches: hash === manifest.data.manifestHash,
+    dataMatches: hash === manifest.dataset.manifestHash,
   };
 }
 

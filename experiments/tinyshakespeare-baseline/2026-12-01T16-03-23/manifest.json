@@ -1,4 +1,6 @@
 {
+  "format": "tinygpt-experiment",
+  "version": 1,
   "experiment": "tinyshakespeare-baseline",
   "runId": "2026-12-01T16-03-23",
   "createdAt": "2026-12-01T16:03:23.408Z",
@@ -7,132 +9,236 @@
     "dirty": true
   },
   "command": "pnpm exp:shakespeare --run shakespeare-baseline --sample-tokens 200 --temperature 0.8",
-  "trainingRun": {
+  "config": {
     "run": "shakespeare-baseline",
-    "createdAt": "2026-12-01T13:02:32.746Z",
+    "prompts": [
+      "\n",
+      "JULIET:\n"
+    ],
+    "sampleTokens": 200,
+    "temperature": 0.8,
+    "alphas": [
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1,
+      3,
+      10
+    ]
+  },
+  "inputs": {
+    "run": "shakespeare-baseline",
+    "dataset": {
+      "dir": "data/prepared/tinyshakespeare-4k",
+      "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4"
+    },
+    "checkpoints": [
+      {
+        "name": "step-000250",
+        "step": 250,
+        "modelSha256": "9fc844b6d017937e743e11e3ff81173989b66d3417373d83a352593438bb105c"
+      },
+      {
+        "name": "step-000500",
+        "step": 500,
+        "modelSha256": "d9a46eba480fb71697a44a05510595f6c000345db208a9a6f68491b8d62c3820"
+      },
+      {
+        "name": "step-000750",
+        "step": 750,
+        "modelSha256": "3cfb3e8702d7deba5cd1bed44516726eea6731eef5956c5e1c510407869f8d18"
+      },
+      {
+        "name": "step-001000",
+        "step": 1000,
+        "modelSha256": "e6671d557b89b20ad095343829e6a2c64b4fcf78fade0c4733a5b60e3b2a3402"
+      },
+      {
+        "name": "step-001250",
+        "step": 1250,
+        "modelSha256": "503f59a3efab8a3a0a7c30c03fbb264a217dd91a5636f0b66eac46b22e1c5efb"
+      },
+      {
+        "name": "step-001500",
+        "step": 1500,
+        "modelSha256": "644cf74ca8c2f41d4d4d9c4fdf118183d56ffc6b3b356c30e210dd9f98d9fa5c"
+      },
+      {
+        "name": "step-001750",
+        "step": 1750,
+        "modelSha256": "1f09bc6f34f8397a0499190d81a50622fa338d80a28cdade55bb8354e4ec8734"
+      },
+      {
+        "name": "step-001778",
+        "step": 1778,
+        "modelSha256": "a0f0b73f6343889159f2f9a278a33519ae4f17d374b76e81a0930ec6f6590829"
+      },
+      {
+        "name": "step-002000",
+        "step": 2000,
+        "modelSha256": "a417007e3987101924e01c58cd2b3df4fffd8496ec4ba8839c0a3aa1e8304969"
+      },
+      {
+        "name": "step-002250",
+        "step": 2250,
+        "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38"
+      },
+      {
+        "name": "step-002500",
+        "step": 2500,
+        "modelSha256": "86bf27387d566e81487399bd9313b969fcc885da9c83f042be642de75dd6ceb3"
+      },
+      {
+        "name": "step-002750",
+        "step": 2750,
+        "modelSha256": "77a294d39b075090a1dfa5df913b654153612a66467ff5600bd591cdcb47a7ad"
+      },
+      {
+        "name": "step-003000",
+        "step": 3000,
+        "modelSha256": "860be01539fa114ad7223c383647e8ba16849a5af9b6a308660dd435da079d60"
+      }
+    ]
+  },
+  "legacy": {
+    "experiment": "tinyshakespeare-baseline",
+    "runId": "2026-12-01T16-03-23",
+    "createdAt": "2026-12-01T16:03:23.408Z",
     "git": {
       "sha": "9d1f137e5cc1a26d05a63eccfedf024fbcce7cbb",
       "dirty": true
     },
-    "model": {
-      "preset": "default",
-      "seed": "gpt",
-      "config": {
-        "vocabSize": 4000,
-        "nCtx": 128,
-        "dModel": 128,
-        "nHead": 4,
-        "nLayer": 4,
-        "dFF": 512
+    "command": "pnpm exp:shakespeare --run shakespeare-baseline --sample-tokens 200 --temperature 0.8",
+    "trainingRun": {
+      "run": "shakespeare-baseline",
+      "createdAt": "2026-12-01T13:02:32.746Z",
+      "git": {
+        "sha": "9d1f137e5cc1a26d05a63eccfedf024fbcce7cbb",
+        "dirty": true
       },
-      "params": 1321728
-    },
-    "train": {
-      "steps": 3000,
-      "batchSize": 16,
-      "seqLen": 128,
-      "gradAccumSteps": 1,
-      "lr": 0.003,
-      "minLrRatio": 0.1,
-      "warmupSteps": 100,
-      "weightDecay": 0.1,
-      "gradClip": 1,
-      "evalEvery": 100,
-      "evalBatches": "Infinity",
-      "ckptEvery": 250,
-      "layerStatsEvery": 50,
-      "seed": 1337
-    },
-    "data": {
-      "dir": "data/prepared/tinyshakespeare-4k",
-      "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4",
-      "trainTokens": 308665,
-      "valTokens": 38540
-    },
-    "runtime": {
-      "node": "v24.22.1",
-      "platform": "darwin-arm64",
-      "backend": "workers(12)"
-    },
-    "resumes": [
-      {
-        "at": "2026-12-01T15:16:28.386Z",
-        "checkpoint": "checkpoints/shakespeare-baseline/step-001778",
-        "step": 1778,
-        "git": {
-          "sha": "9d1f137e5cc1a26d05a63eccfedf024fbcce7cbb",
-          "dirty": true
+      "model": {
+        "preset": "default",
+        "seed": "gpt",
+        "config": {
+          "vocabSize": 4000,
+          "nCtx": 128,
+          "dModel": 128,
+          "nHead": 4,
+          "nLayer": 4,
+          "dFF": 512
         },
-        "backend": "workers(12)",
-        "droppedMetricLines": 0
+        "params": 1321728
+      },
+      "train": {
+        "steps": 3000,
+        "batchSize": 16,
+        "seqLen": 128,
+        "gradAccumSteps": 1,
+        "lr": 0.003,
+        "minLrRatio": 0.1,
+        "warmupSteps": 100,
+        "weightDecay": 0.1,
+        "gradClip": 1,
+        "evalEvery": 100,
+        "evalBatches": "Infinity",
+        "ckptEvery": 250,
+        "layerStatsEvery": 50,
+        "seed": 1337
+      },
+      "data": {
+        "dir": "data/prepared/tinyshakespeare-4k",
+        "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4",
+        "trainTokens": 308665,
+        "valTokens": 38540
+      },
+      "runtime": {
+        "node": "v24.22.1",
+        "platform": "darwin-arm64",
+        "backend": "workers(12)"
+      },
+      "resumes": [
+        {
+          "at": "2026-12-01T15:16:28.386Z",
+          "checkpoint": "checkpoints/shakespeare-baseline/step-001778",
+          "step": 1778,
+          "git": {
+            "sha": "9d1f137e5cc1a26d05a63eccfedf024fbcce7cbb",
+            "dirty": true
+          },
+          "backend": "workers(12)",
+          "droppedMetricLines": 0
+        }
+      ]
+    },
+    "checkpoints": [
+      {
+        "name": "step-000250",
+        "step": 250,
+        "modelSha256": "9fc844b6d017937e743e11e3ff81173989b66d3417373d83a352593438bb105c"
+      },
+      {
+        "name": "step-000500",
+        "step": 500,
+        "modelSha256": "d9a46eba480fb71697a44a05510595f6c000345db208a9a6f68491b8d62c3820"
+      },
+      {
+        "name": "step-000750",
+        "step": 750,
+        "modelSha256": "3cfb3e8702d7deba5cd1bed44516726eea6731eef5956c5e1c510407869f8d18"
+      },
+      {
+        "name": "step-001000",
+        "step": 1000,
+        "modelSha256": "e6671d557b89b20ad095343829e6a2c64b4fcf78fade0c4733a5b60e3b2a3402"
+      },
+      {
+        "name": "step-001250",
+        "step": 1250,
+        "modelSha256": "503f59a3efab8a3a0a7c30c03fbb264a217dd91a5636f0b66eac46b22e1c5efb"
+      },
+      {
+        "name": "step-001500",
+        "step": 1500,
+        "modelSha256": "644cf74ca8c2f41d4d4d9c4fdf118183d56ffc6b3b356c30e210dd9f98d9fa5c"
+      },
+      {
+        "name": "step-001750",
+        "step": 1750,
+        "modelSha256": "1f09bc6f34f8397a0499190d81a50622fa338d80a28cdade55bb8354e4ec8734"
+      },
+      {
+        "name": "step-001778",
+        "step": 1778,
+        "modelSha256": "a0f0b73f6343889159f2f9a278a33519ae4f17d374b76e81a0930ec6f6590829"
+      },
+      {
+        "name": "step-002000",
+        "step": 2000,
+        "modelSha256": "a417007e3987101924e01c58cd2b3df4fffd8496ec4ba8839c0a3aa1e8304969"
+      },
+      {
+        "name": "step-002250",
+        "step": 2250,
+        "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38"
+      },
+      {
+        "name": "step-002500",
+        "step": 2500,
+        "modelSha256": "86bf27387d566e81487399bd9313b969fcc885da9c83f042be642de75dd6ceb3"
+      },
+      {
+        "name": "step-002750",
+        "step": 2750,
+        "modelSha256": "77a294d39b075090a1dfa5df913b654153612a66467ff5600bd591cdcb47a7ad"
+      },
+      {
+        "name": "step-003000",
+        "step": 3000,
+        "modelSha256": "860be01539fa114ad7223c383647e8ba16849a5af9b6a308660dd435da079d60"
       }
     ]
-  },
-  "checkpoints": [
-    {
-      "name": "step-000250",
-      "step": 250,
-      "modelSha256": "9fc844b6d017937e743e11e3ff81173989b66d3417373d83a352593438bb105c"
-    },
-    {
-      "name": "step-000500",
-      "step": 500,
-      "modelSha256": "d9a46eba480fb71697a44a05510595f6c000345db208a9a6f68491b8d62c3820"
-    },
-    {
-      "name": "step-000750",
-      "step": 750,
-      "modelSha256": "3cfb3e8702d7deba5cd1bed44516726eea6731eef5956c5e1c510407869f8d18"
-    },
-    {
-      "name": "step-001000",
-      "step": 1000,
-      "modelSha256": "e6671d557b89b20ad095343829e6a2c64b4fcf78fade0c4733a5b60e3b2a3402"
-    },
-    {
-      "name": "step-001250",
-      "step": 1250,
-      "modelSha256": "503f59a3efab8a3a0a7c30c03fbb264a217dd91a5636f0b66eac46b22e1c5efb"
-    },
-    {
-      "name": "step-001500",
-      "step": 1500,
-      "modelSha256": "644cf74ca8c2f41d4d4d9c4fdf118183d56ffc6b3b356c30e210dd9f98d9fa5c"
-    },
-    {
-      "name": "step-001750",
-      "step": 1750,
-      "modelSha256": "1f09bc6f34f8397a0499190d81a50622fa338d80a28cdade55bb8354e4ec8734"
-    },
-    {
-      "name": "step-001778",
-      "step": 1778,
-      "modelSha256": "a0f0b73f6343889159f2f9a278a33519ae4f17d374b76e81a0930ec6f6590829"
-    },
-    {
-      "name": "step-002000",
-      "step": 2000,
-      "modelSha256": "a417007e3987101924e01c58cd2b3df4fffd8496ec4ba8839c0a3aa1e8304969"
-    },
-    {
-      "name": "step-002250",
-      "step": 2250,
-      "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38"
-    },
-    {
-      "name": "step-002500",
-      "step": 2500,
-      "modelSha256": "86bf27387d566e81487399bd9313b969fcc885da9c83f042be642de75dd6ceb3"
-    },
-    {
-      "name": "step-002750",
-      "step": 2750,
-      "modelSha256": "77a294d39b075090a1dfa5df913b654153612a66467ff5600bd591cdcb47a7ad"
-    },
-    {
-      "name": "step-003000",
-      "step": 3000,
-      "modelSha256": "860be01539fa114ad7223c383647e8ba16849a5af9b6a308660dd435da079d60"
-    }
-  ]
+  }
 }
