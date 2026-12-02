@@ -3,6 +3,7 @@ import { ablation } from './ablation';
 import type { Runner } from './framework';
 import { labAblation, labSimilarity, labSteering } from './lab';
 import { neuronSweep } from './neuron-sweep';
+import { sae } from './sae';
 import { similarity } from './similarity';
 import { steering } from './steering';
 import { tokenizerComparison } from './tokenizer-comparison';
@@ -18,6 +19,7 @@ export const RUNNERS: Runner[] = [
   labAblation,
   labSteering,
   labSimilarity,
+  sae,
 ] as unknown as Runner[];
 
 /** Runners by experiment name, including names used by older records. */

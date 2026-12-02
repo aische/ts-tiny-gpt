@@ -1,0 +1,45 @@
+{
+  "format": "tinygpt-experiment",
+  "version": 1,
+  "experiment": "sae",
+  "runId": "2026-12-02T00-52-51",
+  "createdAt": "2026-12-02T00:52:51.921Z",
+  "git": {
+    "sha": "e65819e7e52f356afd4e12078af2bd10a7ed9b6c",
+    "dirty": true
+  },
+  "command": "pnpm exp run sae",
+  "checkpoint": {
+    "path": "checkpoints/shakespeare-baseline/step-002250",
+    "step": 2250,
+    "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38"
+  },
+  "dataset": {
+    "dir": "data/prepared/tinyshakespeare-4k",
+    "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4"
+  },
+  "config": {
+    "layer": 3,
+    "expansion": 4,
+    "trainTokens": 150000,
+    "epochs": 6,
+    "batchSize": 1024,
+    "lr": 0.01,
+    "l1": 1,
+    "resampleAt": [
+      0.2,
+      0.4,
+      0.6
+    ],
+    "seed": "sae",
+    "minContext": 32,
+    "lossBatches": 8,
+    "topK": 20,
+    "examples": 8,
+    "caseNeuron": 264
+  },
+  "environment": {
+    "runtime": "node",
+    "engine": "Node 24.22.1 (V8 13.6.233.17-node.58)"
+  }
+}

@@ -264,6 +264,22 @@ export function gelu(a: Tensor): Tensor {
 }
 
 /**
+ * ReLU, elementwise: max(0, a). The gradient passes where a > 0 (at exactly
+ * 0 it is taken as 0). Used by the sparse autoencoder (901).
+ */
+export function relu(a: Tensor): Tensor {
+  const out = output(a.shape, a);
+  const x = a.data;
+  const y = out.data;
+  for (let i = 0; i < x.length; i++) y[i] = Math.max(x[i] as number, 0);
+  return record(out, 'relu', [a], (g) => {
+    const ga = gradOf(a).data;
+    for (let i = 0; i < x.length; i++)
+      if ((x[i] as number) > 0) ga[i] = (ga[i] as number) + (g.data[i] as number);
+  });
+}
+
+/**
  * Look up rows of W[V, D] by token id: output shape [...idsShape, D].
  * Backward adds each output row's gradient to the row it came from; an id
  * used several times collects all of their gradients.

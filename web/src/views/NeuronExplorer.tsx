@@ -1,7 +1,8 @@
 /**
  * Neuron Explorer (spec §9.3, §11): browse a neuron sweep (705) without
  * recomputing it, probe a neuron live on any text, compare layers, and run
- * concept tests with their uncertainty.
+ * concept tests with their uncertainty. Also browses a sparse autoencoder's
+ * features (901), swept the same way, with the neurons each one writes to.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { StatName } from '../../../src/interp/neuron-store';
@@ -28,15 +29,18 @@ function NeuronGrid({
   selected,
   onSelect,
   label,
+  unit,
 }: {
   values: Float32Array;
   selected: number;
   onSelect: (n: number) => void;
   label: string;
+  unit: string;
 }) {
-  const cols = 32;
+  const many = values.length > 1024;
+  const cols = many ? 64 : 32;
   const rows = Math.ceil(values.length / cols);
-  const cell = 15;
+  const cell = many ? 10 : 15;
   const dark = useDark();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -70,7 +74,7 @@ function NeuronGrid({
       cell - 1,
       cell - 1,
     );
-  }, [values, selected, dark, lo, hi, rows]);
+  }, [values, selected, dark, lo, hi, rows, cols, cell]);
   const at = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const n =
@@ -84,7 +88,7 @@ function NeuronGrid({
         className="neuron-grid"
         style={{ width: cols * cell, height: rows * cell }}
         role="img"
-        aria-label={`Neurons coloured by ${label}`}
+        aria-label={`${unit}s coloured by ${label}`}
         onMouseMove={(e) => setHover(at(e))}
         onMouseLeave={() => setHover(null)}
         onClick={(e) => {
@@ -94,8 +98,8 @@ function NeuronGrid({
       />
       <div className="readout">
         {hover !== null
-          ? `neuron ${hover}: ${label} ${fmt(values[hover] as number)}`
-          : `${label}: ${fmt(lo)} … ${fmt(hi)} · click a neuron`}
+          ? `${unit} ${hover}: ${label} ${fmt(values[hover] as number)}`
+          : `${label}: ${fmt(lo)} … ${fmt(hi)} · click a ${unit}`}
       </div>
     </div>
   );
@@ -149,12 +153,19 @@ function NeuronPage({
   layer,
   neuron,
   onAblate,
+  onOpenNeuron,
 }: {
   data: LoadedSweep;
   layer: number;
   neuron: number;
   onAblate: () => void;
+  /** For a feature: show one of the neurons it writes to (null when no neuron sweep exists). */
+  onOpenNeuron: ((layer: number, neuron: number) => void) | null;
 }) {
+  const feature = data.kind === 'features';
+  const decoderTop = (data.sweep.meta.source?.decoderTop as [number, number][][] | undefined)?.[
+    neuron
+  ];
   const { sweep, tokens, tokenizer } = data;
   const stats = sweep.stats(layer, neuron);
   const hist = sweep.histogram(layer, neuron);
@@ -166,12 +177,36 @@ function NeuronPage({
     <div className="card">
       <div className="gen-head">
         <h2>
-          Layer {layer}, neuron {neuron}
+          {feature
+            ? `Feature ${neuron} (SAE on layer ${layer})`
+            : `Layer ${layer}, neuron ${neuron}`}
         </h2>
-        <button type="button" onClick={onAblate}>
-          Ablate in the Experiment Lab
-        </button>
+        {!feature && (
+          <button type="button" onClick={onAblate}>
+            Ablate in the Experiment Lab
+          </button>
+        )}
       </div>
+      {feature && decoderTop && (
+        <p>
+          Writes mostly to neurons{' '}
+          {decoderTop.map(([n, w]) => (
+            <span key={n}>
+              {onOpenNeuron ? (
+                <button type="button" className="link" onClick={() => onOpenNeuron(layer, n)}>
+                  L{layer}N{n}
+                </button>
+              ) : (
+                `L${layer}N${n}`
+              )}{' '}
+              <span className="muted small">({w.toFixed(2)})</span>{' '}
+            </span>
+          ))}
+          <span className="muted small">
+            — the largest entries of its unit-length decoder direction.
+          </span>
+        </p>
+      )}
       <div className="stats">
         {[
           ['max', fmt(stats.max)],
@@ -194,11 +229,11 @@ function NeuronPage({
             log
             min={lo}
             max={hi}
-            label={`Activations of layer ${layer} neuron ${neuron}`}
+            label={`Activations of ${feature ? 'feature' : `layer ${layer} neuron`} ${neuron}`}
           />
           <p className="muted small">
             {hist[0]} below {lo} · {hist.at(-1)} above {hi} · over{' '}
-            {sweep.meta.tokens.toLocaleString('en')} {data.manifest.config.split} tokens
+            {sweep.meta.tokens.toLocaleString('en')} {data.split} tokens
           </p>
         </div>
         <div>
@@ -465,6 +500,8 @@ function ConceptTest({ layer, neuron }: { layer: number; neuron: number }) {
   );
 }
 
+const idOf = (r: ExperimentRecord) => `${r.experiment}/${r.runId}`;
+
 export function NeuronExplorer({
   info,
   onLoadCheckpoint,
@@ -488,7 +525,10 @@ export function NeuronExplorer({
     api.sweeps().then(
       (list) => {
         setSweeps(list);
-        if (list.length > 0) setSweepId((id) => id || (list.at(-1) as ExperimentRecord).runId);
+        // Default: the latest neuron sweep (or whatever exists).
+        const neurons = list.filter((r) => r.experiment === 'neuron-sweep');
+        const latest = (neurons.length ? neurons : list).at(-1);
+        if (latest) setSweepId((id) => id || idOf(latest));
       },
       (e: Error) => setError(e.message),
     );
@@ -502,6 +542,7 @@ export function NeuronExplorer({
         setLayer((l) =>
           d.sweep.meta.layers.includes(l) ? l : (d.sweep.meta.layers.at(-1) as number),
         );
+        setNeuron((n) => (n < d.sweep.meta.dFF ? n : 0));
       },
       (e: Error) => setError(e.message),
     );
@@ -512,6 +553,14 @@ export function NeuronExplorer({
     [data, layer, stat],
   );
   const sweepCheckpoint = data?.manifest.checkpoint.path.replace(/^checkpoints\//, '');
+  /** The latest neuron sweep, to show a neuron a feature writes to. */
+  const neuronSweep = sweeps?.filter((r) => r.experiment === 'neuron-sweep').at(-1);
+  const openNeuron = (l: number, n: number) => {
+    if (!neuronSweep) return;
+    setSweepId(idOf(neuronSweep));
+    setLayer(l);
+    setNeuron(n);
+  };
 
   return (
     <section>
@@ -529,8 +578,8 @@ export function NeuronExplorer({
             sweep{' '}
             <select value={sweepId} onChange={(e) => setSweepId(e.target.value)}>
               {sweeps.map((s) => (
-                <option key={s.runId} value={s.runId}>
-                  {s.runId}
+                <option key={idOf(s)} value={idOf(s)}>
+                  {s.experiment === 'sae' ? 'SAE features' : 'neurons'} · {s.runId}
                 </option>
               ))}
             </select>
@@ -538,7 +587,9 @@ export function NeuronExplorer({
           {data && (
             <span className="muted">
               {data.manifest.checkpoint.path} · {data.sweep.meta.tokens.toLocaleString('en')}{' '}
-              {data.manifest.config.split} tokens
+              {data.split} tokens
+              {data.kind === 'features' &&
+                ` · ${data.sweep.meta.dFF.toLocaleString('en')} features of ${String(data.sweep.meta.source?.site ?? '')}`}
             </span>
           )}
         </div>
@@ -588,7 +639,13 @@ export function NeuronExplorer({
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  const ref = parseNeuron(jump);
+                  const f = /^\s*F?(\d+)\s*$/i.exec(jump);
+                  const ref =
+                    data.kind === 'features'
+                      ? f
+                        ? { layer, neuron: Number(f[1]) }
+                        : null
+                      : parseNeuron(jump);
                   if (
                     ref &&
                     data.sweep.meta.layers.includes(ref.layer) &&
@@ -604,7 +661,7 @@ export function NeuronExplorer({
                   <input
                     value={jump}
                     onChange={(e) => setJump(e.target.value)}
-                    placeholder="L3N264"
+                    placeholder={data.kind === 'features' ? 'F123' : 'L3N264'}
                     size={9}
                   />
                 </label>
@@ -615,6 +672,7 @@ export function NeuronExplorer({
               selected={neuron}
               onSelect={setNeuron}
               label={STAT_LABELS.find(([k]) => k === stat)?.[1] ?? stat}
+              unit={data.kind === 'features' ? 'feature' : 'neuron'}
             />
           </div>
           <NeuronPage
@@ -622,8 +680,14 @@ export function NeuronExplorer({
             layer={layer}
             neuron={neuron}
             onAblate={() => onAblate(layer, neuron)}
+            onOpenNeuron={neuronSweep ? openNeuron : null}
           />
-          {info ? (
+          {data.kind === 'features' ? (
+            <p className="muted">
+              The live probe and the concept test work on neurons; for a feature, read its top
+              examples and token ranking above.
+            </p>
+          ) : info ? (
             <>
               <Probe layer={layer} neuron={neuron} max={data.sweep.stats(layer, neuron).max} />
               <ConceptTest layer={layer} neuron={neuron} />

@@ -46,12 +46,17 @@ export interface SweepManifest {
   createdAt: string;
   checkpoint: { path: string; step: number | null; modelSha256: string };
   dataset: { dir: string; manifestHash: string };
-  config: { split: 'val' | 'train' } & Record<string, unknown>;
+  /** The split swept (SAE feature sweeps, 901, always sweep 'val'). */
+  config: { split?: 'val' | 'train' } & Record<string, unknown>;
 }
 
 /** A neuron sweep (705) with the token stream and tokenizer needed to show its contexts. */
 export interface LoadedSweep {
+  /** "<experiment>/<run-id>". */
   id: string;
+  /** MLP neurons (neuron-sweep, 705) or a sparse autoencoder's features (sae, 901). */
+  kind: 'neurons' | 'features';
+  split: 'val' | 'train';
   manifest: SweepManifest;
   sweep: SavedSweep;
   tokens: Uint16Array;
@@ -60,23 +65,35 @@ export interface LoadedSweep {
   dataMatches: boolean;
 }
 
-async function loadSweep(runId: string): Promise<LoadedSweep> {
-  const base = `/api/experiments/neuron-sweep/${runId}`;
+/** Records the Neuron Explorer can show: neuron sweeps and SAE feature sweeps with their stores. */
+const SWEEP_FILES: Record<string, { kind: LoadedSweep['kind']; prefix: string }> = {
+  'neuron-sweep': { kind: 'neurons', prefix: 'neurons' },
+  sae: { kind: 'features', prefix: 'features' },
+};
+
+async function loadSweep(id: string): Promise<LoadedSweep> {
+  const [experiment = '', runId = ''] = id.split('/');
+  const files = SWEEP_FILES[experiment];
+  if (!files) throw new Error(`${id} is not a sweep`);
+  const base = `/api/experiments/${experiment}/${runId}`;
   const [manifest, meta, store] = await Promise.all([
     getJson<SweepManifest>(`${base}/manifest.json`),
-    fetch(`${base}/neurons.json`).then((r) => r.text()),
-    getBytes(`${base}/neurons.safetensors`),
+    fetch(`${base}/${files.prefix}.json`).then((r) => r.text()),
+    getBytes(`${base}/${files.prefix}.safetensors`),
   ]);
+  const split = manifest.config.split ?? 'val';
   const dataset = manifest.dataset.dir.split('/').pop() as string;
   const [tokenBytes, tokenizerJson, dataManifest] = await Promise.all([
-    getBytes(`/api/data/${dataset}/${manifest.config.split}.bin`),
+    getBytes(`/api/data/${dataset}/${split}.bin`),
     getJson<unknown>(`/api/data/${dataset}/tokenizer.json`),
     fetch(`/api/data/${dataset}/manifest.json`).then((r) => r.text()),
   ]);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(dataManifest));
   const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
   return {
-    id: runId,
+    id,
+    kind: files.kind,
+    split,
     manifest,
     sweep: decodeSweep({ 'neurons.safetensors': store, 'neurons.json': meta }),
     tokens: new Uint16Array(tokenBytes),
@@ -88,10 +105,11 @@ async function loadSweep(runId: string): Promise<LoadedSweep> {
 export const api = {
   checkpoints: () => getJson<RunCheckpoints[]>('/api/checkpoints'),
   experiments: () => getJson<ExperimentRecord[]>('/api/experiments'),
-  /** Neuron sweeps whose numeric store is present (it is not committed; see 705). */
+  /** Neuron and SAE feature sweeps whose numeric store is present (it is not committed; see 705, 901). */
   sweeps: async () =>
-    (await api.experiments()).filter(
-      (e) => e.experiment === 'neuron-sweep' && e.files.includes('neurons.safetensors'),
-    ),
+    (await api.experiments()).filter((e) => {
+      const files = SWEEP_FILES[e.experiment];
+      return files !== undefined && e.files.includes(`${files.prefix}.safetensors`);
+    }),
   loadSweep,
 };

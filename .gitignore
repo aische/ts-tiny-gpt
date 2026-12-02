@@ -10,6 +10,8 @@ runs/
 experiments/**/*.safetensors
 # …except small steering directions (1 KB), which are inputs for later experiments
 !experiments/steering/**/direction.safetensors
+# …and the SAE feature store's metadata (565 KB, useless without features.safetensors)
+experiments/sae/**/features.json
 
 # build output
 web/dist/

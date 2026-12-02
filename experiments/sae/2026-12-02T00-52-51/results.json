@@ -1,0 +1,1437 @@
+{
+  "seconds": 633.7,
+  "trainSeconds": 554.8,
+  "site": "blocks.3.mlp.hook_post",
+  "neurons": 512,
+  "features": 2048,
+  "trainRows": 102944,
+  "steps": 600,
+  "inputScale": 2.999971791464759,
+  "training": [
+    {
+      "step": 25,
+      "mse": 1610.9658,
+      "l1": 205.4642,
+      "l0": 431.48,
+      "fve": -2.2592
+    },
+    {
+      "step": 50,
+      "mse": 398.7857,
+      "l1": 20.9996,
+      "l0": 24.06,
+      "fve": 0.1932
+    },
+    {
+      "step": 75,
+      "mse": 322.9487,
+      "l1": 26.1976,
+      "l0": 22.07,
+      "fve": 0.3466
+    },
+    {
+      "step": 100,
+      "mse": 269.4682,
+      "l1": 33.1059,
+      "l0": 25.1,
+      "fve": 0.4548
+    },
+    {
+      "step": 125,
+      "mse": 234.048,
+      "l1": 38.0972,
+      "l0": 27.54,
+      "fve": 0.5265
+    },
+    {
+      "step": 150,
+      "mse": 210.9693,
+      "l1": 41.7903,
+      "l0": 30.11,
+      "fve": 0.5732
+    },
+    {
+      "step": 175,
+      "mse": 193.2316,
+      "l1": 44.4388,
+      "l0": 32.43,
+      "fve": 0.6091
+    },
+    {
+      "step": 200,
+      "mse": 179.5356,
+      "l1": 46.9667,
+      "l0": 34.96,
+      "fve": 0.6368
+    },
+    {
+      "step": 225,
+      "mse": 166.1054,
+      "l1": 48.9505,
+      "l0": 36.95,
+      "fve": 0.6639
+    },
+    {
+      "step": 250,
+      "mse": 157.6725,
+      "l1": 50.9328,
+      "l0": 39.22,
+      "fve": 0.681
+    },
+    {
+      "step": 275,
+      "mse": 148.5905,
+      "l1": 52.122,
+      "l0": 40.43,
+      "fve": 0.6994
+    },
+    {
+      "step": 300,
+      "mse": 141.4117,
+      "l1": 53.3993,
+      "l0": 41.55,
+      "fve": 0.7139
+    },
+    {
+      "step": 325,
+      "mse": 134.2661,
+      "l1": 54.0767,
+      "l0": 42.16,
+      "fve": 0.7284
+    },
+    {
+      "step": 350,
+      "mse": 127.6813,
+      "l1": 54.6788,
+      "l0": 42.82,
+      "fve": 0.7417
+    },
+    {
+      "step": 375,
+      "mse": 122.651,
+      "l1": 55.6396,
+      "l0": 44.11,
+      "fve": 0.7519
+    },
+    {
+      "step": 400,
+      "mse": 117.7035,
+      "l1": 56.0266,
+      "l0": 43.47,
+      "fve": 0.7619
+    },
+    {
+      "step": 425,
+      "mse": 111.9608,
+      "l1": 56.4231,
+      "l0": 43.36,
+      "fve": 0.7735
+    },
+    {
+      "step": 450,
+      "mse": 108.7676,
+      "l1": 57.0136,
+      "l0": 43.52,
+      "fve": 0.7799
+    },
+    {
+      "step": 475,
+      "mse": 105.1046,
+      "l1": 57.8569,
+      "l0": 43.58,
+      "fve": 0.7874
+    },
+    {
+      "step": 500,
+      "mse": 100.8309,
+      "l1": 57.9364,
+      "l0": 43.23,
+      "fve": 0.796
+    },
+    {
+      "step": 525,
+      "mse": 97.0536,
+      "l1": 58.6289,
+      "l0": 43.14,
+      "fve": 0.8036
+    },
+    {
+      "step": 550,
+      "mse": 93.9266,
+      "l1": 58.9606,
+      "l0": 43.11,
+      "fve": 0.81
+    },
+    {
+      "step": 575,
+      "mse": 92.1192,
+      "l1": 59.19,
+      "l0": 43.12,
+      "fve": 0.8136
+    },
+    {
+      "step": 600,
+      "mse": 90.8967,
+      "l1": 59.4237,
+      "l0": 43.18,
+      "fve": 0.8161
+    }
+  ],
+  "evaluation": {
+    "rows": 38540,
+    "mse": 10.740962879382797,
+    "fve": 0.8042941371792196,
+    "l0": 45.11497145822522,
+    "dead": 95,
+    "deadFraction": 0.04638671875,
+    "dense": 215,
+    "frequency": [
+      {
+        "band": "never",
+        "features": 95
+      },
+      {
+        "band": "< 0.01%",
+        "features": 471
+      },
+      {
+        "band": "0.01–0.1%",
+        "features": 909
+      },
+      {
+        "band": "0.1–1%",
+        "features": 165
+      },
+      {
+        "band": "1–10%",
+        "features": 193
+      },
+      {
+        "band": "≥ 10%",
+        "features": 215
+      }
+    ]
+  },
+  "loss": {
+    "clean": 4.152667909860611,
+    "sae": 4.171405076980591,
+    "zeroAblated": 4.437091439962387,
+    "meanAblated": 4.454725235700607,
+    "recoveredVsZero": 0.9341223030553236,
+    "recoveredVsMean": 0.9379681751870332
+  },
+  "purity": {
+    "features": {
+      "units": 681,
+      "mean": 0.589,
+      "median": 0.55,
+      "atLeast90": 0.302,
+      "atMost50": 0.468
+    },
+    "neurons": {
+      "units": 509,
+      "mean": 0.393,
+      "median": 0.35,
+      "atLeast90": 0.069,
+      "atMost50": 0.778
+    }
+  },
+  "examples": {
+    "features": [
+      {
+        "unit": 273,
+        "max": 0.072,
+        "frequency": 0,
+        "purity": null,
+        "topTokens": [
+          {
+            "token": " were",
+            "mean": 0.002
+          },
+          {
+            "token": "\n",
+            "mean": 0
+          },
+          {
+            "token": " ",
+            "mean": 0
+          },
+          {
+            "token": "!",
+            "mean": 0
+          },
+          {
+            "token": "'",
+            "mean": 0
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 0.072,
+            "before": "LO:\nThat our garments, being, as they",
+            "token": " were",
+            "after": ", dren"
+          },
+          {
+            "value": 0,
+            "before": "\n",
+            "token": "GREMIO",
+            "after": ":\nGood"
+          },
+          {
+            "value": 0,
+            "before": "\nGREMIO",
+            "token": ":",
+            "after": "\nGood morrow"
+          }
+        ],
+        "decoderTop": [
+          [
+            260,
+            0.15
+          ],
+          [
+            49,
+            0.122
+          ],
+          [
+            362,
+            0.121
+          ],
+          [
+            103,
+            -0.118
+          ],
+          [
+            39,
+            -0.117
+          ]
+        ]
+      },
+      {
+        "unit": 277,
+        "max": 1.148,
+        "frequency": 0.0004,
+        "purity": null,
+        "topTokens": [
+          {
+            "token": "D",
+            "mean": 0.037
+          },
+          {
+            "token": "ool",
+            "mean": 0.027
+          },
+          {
+            "token": "aint",
+            "mean": 0.026
+          },
+          {
+            "token": " D",
+            "mean": 0.024
+          },
+          {
+            "token": "ay",
+            "mean": 0.001
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 1.148,
+            "before": "\nTo this most patient, sweet and virtuous wife:\n",
+            "token": "D",
+            "after": "ine with my"
+          },
+          {
+            "value": 1.085,
+            "before": " had, no doubt, some noble creature in her,\n",
+            "token": "D",
+            "after": "ash'd all"
+          },
+          {
+            "value": 0.698,
+            "before": " and\nMy strong imagination sees a crown\n",
+            "token": "D",
+            "after": "ropping"
+          }
+        ],
+        "decoderTop": [
+          [
+            255,
+            0.157
+          ],
+          [
+            128,
+            0.14
+          ],
+          [
+            260,
+            0.135
+          ],
+          [
+            192,
+            0.131
+          ],
+          [
+            380,
+            0.117
+          ]
+        ]
+      },
+      {
+        "unit": 415,
+        "max": 0.63,
+        "frequency": 0.0007,
+        "purity": 0.8,
+        "topTokens": [
+          {
+            "token": "S",
+            "mean": 0.008
+          },
+          {
+            "token": "g",
+            "mean": 0.003
+          },
+          {
+            "token": "\n",
+            "mean": 0.001
+          },
+          {
+            "token": " me",
+            "mean": 0
+          },
+          {
+            "token": " ",
+            "mean": 0
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 0.63,
+            "before": "\nADRIAN:\nCarthage?",
+            "token": "\n",
+            "after": "\nGONZ"
+          },
+          {
+            "value": 0.522,
+            "before": " as you draw your bow.\nYou are welcome all.",
+            "token": "\n",
+            "after": "\nPETRUCHIO:"
+          },
+          {
+            "value": 0.41,
+            "before": "IO:\nDo you not hear me speak?\n\n",
+            "token": "S",
+            "after": "EBA"
+          }
+        ],
+        "decoderTop": [
+          [
+            427,
+            -0.149
+          ],
+          [
+            404,
+            -0.143
+          ],
+          [
+            349,
+            -0.14
+          ],
+          [
+            231,
+            -0.135
+          ],
+          [
+            57,
+            0.126
+          ]
+        ]
+      },
+      {
+        "unit": 579,
+        "max": 10.58,
+        "frequency": 0.1675,
+        "purity": 0.55,
+        "topTokens": [
+          {
+            "token": "Shall",
+            "mean": 4.15
+          },
+          {
+            "token": "Will",
+            "mean": 3.584
+          },
+          {
+            "token": "of",
+            "mean": 3.48
+          },
+          {
+            "token": "To",
+            "mean": 2.673
+          },
+          {
+            "token": "And",
+            "mean": 2.467
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 10.58,
+            "before": " nay, what are you, sir? O immortal",
+            "token": "\n",
+            "after": "gods"
+          },
+          {
+            "value": 9.955,
+            "before": " other languages, as the other\nin music",
+            "token": " and",
+            "after": " mathem"
+          },
+          {
+            "value": 9.899,
+            "before": " possible, friend Licio, that Mistress Bianca",
+            "token": "\n",
+            "after": "Doth fanc"
+          }
+        ],
+        "decoderTop": [
+          [
+            434,
+            0.849
+          ],
+          [
+            497,
+            0.206
+          ],
+          [
+            51,
+            0.203
+          ],
+          [
+            128,
+            0.125
+          ],
+          [
+            325,
+            0.123
+          ]
+        ]
+      },
+      {
+        "unit": 625,
+        "max": 0.507,
+        "frequency": 0.0002,
+        "purity": null,
+        "topTokens": [
+          {
+            "token": "v",
+            "mean": 0.028
+          },
+          {
+            "token": "g",
+            "mean": 0.008
+          },
+          {
+            "token": " I",
+            "mean": 0
+          },
+          {
+            "token": "it",
+            "mean": 0
+          },
+          {
+            "token": "\n",
+            "mean": 0
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 0.507,
+            "before": " wingdalls, sped with\nspa",
+            "token": "v",
+            "after": "ins, r"
+          },
+          {
+            "value": 0.453,
+            "before": ", knife, gun, or need of any en",
+            "token": "g",
+            "after": "ine,\n"
+          },
+          {
+            "value": 0.108,
+            "before": " of the eldest sister.\nThis liberty is all that",
+            "token": " I",
+            "after": " request,\n"
+          }
+        ],
+        "decoderTop": [
+          [
+            80,
+            0.159
+          ],
+          [
+            99,
+            0.157
+          ],
+          [
+            317,
+            0.15
+          ],
+          [
+            9,
+            -0.147
+          ],
+          [
+            133,
+            0.146
+          ]
+        ]
+      },
+      {
+        "unit": 881,
+        "max": 14.954,
+        "frequency": 0.1787,
+        "purity": 0.85,
+        "topTokens": [
+          {
+            "token": "O",
+            "mean": 7.339
+          },
+          {
+            "token": "Sir",
+            "mean": 6.933
+          },
+          {
+            "token": "For",
+            "mean": 6.159
+          },
+          {
+            "token": " mar",
+            "mean": 5.927
+          },
+          {
+            "token": " O",
+            "mean": 5.802
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 14.954,
+            "before": " does the world report that Kate doth limp?\n",
+            "token": "O",
+            "after": " slanderous world"
+          },
+          {
+            "value": 13.912,
+            "before": " in a twink she won me to her love.\n",
+            "token": "O",
+            "after": ", you are"
+          },
+          {
+            "value": 13.385,
+            "before": "uts and sweeter than the kernels.\n",
+            "token": "O",
+            "after": ", let me"
+          }
+        ],
+        "decoderTop": [
+          [
+            419,
+            0.712
+          ],
+          [
+            410,
+            0.413
+          ],
+          [
+            253,
+            0.232
+          ],
+          [
+            142,
+            0.16
+          ],
+          [
+            387,
+            0.152
+          ]
+        ]
+      },
+      {
+        "unit": 899,
+        "max": 13.872,
+        "frequency": 0.0288,
+        "purity": 1,
+        "topTokens": [
+          {
+            "token": "S",
+            "mean": 7.406
+          },
+          {
+            "token": " S",
+            "mean": 2.592
+          },
+          {
+            "token": " li",
+            "mean": 2.15
+          },
+          {
+            "token": "L",
+            "mean": 1.989
+          },
+          {
+            "token": "g",
+            "mean": 1.421
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 13.872,
+            "before": "wheels strike. Then was this island--\n",
+            "token": "S",
+            "after": "ave for the"
+          },
+          {
+            "value": 13.669,
+            "before": "'st me with the very name of meat:\n",
+            "token": "S",
+            "after": "orrow on thee"
+          },
+          {
+            "value": 12.637,
+            "before": "I'll manacle thy neck and feet together:\n",
+            "token": "S",
+            "after": "ea-w"
+          }
+        ],
+        "decoderTop": [
+          [
+            399,
+            0.399
+          ],
+          [
+            108,
+            0.195
+          ],
+          [
+            318,
+            -0.176
+          ],
+          [
+            250,
+            0.175
+          ],
+          [
+            499,
+            0.167
+          ]
+        ]
+      },
+      {
+        "unit": 1184,
+        "max": 0.17,
+        "frequency": 0.0001,
+        "purity": null,
+        "topTokens": [
+          {
+            "token": "g",
+            "mean": 0.002
+          },
+          {
+            "token": "As",
+            "mean": 0.001
+          },
+          {
+            "token": "p",
+            "mean": 0.001
+          },
+          {
+            "token": ",",
+            "mean": 0
+          },
+          {
+            "token": "\n",
+            "mean": 0
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 0.17,
+            "before": " upon my brother\nAnd to my state grew stranger",
+            "token": ",",
+            "after": " being transport"
+          },
+          {
+            "value": 0.11,
+            "before": ".\n\nTRANIO:\nAnd is the bride and bride",
+            "token": "g",
+            "after": "room coming"
+          },
+          {
+            "value": 0.048,
+            "before": "haniel, Gregory, Phili",
+            "token": "p",
+            "after": "?\n\n"
+          }
+        ],
+        "decoderTop": [
+          [
+            293,
+            0.153
+          ],
+          [
+            165,
+            0.138
+          ],
+          [
+            360,
+            0.137
+          ],
+          [
+            80,
+            0.133
+          ],
+          [
+            307,
+            -0.133
+          ]
+        ]
+      }
+    ],
+    "neurons": [
+      {
+        "unit": 73,
+        "max": 3.628,
+        "frequency": 0.2332,
+        "purity": 0.5,
+        "topTokens": [
+          {
+            "token": " w",
+            "mean": 2.014
+          },
+          {
+            "token": "z",
+            "mean": 1.816
+          },
+          {
+            "token": " less",
+            "mean": 1.545
+          },
+          {
+            "token": " ",
+            "mean": 1.534
+          },
+          {
+            "token": "gu",
+            "mean": 1.507
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 3.628,
+            "before": " into Lucentio.\n\nLUCENTIO:\nLove",
+            "token": " wr",
+            "after": "ought these m"
+          },
+          {
+            "value": 3.494,
+            "before": "comed you withal?\n\nHORTENSIO:\nBut,",
+            "token": " wr",
+            "after": "angling p"
+          },
+          {
+            "value": 3.474,
+            "before": "IO:\nTemperance was a delicate",
+            "token": " w",
+            "after": "ench.\n"
+          }
+        ]
+      },
+      {
+        "unit": 133,
+        "max": 2.928,
+        "frequency": 0.0855,
+        "purity": 0.5,
+        "topTokens": [
+          {
+            "token": " o",
+            "mean": 1.785
+          },
+          {
+            "token": "--",
+            "mean": 0.984
+          },
+          {
+            "token": " cra",
+            "mean": 0.975
+          },
+          {
+            "token": " '",
+            "mean": 0.97
+          },
+          {
+            "token": ",--",
+            "mean": 0.937
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 2.928,
+            "before": "\nWhy, sir, you know this is your wedding",
+            "token": "-",
+            "after": "day:\n"
+          },
+          {
+            "value": 2.886,
+            "before": " house:\nMy father's bears more toward the market",
+            "token": "-",
+            "after": "place;\n"
+          },
+          {
+            "value": 2.836,
+            "before": "LONSO:\nSo is the dear'st",
+            "token": " o",
+            "after": "' the loss"
+          }
+        ]
+      },
+      {
+        "unit": 234,
+        "max": 3.728,
+        "frequency": 0.1822,
+        "purity": 0.75,
+        "topTokens": [
+          {
+            "token": "Tis",
+            "mean": 1.899
+          },
+          {
+            "token": "A",
+            "mean": 1.888
+          },
+          {
+            "token": " bes",
+            "mean": 1.755
+          },
+          {
+            "token": " no",
+            "mean": 1.389
+          },
+          {
+            "token": "The",
+            "mean": 1.327
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 3.728,
+            "before": " am rough and woo not like a babe.\n\nB",
+            "token": "A",
+            "after": "PTIS"
+          },
+          {
+            "value": 3.476,
+            "before": ": hence! make your best of it.\n\nK",
+            "token": "A",
+            "after": "THARINA"
+          },
+          {
+            "value": 3.329,
+            "before": " for that which resteth in my choice:\nI am",
+            "token": " no",
+            "after": " breech"
+          }
+        ]
+      },
+      {
+        "unit": 338,
+        "max": 3.811,
+        "frequency": 0.206,
+        "purity": 1,
+        "topTokens": [
+          {
+            "token": ".",
+            "mean": 1.559
+          },
+          {
+            "token": " ",
+            "mean": 1.14
+          },
+          {
+            "token": "R",
+            "mean": 1.124
+          },
+          {
+            "token": " p",
+            "mean": 0.968
+          },
+          {
+            "token": " your",
+            "mean": 0.952
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 3.811,
+            "before": " drowsiness possesses them!\n\nANTONIO",
+            "token": ":",
+            "after": "\nIt is"
+          },
+          {
+            "value": 3.663,
+            "before": "I'm out of patience.\n\nANTONIO",
+            "token": ":",
+            "after": "\nWe are"
+          },
+          {
+            "value": 3.654,
+            "before": ":\nGod save his majesty!\n\nANTONIO",
+            "token": ":",
+            "after": "\nLong"
+          }
+        ]
+      },
+      {
+        "unit": 353,
+        "max": 2.978,
+        "frequency": 0.1745,
+        "purity": 0.3,
+        "topTokens": [
+          {
+            "token": " an",
+            "mean": 2.002
+          },
+          {
+            "token": "ust",
+            "mean": 1.977
+          },
+          {
+            "token": " pre",
+            "mean": 1.891
+          },
+          {
+            "token": " big",
+            "mean": 1.707
+          },
+          {
+            "token": " young",
+            "mean": 1.563
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 2.978,
+            "before": " she is busy and she cannot come!\nIs that",
+            "token": " an",
+            "after": " answer?\n"
+          },
+          {
+            "value": 2.841,
+            "before": " worship is deceived; the gown is made\nJ",
+            "token": "ust",
+            "after": " as my master"
+          },
+          {
+            "value": 2.797,
+            "before": "BAPTISTA:\nAy, that",
+            "token": " P",
+            "after": "etruchio"
+          }
+        ]
+      },
+      {
+        "unit": 371,
+        "max": 3.157,
+        "frequency": 0.184,
+        "purity": 0.2,
+        "topTokens": [
+          {
+            "token": " canst",
+            "mean": 2.294
+          },
+          {
+            "token": " dost",
+            "mean": 2.285
+          },
+          {
+            "token": " Bi",
+            "mean": 1.809
+          },
+          {
+            "token": " shalt",
+            "mean": 1.777
+          },
+          {
+            "token": " thou",
+            "mean": 1.329
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 3.157,
+            "before": "ARINA:\nNay, then,\nDo what thou",
+            "token": " canst",
+            "after": ", I will"
+          },
+          {
+            "value": 2.989,
+            "before": " she.\n\nGRUMIO:\nAy; and that thou",
+            "token": " and",
+            "after": " the proudest"
+          },
+          {
+            "value": 2.871,
+            "before": "Thou hast. Where was she born? speak; tell",
+            "token": " me",
+            "after": ".\n\n"
+          }
+        ]
+      },
+      {
+        "unit": 441,
+        "max": 3.167,
+        "frequency": 0.1119,
+        "purity": 0.35,
+        "topTokens": [
+          {
+            "token": " ro",
+            "mean": 2.426
+          },
+          {
+            "token": " ex",
+            "mean": 2.028
+          },
+          {
+            "token": " ag",
+            "mean": 1.191
+          },
+          {
+            "token": " dis",
+            "mean": 1.118
+          },
+          {
+            "token": " wast",
+            "mean": 1.088
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 3.167,
+            "before": " he forth walked on his way:--\nOut, you",
+            "token": " ro",
+            "after": "gue! you"
+          },
+          {
+            "value": 3.151,
+            "before": " schoolmaster, made thee more profit\nThan other",
+            "token": " prin",
+            "after": "cesses can"
+          },
+          {
+            "value": 3.15,
+            "before": " so;\nFor I have bills for money by",
+            "token": " ex",
+            "after": "change\nFrom"
+          }
+        ]
+      },
+      {
+        "unit": 484,
+        "max": 3.401,
+        "frequency": 0.1208,
+        "purity": 0.5,
+        "topTokens": [
+          {
+            "token": " n",
+            "mean": 1.538
+          },
+          {
+            "token": " t",
+            "mean": 1.532
+          },
+          {
+            "token": " read",
+            "mean": 1.204
+          },
+          {
+            "token": " est",
+            "mean": 1.088
+          },
+          {
+            "token": " wh",
+            "mean": 0.845
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 3.401,
+            "before": "p does\nwear his sting? In his",
+            "token": " t",
+            "after": "ail.\n"
+          },
+          {
+            "value": 2.969,
+            "before": ", and Petruchio is the master;\nThat",
+            "token": " t",
+            "after": "eacheth"
+          },
+          {
+            "value": 2.906,
+            "before": "! ho! boy!' and as much news as\nwill",
+            "token": " t",
+            "after": "haw."
+          }
+        ]
+      }
+    ]
+  },
+  "caseStudy": {
+    "neuron": {
+      "unit": 264,
+      "max": 6.636,
+      "frequency": 0.1682,
+      "purity": 1,
+      "topTokens": [
+        {
+          "token": "TRANIO",
+          "mean": 6.027
+        },
+        {
+          "token": "GREMIO",
+          "mean": 5.454
+        },
+        {
+          "token": "LUCENTIO",
+          "mean": 5.27
+        },
+        {
+          "token": "LO",
+          "mean": 5.151
+        },
+        {
+          "token": "INA",
+          "mean": 4.996
+        }
+      ],
+      "topContexts": [
+        {
+          "value": 6.636,
+          "before": "enture madly on a desperate mart.\n\n",
+          "token": "TRANIO",
+          "after": ":\n'"
+        },
+        {
+          "value": 6.528,
+          "before": "That I have fondly flatter'd her withal.\n\n",
+          "token": "TRANIO",
+          "after": ":\nAnd"
+        },
+        {
+          "value": 6.505,
+          "before": " choked you with an argosy?\n\n",
+          "token": "TRANIO",
+          "after": ":\nG"
+        }
+      ]
+    },
+    "features": [
+      {
+        "unit": 120,
+        "max": 15.422,
+        "frequency": 0.1313,
+        "purity": 0.95,
+        "topTokens": [
+          {
+            "token": "LO",
+            "mean": 11.414
+          },
+          {
+            "token": "OS",
+            "mean": 11.308
+          },
+          {
+            "token": "TRANIO",
+            "mean": 10.219
+          },
+          {
+            "token": "INA",
+            "mean": 9.857
+          },
+          {
+            "token": "PETRUCHIO",
+            "mean": 9.338
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 15.422,
+            "before": ", weigh\nOur sorrow with our comfort.\n\nA",
+            "token": "LO",
+            "after": "NSO"
+          },
+          {
+            "value": 15.395,
+            "before": "on to\ntheir queen.\n\nGONZA",
+            "token": "LO",
+            "after": ":\nNot"
+          },
+          {
+            "value": 15.193,
+            "before": " not doubt\nHe came alive to land.\n\nA",
+            "token": "LO",
+            "after": "NSO"
+          }
+        ],
+        "weight": 0.877
+      },
+      {
+        "unit": 865,
+        "max": 13.771,
+        "frequency": 0.107,
+        "purity": 0.8,
+        "topTokens": [
+          {
+            "token": "TRANIO",
+            "mean": 11.165
+          },
+          {
+            "token": "GREMIO",
+            "mean": 10.495
+          },
+          {
+            "token": "LUCENTIO",
+            "mean": 10.26
+          },
+          {
+            "token": "TH",
+            "mean": 9.058
+          },
+          {
+            "token": "IS",
+            "mean": 8.816
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 13.771,
+            "before": " she'll see thee\nhang'd first.\n\n",
+            "token": "TRANIO",
+            "after": ":\nIs"
+          },
+          {
+            "value": 13.738,
+            "before": "gers at the Pegasus.\n\n",
+            "token": "TRANIO",
+            "after": ":\n'"
+          },
+          {
+            "value": 13.557,
+            "before": " bid Bianca farewell for\never and a day.\n\n",
+            "token": "LUCENTIO",
+            "after": ":\nH"
+          }
+        ],
+        "weight": 0.444
+      },
+      {
+        "unit": 549,
+        "max": 2.731,
+        "frequency": 0.0148,
+        "purity": 0.4,
+        "topTokens": [
+          {
+            "token": " spo",
+            "mean": 0.964
+          },
+          {
+            "token": "N",
+            "mean": 0.759
+          },
+          {
+            "token": "CA",
+            "mean": 0.617
+          },
+          {
+            "token": "ON",
+            "mean": 0.552
+          },
+          {
+            "token": " gentlemen",
+            "mean": 0.549
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 2.731,
+            "before": "\n\nGREMIO:\nBut thine doth fry.\n",
+            "token": "S",
+            "after": "kipp"
+          },
+          {
+            "value": 1.98,
+            "before": " it at your daughter's marriage?\n\nALON",
+            "token": "S",
+            "after": "O:\n"
+          },
+          {
+            "value": 1.966,
+            "before": "-born--not honour'd with\nA human",
+            "token": " sha",
+            "after": "pe.\n"
+          }
+        ],
+        "weight": 0.318
+      },
+      {
+        "unit": 242,
+        "max": 4.478,
+        "frequency": 0.0488,
+        "purity": 0.85,
+        "topTokens": [
+          {
+            "token": "IAN",
+            "mean": 2.636
+          },
+          {
+            "token": "ON",
+            "mean": 2.532
+          },
+          {
+            "token": "IS",
+            "mean": 1.27
+          },
+          {
+            "token": "OS",
+            "mean": 1.175
+          },
+          {
+            "token": "CA",
+            "mean": 1.113
+          }
+        ],
+        "topContexts": [
+          {
+            "value": 4.478,
+            "before": " Gregory, Philip?\n\n",
+            "token": "AL",
+            "after": "L SER"
+          },
+          {
+            "value": 4.222,
+            "before": " brought to such a silly pass!\n\nB",
+            "token": "IAN",
+            "after": "CA:\n"
+          },
+          {
+            "value": 3.929,
+            "before": "ing upon thy head.\n\nSEBAST",
+            "token": "IAN",
+            "after": ":\nWhat"
+          }
+        ],
+        "weight": 0.318
+      }
+    ]
+  }
+}

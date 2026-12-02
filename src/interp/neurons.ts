@@ -39,6 +39,16 @@ export interface SweepOptions {
   range?: [number, number];
   /** Called after each forward pass with tokens counted so far. */
   onProgress?: (counted: number, total: number) => void;
+  /**
+   * Sweep features derived from the MLP activations instead of the neurons
+   * (e.g. a sparse autoencoder's, issue 901): `encode` maps one layer's
+   * hook_post rows (rows × d_ff) to rows × `width` values. The result's
+   * `dFF` is then `width`.
+   */
+  features?: {
+    width: number;
+    encode: (acts: Float32Array | Float64Array, rows: number, layer: number) => Float32Array;
+  };
 }
 
 /** Window starts and the positions counted in each (every position exactly once). */
@@ -113,10 +123,12 @@ export function sweep(
     bins = 60,
     range = [-0.2, 4],
     onProgress,
+    features,
   } = options;
   if (seqLen > config.nCtx)
     throw new RangeError(`seqLen ${seqLen} exceeds the context ${config.nCtx}`);
-  const { dFF, vocabSize: V } = config;
+  const { vocabSize: V } = config;
+  const dFF = features?.width ?? config.dFF;
   const N = layers.length * dFF;
   const s: NeuronSweep = {
     layers: [...layers],
@@ -214,6 +226,9 @@ export function sweep(
         () => model.forward(ids, { B: batch.length, T: len }),
       ),
     );
+    if (features)
+      for (const [layer, act] of captured)
+        captured.set(layer, features.encode(act, batch.length * len, layer));
 
     batch.forEach((w, b) => {
       for (let t = Math.max(0, w.countFrom); t < len; t++) {

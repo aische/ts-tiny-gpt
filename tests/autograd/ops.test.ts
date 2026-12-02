@@ -11,6 +11,7 @@ import {
   mergeHeads,
   mul,
   permute,
+  relu,
   reshape,
   scale,
   sliceLast,
@@ -66,6 +67,15 @@ describe('gradcheck of every primitive op (f64)', () => {
   it('sliceLast', () => {
     gradcheck((a) => sliceLast(a, 1, 3), [r64(4, 5)]);
     gradcheck((a) => sliceLast(a, 0, 2), [r64(2, 3, 6)]);
+  });
+
+  it('relu: values, and the gradient passes only where the input is positive', () => {
+    // Inputs kept away from 0, where ReLU has a kink a finite difference would straddle.
+    const x = r64(3, 5).data.map((v) => (Math.abs(v) < 0.05 ? v + 0.1 : v));
+    const t = fromArray(Array.from(x), [3, 5], 'f64');
+    gradcheck(relu, [t]);
+    const y = relu(fromArray([-1, 0, 2], [3]));
+    expect(Array.from(y.data)).toEqual([0, 0, 2]);
   });
 
   it('gelu, sum, mean', () => {
