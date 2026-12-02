@@ -5,7 +5,8 @@
  *   pnpm train --resume checkpoints/shakespeare-1          (latest checkpoint of the run)
  *   pnpm train --resume checkpoints/shakespeare-1/step-000500
  *
- * Model: --model default|tiny (vocabulary from the dataset's tokenizer), --model-seed.
+ * Model: --model default|tiny (vocabulary from the dataset's tokenizer), --layers N and
+ * --d-model D (multiple of 32; heads of 32 dimensions, d_ff = 4·D), --model-seed.
  * Training (defaults in DEFAULT_TRAIN_CONFIG): --steps --batch --seq --accum --lr
  * --min-lr-ratio --warmup --wd --clip --eval-every --eval-batches (a number or "all")
  * --ckpt-every --layer-stats-every --seed.
@@ -49,6 +50,8 @@ import {
 const ROOT = join(import.meta.dirname, '..');
 const TRAIN_OPTIONS = [
   'model',
+  'layers',
+  'd-model',
   'model-seed',
   'steps',
   'batch',
@@ -71,6 +74,8 @@ const { values } = parseArgs({
     run: { type: 'string' },
     resume: { type: 'string' },
     model: { type: 'string' },
+    layers: { type: 'string' },
+    'd-model': { type: 'string' },
     'model-seed': { type: 'string' },
     steps: { type: 'string' },
     batch: { type: 'string' },
@@ -152,6 +157,18 @@ if (ckpt) {
   const preset =
     presets[presetName] ?? fail(`Unknown --model "${presetName}" (use default or tiny)`);
   modelConfig = withVocab(preset, dataset.tokenizer.vocabSize);
+  // Shape overrides (issue 903): heads of 32 dimensions and d_ff = 4·d_model, as in the spec model.
+  if (values.layers !== undefined) {
+    const nLayer = Number(values.layers);
+    if (!(Number.isInteger(nLayer) && nLayer >= 1)) fail(`--layers must be a positive integer`);
+    modelConfig = { ...modelConfig, nLayer };
+  }
+  if (values['d-model'] !== undefined) {
+    const dModel = Number(values['d-model']);
+    if (!(Number.isInteger(dModel) && dModel >= 32 && dModel % 32 === 0))
+      fail(`--d-model must be a multiple of 32`);
+    modelConfig = { ...modelConfig, dModel, nHead: dModel / 32, dFF: 4 * dModel };
+  }
 }
 
 const num = (v: string | undefined, fallback: number) => (v === undefined ? fallback : Number(v));

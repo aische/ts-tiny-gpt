@@ -109,6 +109,33 @@ describe('prepareDataset', () => {
     expect(tokenizer.decode(Array.from(valIds))).toBe(docs[9]);
   });
 
+  it('holds out exactly the last N documents with valDocuments, whatever their size', () => {
+    // Uneven sizes: a 10% character share would take one or three documents, not two.
+    const docs = Array.from(
+      { length: 6 },
+      (_, i) => `Doc ${i}: ${sentence.repeat(i === 5 ? 1 : 6)}`,
+    );
+    const { tokenizer, valIds, info } = prepareDataset(docs.join('\n===\n'), {
+      vocabSize: 300,
+      documentSeparator: '\n===\n',
+      valDocuments: 2,
+    });
+    expect(info).toMatchObject({ trainDocuments: 4, valDocuments: 2 });
+    expect(tokenizer.decode(Array.from(valIds))).toBe(`${docs[4]}<|endoftext|>${docs[5]}`);
+    const share = ((docs[4] as string).length + (docs[5] as string).length) / docs.join('').length;
+    expect(info.valShare).toBeCloseTo(share, 12);
+    expect(() =>
+      prepareDataset(docs.join('\n===\n'), {
+        vocabSize: 300,
+        documentSeparator: '\n===\n',
+        valDocuments: 6,
+      }),
+    ).toThrow(/valDocuments must be 1..5/);
+    expect(() => prepareDataset('no documents', { vocabSize: 300, valDocuments: 1 })).toThrow(
+      /needs a documentSeparator/,
+    );
+  });
+
   it('reuses a given tokenizer and is deterministic', () => {
     const text = sentence.repeat(40);
     const first = prepareDataset(text, { vocabSize: 300 });

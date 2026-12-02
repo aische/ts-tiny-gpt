@@ -5,7 +5,8 @@
  *   pnpm data:prep --input <file> --tok <tokenizer.json>      reuse a tokenizer
  *
  * Options: --out <dir> (default data/prepared/<input>-<N>k), --val 0.1,
- * --doc-separator '<string>' (JSON escapes allowed, e.g. '\n\n\n'), and
+ * --doc-separator '<string>' (JSON escapes allowed, e.g. '\n\n\n'), --val-docs N (with
+ * --doc-separator: hold out exactly the last N documents instead of a fraction), and
  * --no-normalize-newlines, --no-strip-control, --no-nfc, --no-collapse-blank-lines.
  */
 import { readFile } from 'node:fs/promises';
@@ -25,6 +26,7 @@ const { values } = parseArgs({
     out: { type: 'string' },
     val: { type: 'string', default: '0.1' },
     'doc-separator': { type: 'string' },
+    'val-docs': { type: 'string' },
     'no-normalize-newlines': { type: 'boolean', default: false },
     'no-strip-control': { type: 'boolean', default: false },
     'no-nfc': { type: 'boolean', default: false },
@@ -54,6 +56,7 @@ const clean = {
 const valFraction = Number(values.val);
 const separator = values['doc-separator'];
 const documentSeparator = separator === undefined ? null : (JSON.parse(`"${separator}"`) as string);
+const valDocuments = values['val-docs'] === undefined ? undefined : Number(values['val-docs']);
 const tokenizer = values.tok ? (await loadTokenizer(resolve(values.tok))).tokenizer : undefined;
 
 const sourceBytes = await readFile(input);
@@ -64,12 +67,14 @@ const prepared = prepareDataset(new TextDecoder().decode(sourceBytes), {
   ...(vocab !== undefined ? { vocabSize: vocab } : {}),
   ...(tokenizer ? { tokenizer } : {}),
   ...(documentSeparator !== null ? { documentSeparator } : {}),
+  ...(valDocuments !== undefined ? { valDocuments } : {}),
 });
 const { manifest, manifestHash } = await writePreparedDataset(out, prepared, {
   sourceFile: relative(ROOT, input),
   sourceBytes,
   clean,
-  valFraction,
+  // With --val-docs, the share of characters actually held out.
+  valFraction: valDocuments !== undefined ? Number(prepared.info.valShare.toFixed(6)) : valFraction,
   documentSeparator,
   trainedTokenizer: !tokenizer,
 });

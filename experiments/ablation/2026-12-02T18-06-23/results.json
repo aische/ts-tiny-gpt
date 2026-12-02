@@ -1,0 +1,4421 @@
+{
+  "seconds": 433.2,
+  "baseLoss": 4.406907081604004,
+  "heads": [
+    {
+      "layer": 0,
+      "head": 0,
+      "zero": 0.1485280990600586,
+      "mean": 0.1491243839263916
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "zero": 0.00323486328125,
+      "mean": 0.0024480819702148438
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "zero": 0.016536712646484375,
+      "mean": 0.03083658218383789
+    },
+    {
+      "layer": 0,
+      "head": 3,
+      "zero": 0.010294198989868164,
+      "mean": 0.025804519653320312
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "zero": 0.1362471580505371,
+      "mean": 0.14128565788269043
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "zero": 0.15382099151611328,
+      "mean": 0.15354084968566895
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "zero": 0.16295456886291504,
+      "mean": 0.16883230209350586
+    },
+    {
+      "layer": 1,
+      "head": 3,
+      "zero": 0.01969289779663086,
+      "mean": 0.018497943878173828
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "zero": 0.1825876235961914,
+      "mean": 0.17345380783081055
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "zero": 0.0357823371887207,
+      "mean": 0.034691572189331055
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "zero": 0.06660938262939453,
+      "mean": 0.07333970069885254
+    },
+    {
+      "layer": 2,
+      "head": 3,
+      "zero": 0.027352333068847656,
+      "mean": 0.023322343826293945
+    },
+    {
+      "layer": 3,
+      "head": 0,
+      "zero": 0.0739586353302002,
+      "mean": 0.06176924705505371
+    },
+    {
+      "layer": 3,
+      "head": 1,
+      "zero": 0.031137943267822266,
+      "mean": 0.029257535934448242
+    },
+    {
+      "layer": 3,
+      "head": 2,
+      "zero": 0.06703400611877441,
+      "mean": 0.04038405418395996
+    },
+    {
+      "layer": 3,
+      "head": 3,
+      "zero": 0.046965599060058594,
+      "mean": 0.03856372833251953
+    }
+  ],
+  "allHeads": [
+    {
+      "layer": 0,
+      "mean": 0.2246241569519043
+    },
+    {
+      "layer": 1,
+      "mean": 0.4564778804779053
+    },
+    {
+      "layer": 2,
+      "mean": 0.41217827796936035
+    },
+    {
+      "layer": 3,
+      "mean": 0.20686602592468262
+    }
+  ],
+  "neurons": {
+    "0": {
+      "top": [
+        {
+          "label": "L0N39",
+          "lossIncrease": 0.027305126190185547
+        },
+        {
+          "label": "L0N371",
+          "lossIncrease": 0.02597188949584961
+        },
+        {
+          "label": "L0N473",
+          "lossIncrease": 0.018429279327392578
+        },
+        {
+          "label": "L0N453",
+          "lossIncrease": 0.014820098876953125
+        },
+        {
+          "label": "L0N70",
+          "lossIncrease": 0.014084815979003906
+        },
+        {
+          "label": "L0N105",
+          "lossIncrease": 0.013172149658203125
+        },
+        {
+          "label": "L0N5",
+          "lossIncrease": 0.011436939239501953
+        },
+        {
+          "label": "L0N221",
+          "lossIncrease": 0.009821891784667969
+        },
+        {
+          "label": "L0N304",
+          "lossIncrease": 0.009539127349853516
+        },
+        {
+          "label": "L0N373",
+          "lossIncrease": 0.009112358093261719
+        },
+        {
+          "label": "L0N467",
+          "lossIncrease": 0.008989810943603516
+        },
+        {
+          "label": "L0N363",
+          "lossIncrease": 0.008923053741455078
+        },
+        {
+          "label": "L0N499",
+          "lossIncrease": 0.008078575134277344
+        },
+        {
+          "label": "L0N240",
+          "lossIncrease": 0.008072853088378906
+        },
+        {
+          "label": "L0N489",
+          "lossIncrease": 0.007133960723876953
+        }
+      ],
+      "bottom": [
+        {
+          "label": "L0N276",
+          "lossIncrease": -0.0025682449340820312
+        },
+        {
+          "label": "L0N472",
+          "lossIncrease": -0.0029230117797851562
+        },
+        {
+          "label": "L0N297",
+          "lossIncrease": -0.003101825714111328
+        },
+        {
+          "label": "L0N440",
+          "lossIncrease": -0.0032682418823242188
+        },
+        {
+          "label": "L0N125",
+          "lossIncrease": -0.0033550262451171875
+        }
+      ],
+      "all": [
+        {
+          "label": "L0N39",
+          "lossIncrease": 0.027305126190185547
+        },
+        {
+          "label": "L0N371",
+          "lossIncrease": 0.02597188949584961
+        },
+        {
+          "label": "L0N473",
+          "lossIncrease": 0.018429279327392578
+        },
+        {
+          "label": "L0N453",
+          "lossIncrease": 0.014820098876953125
+        },
+        {
+          "label": "L0N70",
+          "lossIncrease": 0.014084815979003906
+        },
+        {
+          "label": "L0N105",
+          "lossIncrease": 0.013172149658203125
+        },
+        {
+          "label": "L0N5",
+          "lossIncrease": 0.011436939239501953
+        },
+        {
+          "label": "L0N221",
+          "lossIncrease": 0.009821891784667969
+        },
+        {
+          "label": "L0N304",
+          "lossIncrease": 0.009539127349853516
+        },
+        {
+          "label": "L0N373",
+          "lossIncrease": 0.009112358093261719
+        },
+        {
+          "label": "L0N467",
+          "lossIncrease": 0.008989810943603516
+        },
+        {
+          "label": "L0N363",
+          "lossIncrease": 0.008923053741455078
+        },
+        {
+          "label": "L0N499",
+          "lossIncrease": 0.008078575134277344
+        },
+        {
+          "label": "L0N240",
+          "lossIncrease": 0.008072853088378906
+        },
+        {
+          "label": "L0N489",
+          "lossIncrease": 0.007133960723876953
+        },
+        {
+          "label": "L0N441",
+          "lossIncrease": 0.006381988525390625
+        },
+        {
+          "label": "L0N338",
+          "lossIncrease": 0.006130218505859375
+        },
+        {
+          "label": "L0N255",
+          "lossIncrease": 0.005240917205810547
+        },
+        {
+          "label": "L0N252",
+          "lossIncrease": 0.004813671112060547
+        },
+        {
+          "label": "L0N507",
+          "lossIncrease": 0.004704952239990234
+        },
+        {
+          "label": "L0N484",
+          "lossIncrease": 0.0043811798095703125
+        },
+        {
+          "label": "L0N112",
+          "lossIncrease": 0.004354953765869141
+        },
+        {
+          "label": "L0N361",
+          "lossIncrease": 0.004351139068603516
+        },
+        {
+          "label": "L0N333",
+          "lossIncrease": 0.0040187835693359375
+        },
+        {
+          "label": "L0N99",
+          "lossIncrease": 0.0037889480590820312
+        },
+        {
+          "label": "L0N468",
+          "lossIncrease": 0.0037779808044433594
+        },
+        {
+          "label": "L0N325",
+          "lossIncrease": 0.0036745071411132812
+        },
+        {
+          "label": "L0N284",
+          "lossIncrease": 0.003509044647216797
+        },
+        {
+          "label": "L0N121",
+          "lossIncrease": 0.003459930419921875
+        },
+        {
+          "label": "L0N151",
+          "lossIncrease": 0.0033936500549316406
+        },
+        {
+          "label": "L0N463",
+          "lossIncrease": 0.003322124481201172
+        },
+        {
+          "label": "L0N432",
+          "lossIncrease": 0.0032906532287597656
+        },
+        {
+          "label": "L0N448",
+          "lossIncrease": 0.0032567977905273438
+        },
+        {
+          "label": "L0N231",
+          "lossIncrease": 0.0032525062561035156
+        },
+        {
+          "label": "L0N266",
+          "lossIncrease": 0.003170490264892578
+        },
+        {
+          "label": "L0N194",
+          "lossIncrease": 0.0031223297119140625
+        },
+        {
+          "label": "L0N376",
+          "lossIncrease": 0.003085613250732422
+        },
+        {
+          "label": "L0N307",
+          "lossIncrease": 0.0029592514038085938
+        },
+        {
+          "label": "L0N262",
+          "lossIncrease": 0.0029010772705078125
+        },
+        {
+          "label": "L0N20",
+          "lossIncrease": 0.0028676986694335938
+        },
+        {
+          "label": "L0N190",
+          "lossIncrease": 0.002807140350341797
+        },
+        {
+          "label": "L0N72",
+          "lossIncrease": 0.002757549285888672
+        },
+        {
+          "label": "L0N428",
+          "lossIncrease": 0.0026946067810058594
+        },
+        {
+          "label": "L0N503",
+          "lossIncrease": 0.002665996551513672
+        },
+        {
+          "label": "L0N501",
+          "lossIncrease": 0.002560138702392578
+        },
+        {
+          "label": "L0N273",
+          "lossIncrease": 0.0024623870849609375
+        },
+        {
+          "label": "L0N113",
+          "lossIncrease": 0.002452373504638672
+        },
+        {
+          "label": "L0N368",
+          "lossIncrease": 0.0024385452270507812
+        },
+        {
+          "label": "L0N418",
+          "lossIncrease": 0.0024046897888183594
+        },
+        {
+          "label": "L0N32",
+          "lossIncrease": 0.0023813247680664062
+        },
+        {
+          "label": "L0N86",
+          "lossIncrease": 0.002346038818359375
+        },
+        {
+          "label": "L0N456",
+          "lossIncrease": 0.002334117889404297
+        },
+        {
+          "label": "L0N97",
+          "lossIncrease": 0.0023317337036132812
+        },
+        {
+          "label": "L0N416",
+          "lossIncrease": 0.0023212432861328125
+        },
+        {
+          "label": "L0N213",
+          "lossIncrease": 0.0023069381713867188
+        },
+        {
+          "label": "L0N490",
+          "lossIncrease": 0.0022687911987304688
+        },
+        {
+          "label": "L0N198",
+          "lossIncrease": 0.0022673606872558594
+        },
+        {
+          "label": "L0N55",
+          "lossIncrease": 0.002227783203125
+        },
+        {
+          "label": "L0N283",
+          "lossIncrease": 0.002209186553955078
+        },
+        {
+          "label": "L0N500",
+          "lossIncrease": 0.0021820068359375
+        },
+        {
+          "label": "L0N458",
+          "lossIncrease": 0.0021567344665527344
+        },
+        {
+          "label": "L0N101",
+          "lossIncrease": 0.0021448135375976562
+        },
+        {
+          "label": "L0N342",
+          "lossIncrease": 0.002105236053466797
+        },
+        {
+          "label": "L0N351",
+          "lossIncrease": 0.0020856857299804688
+        },
+        {
+          "label": "L0N327",
+          "lossIncrease": 0.002074718475341797
+        },
+        {
+          "label": "L0N187",
+          "lossIncrease": 0.001987457275390625
+        },
+        {
+          "label": "L0N44",
+          "lossIncrease": 0.0019698143005371094
+        },
+        {
+          "label": "L0N300",
+          "lossIncrease": 0.0019407272338867188
+        },
+        {
+          "label": "L0N485",
+          "lossIncrease": 0.0019297599792480469
+        },
+        {
+          "label": "L0N153",
+          "lossIncrease": 0.0018949508666992188
+        },
+        {
+          "label": "L0N439",
+          "lossIncrease": 0.001873016357421875
+        },
+        {
+          "label": "L0N224",
+          "lossIncrease": 0.0018725395202636719
+        },
+        {
+          "label": "L0N168",
+          "lossIncrease": 0.001865386962890625
+        },
+        {
+          "label": "L0N234",
+          "lossIncrease": 0.0018639564514160156
+        },
+        {
+          "label": "L0N356",
+          "lossIncrease": 0.0018401145935058594
+        },
+        {
+          "label": "L0N348",
+          "lossIncrease": 0.0017852783203125
+        },
+        {
+          "label": "L0N117",
+          "lossIncrease": 0.0017423629760742188
+        },
+        {
+          "label": "L0N282",
+          "lossIncrease": 0.0017352104187011719
+        },
+        {
+          "label": "L0N299",
+          "lossIncrease": 0.0017189979553222656
+        },
+        {
+          "label": "L0N369",
+          "lossIncrease": 0.0017066001892089844
+        },
+        {
+          "label": "L0N316",
+          "lossIncrease": 0.0017056465148925781
+        },
+        {
+          "label": "L0N491",
+          "lossIncrease": 0.0016880035400390625
+        },
+        {
+          "label": "L0N124",
+          "lossIncrease": 0.0016832351684570312
+        },
+        {
+          "label": "L0N334",
+          "lossIncrease": 0.001682281494140625
+        },
+        {
+          "label": "L0N423",
+          "lossIncrease": 0.0016751289367675781
+        },
+        {
+          "label": "L0N285",
+          "lossIncrease": 0.0016617774963378906
+        },
+        {
+          "label": "L0N263",
+          "lossIncrease": 0.0016560554504394531
+        },
+        {
+          "label": "L0N192",
+          "lossIncrease": 0.0016503334045410156
+        },
+        {
+          "label": "L0N104",
+          "lossIncrease": 0.0016222000122070312
+        },
+        {
+          "label": "L0N417",
+          "lossIncrease": 0.0016040802001953125
+        },
+        {
+          "label": "L0N358",
+          "lossIncrease": 0.0016016960144042969
+        },
+        {
+          "label": "L0N319",
+          "lossIncrease": 0.0015959739685058594
+        },
+        {
+          "label": "L0N352",
+          "lossIncrease": 0.0015950202941894531
+        },
+        {
+          "label": "L0N211",
+          "lossIncrease": 0.0015797615051269531
+        },
+        {
+          "label": "L0N60",
+          "lossIncrease": 0.0015606880187988281
+        },
+        {
+          "label": "L0N387",
+          "lossIncrease": 0.0015401840209960938
+        },
+        {
+          "label": "L0N290",
+          "lossIncrease": 0.0015339851379394531
+        },
+        {
+          "label": "L0N115",
+          "lossIncrease": 0.0015301704406738281
+        },
+        {
+          "label": "L0N208",
+          "lossIncrease": 0.0015230178833007812
+        },
+        {
+          "label": "L0N197",
+          "lossIncrease": 0.0014958381652832031
+        },
+        {
+          "label": "L0N201",
+          "lossIncrease": 0.0014462471008300781
+        },
+        {
+          "label": "L0N454",
+          "lossIncrease": 0.0014462471008300781
+        },
+        {
+          "label": "L0N181",
+          "lossIncrease": 0.0014438629150390625
+        },
+        {
+          "label": "L0N385",
+          "lossIncrease": 0.0014429092407226562
+        },
+        {
+          "label": "L0N239",
+          "lossIncrease": 0.0014328956604003906
+        },
+        {
+          "label": "L0N24",
+          "lossIncrease": 0.0014195442199707031
+        },
+        {
+          "label": "L0N425",
+          "lossIncrease": 0.0013704299926757812
+        },
+        {
+          "label": "L0N312",
+          "lossIncrease": 0.0013623237609863281
+        },
+        {
+          "label": "L0N461",
+          "lossIncrease": 0.0013475418090820312
+        },
+        {
+          "label": "L0N16",
+          "lossIncrease": 0.0013380050659179688
+        },
+        {
+          "label": "L0N487",
+          "lossIncrease": 0.0013322830200195312
+        },
+        {
+          "label": "L0N322",
+          "lossIncrease": 0.0013275146484375
+        },
+        {
+          "label": "L0N400",
+          "lossIncrease": 0.0013275146484375
+        },
+        {
+          "label": "L0N90",
+          "lossIncrease": 0.001316070556640625
+        },
+        {
+          "label": "L0N260",
+          "lossIncrease": 0.0013051033020019531
+        },
+        {
+          "label": "L0N250",
+          "lossIncrease": 0.001300811767578125
+        },
+        {
+          "label": "L0N130",
+          "lossIncrease": 0.0012736320495605469
+        },
+        {
+          "label": "L0N237",
+          "lossIncrease": 0.0012698173522949219
+        },
+        {
+          "label": "L0N27",
+          "lossIncrease": 0.0012683868408203125
+        },
+        {
+          "label": "L0N335",
+          "lossIncrease": 0.0012593269348144531
+        },
+        {
+          "label": "L0N437",
+          "lossIncrease": 0.0012559890747070312
+        },
+        {
+          "label": "L0N33",
+          "lossIncrease": 0.0012531280517578125
+        },
+        {
+          "label": "L0N398",
+          "lossIncrease": 0.0012488365173339844
+        },
+        {
+          "label": "L0N30",
+          "lossIncrease": 0.0012273788452148438
+        },
+        {
+          "label": "L0N426",
+          "lossIncrease": 0.0012059211730957031
+        },
+        {
+          "label": "L0N65",
+          "lossIncrease": 0.0011954307556152344
+        },
+        {
+          "label": "L0N326",
+          "lossIncrease": 0.0011882781982421875
+        },
+        {
+          "label": "L0N421",
+          "lossIncrease": 0.0011858940124511719
+        },
+        {
+          "label": "L0N21",
+          "lossIncrease": 0.0011816024780273438
+        },
+        {
+          "label": "L0N186",
+          "lossIncrease": 0.0011792182922363281
+        },
+        {
+          "label": "L0N455",
+          "lossIncrease": 0.001171112060546875
+        },
+        {
+          "label": "L0N402",
+          "lossIncrease": 0.0011677742004394531
+        },
+        {
+          "label": "L0N26",
+          "lossIncrease": 0.0011663436889648438
+        },
+        {
+          "label": "L0N317",
+          "lossIncrease": 0.0011491775512695312
+        },
+        {
+          "label": "L0N404",
+          "lossIncrease": 0.0011463165283203125
+        },
+        {
+          "label": "L0N481",
+          "lossIncrease": 0.0011301040649414062
+        },
+        {
+          "label": "L0N3",
+          "lossIncrease": 0.0011153221130371094
+        },
+        {
+          "label": "L0N422",
+          "lossIncrease": 0.0011138916015625
+        },
+        {
+          "label": "L0N141",
+          "lossIncrease": 0.0011091232299804688
+        },
+        {
+          "label": "L0N68",
+          "lossIncrease": 0.0010800361633300781
+        },
+        {
+          "label": "L0N383",
+          "lossIncrease": 0.0010576248168945312
+        },
+        {
+          "label": "L0N137",
+          "lossIncrease": 0.0010557174682617188
+        },
+        {
+          "label": "L0N275",
+          "lossIncrease": 0.0010485649108886719
+        },
+        {
+          "label": "L0N248",
+          "lossIncrease": 0.0010480880737304688
+        },
+        {
+          "label": "L0N504",
+          "lossIncrease": 0.0010476112365722656
+        },
+        {
+          "label": "L0N318",
+          "lossIncrease": 0.0010433197021484375
+        },
+        {
+          "label": "L0N366",
+          "lossIncrease": 0.0010380744934082031
+        },
+        {
+          "label": "L0N365",
+          "lossIncrease": 0.0010347366333007812
+        },
+        {
+          "label": "L0N81",
+          "lossIncrease": 0.0010328292846679688
+        },
+        {
+          "label": "L0N23",
+          "lossIncrease": 0.0010194778442382812
+        },
+        {
+          "label": "L0N323",
+          "lossIncrease": 0.0010075569152832031
+        },
+        {
+          "label": "L0N390",
+          "lossIncrease": 0.0009937286376953125
+        },
+        {
+          "label": "L0N462",
+          "lossIncrease": 0.0009937286376953125
+        },
+        {
+          "label": "L0N31",
+          "lossIncrease": 0.0009784698486328125
+        },
+        {
+          "label": "L0N36",
+          "lossIncrease": 0.0009775161743164062
+        },
+        {
+          "label": "L0N431",
+          "lossIncrease": 0.0009741783142089844
+        },
+        {
+          "label": "L0N486",
+          "lossIncrease": 0.0009741783142089844
+        },
+        {
+          "label": "L0N257",
+          "lossIncrease": 0.0009665489196777344
+        },
+        {
+          "label": "L0N436",
+          "lossIncrease": 0.0009632110595703125
+        },
+        {
+          "label": "L0N296",
+          "lossIncrease": 0.000926971435546875
+        },
+        {
+          "label": "L0N347",
+          "lossIncrease": 0.00092315673828125
+        },
+        {
+          "label": "L0N64",
+          "lossIncrease": 0.0008525848388671875
+        },
+        {
+          "label": "L0N48",
+          "lossIncrease": 0.0008502006530761719
+        },
+        {
+          "label": "L0N34",
+          "lossIncrease": 0.0008497238159179688
+        },
+        {
+          "label": "L0N407",
+          "lossIncrease": 0.0008449554443359375
+        },
+        {
+          "label": "L0N92",
+          "lossIncrease": 0.0008435249328613281
+        },
+        {
+          "label": "L0N142",
+          "lossIncrease": 0.0008401870727539062
+        },
+        {
+          "label": "L0N379",
+          "lossIncrease": 0.0008149147033691406
+        },
+        {
+          "label": "L0N372",
+          "lossIncrease": 0.0008144378662109375
+        },
+        {
+          "label": "L0N235",
+          "lossIncrease": 0.0008101463317871094
+        },
+        {
+          "label": "L0N184",
+          "lossIncrease": 0.0008072853088378906
+        },
+        {
+          "label": "L0N354",
+          "lossIncrease": 0.0008006095886230469
+        },
+        {
+          "label": "L0N47",
+          "lossIncrease": 0.0007991790771484375
+        },
+        {
+          "label": "L0N466",
+          "lossIncrease": 0.0007987022399902344
+        },
+        {
+          "label": "L0N77",
+          "lossIncrease": 0.0007848739624023438
+        },
+        {
+          "label": "L0N80",
+          "lossIncrease": 0.0007672309875488281
+        },
+        {
+          "label": "L0N470",
+          "lossIncrease": 0.000759124755859375
+        },
+        {
+          "label": "L0N129",
+          "lossIncrease": 0.0007481575012207031
+        },
+        {
+          "label": "L0N1",
+          "lossIncrease": 0.0007414817810058594
+        },
+        {
+          "label": "L0N269",
+          "lossIncrease": 0.0007395744323730469
+        },
+        {
+          "label": "L0N493",
+          "lossIncrease": 0.0007367134094238281
+        },
+        {
+          "label": "L0N271",
+          "lossIncrease": 0.0007176399230957031
+        },
+        {
+          "label": "L0N45",
+          "lossIncrease": 0.0007085800170898438
+        },
+        {
+          "label": "L0N253",
+          "lossIncrease": 0.0007071495056152344
+        },
+        {
+          "label": "L0N106",
+          "lossIncrease": 0.0006976127624511719
+        },
+        {
+          "label": "L0N126",
+          "lossIncrease": 0.0006928443908691406
+        },
+        {
+          "label": "L0N150",
+          "lossIncrease": 0.0006685256958007812
+        },
+        {
+          "label": "L0N292",
+          "lossIncrease": 0.0006670951843261719
+        },
+        {
+          "label": "L0N329",
+          "lossIncrease": 0.0006575584411621094
+        },
+        {
+          "label": "L0N118",
+          "lossIncrease": 0.0006422996520996094
+        },
+        {
+          "label": "L0N424",
+          "lossIncrease": 0.0006389617919921875
+        },
+        {
+          "label": "L0N386",
+          "lossIncrease": 0.0006284713745117188
+        },
+        {
+          "label": "L0N360",
+          "lossIncrease": 0.0006237030029296875
+        },
+        {
+          "label": "L0N54",
+          "lossIncrease": 0.0006113052368164062
+        },
+        {
+          "label": "L0N314",
+          "lossIncrease": 0.0006079673767089844
+        },
+        {
+          "label": "L0N442",
+          "lossIncrease": 0.0006041526794433594
+        },
+        {
+          "label": "L0N193",
+          "lossIncrease": 0.0005936622619628906
+        },
+        {
+          "label": "L0N191",
+          "lossIncrease": 0.0005908012390136719
+        },
+        {
+          "label": "L0N199",
+          "lossIncrease": 0.0005860328674316406
+        },
+        {
+          "label": "L0N350",
+          "lossIncrease": 0.0005831718444824219
+        },
+        {
+          "label": "L0N324",
+          "lossIncrease": 0.0005807876586914062
+        },
+        {
+          "label": "L0N73",
+          "lossIncrease": 0.0005788803100585938
+        },
+        {
+          "label": "L0N288",
+          "lossIncrease": 0.0005774497985839844
+        },
+        {
+          "label": "L0N14",
+          "lossIncrease": 0.0005731582641601562
+        },
+        {
+          "label": "L0N209",
+          "lossIncrease": 0.0005702972412109375
+        },
+        {
+          "label": "L0N392",
+          "lossIncrease": 0.0005702972412109375
+        },
+        {
+          "label": "L0N281",
+          "lossIncrease": 0.0005669593811035156
+        },
+        {
+          "label": "L0N305",
+          "lossIncrease": 0.00055694580078125
+        },
+        {
+          "label": "L0N339",
+          "lossIncrease": 0.0005440711975097656
+        },
+        {
+          "label": "L0N114",
+          "lossIncrease": 0.0005326271057128906
+        },
+        {
+          "label": "L0N309",
+          "lossIncrease": 0.0005321502685546875
+        },
+        {
+          "label": "L0N96",
+          "lossIncrease": 0.0005235671997070312
+        },
+        {
+          "label": "L0N438",
+          "lossIncrease": 0.0005197525024414062
+        },
+        {
+          "label": "L0N279",
+          "lossIncrease": 0.000518798828125
+        },
+        {
+          "label": "L0N396",
+          "lossIncrease": 0.0005116462707519531
+        },
+        {
+          "label": "L0N145",
+          "lossIncrease": 0.0005068778991699219
+        },
+        {
+          "label": "L0N272",
+          "lossIncrease": 0.0005025863647460938
+        },
+        {
+          "label": "L0N410",
+          "lossIncrease": 0.0004911422729492188
+        },
+        {
+          "label": "L0N120",
+          "lossIncrease": 0.0004906654357910156
+        },
+        {
+          "label": "L0N330",
+          "lossIncrease": 0.0004863739013671875
+        },
+        {
+          "label": "L0N414",
+          "lossIncrease": 0.0004839897155761719
+        },
+        {
+          "label": "L0N393",
+          "lossIncrease": 0.0004725456237792969
+        },
+        {
+          "label": "L0N79",
+          "lossIncrease": 0.0004696846008300781
+        },
+        {
+          "label": "L0N205",
+          "lossIncrease": 0.0004673004150390625
+        },
+        {
+          "label": "L0N147",
+          "lossIncrease": 0.00045871734619140625
+        },
+        {
+          "label": "L0N220",
+          "lossIncrease": 0.0004553794860839844
+        },
+        {
+          "label": "L0N265",
+          "lossIncrease": 0.0004515647888183594
+        },
+        {
+          "label": "L0N100",
+          "lossIncrease": 0.00044918060302734375
+        },
+        {
+          "label": "L0N382",
+          "lossIncrease": 0.000446319580078125
+        },
+        {
+          "label": "L0N394",
+          "lossIncrease": 0.00044536590576171875
+        },
+        {
+          "label": "L0N478",
+          "lossIncrease": 0.0004363059997558594
+        },
+        {
+          "label": "L0N444",
+          "lossIncrease": 0.00043201446533203125
+        },
+        {
+          "label": "L0N495",
+          "lossIncrease": 0.0004305839538574219
+        },
+        {
+          "label": "L0N479",
+          "lossIncrease": 0.0004296302795410156
+        },
+        {
+          "label": "L0N174",
+          "lossIncrease": 0.0004277229309082031
+        },
+        {
+          "label": "L0N149",
+          "lossIncrease": 0.00042724609375
+        },
+        {
+          "label": "L0N144",
+          "lossIncrease": 0.0004258155822753906
+        },
+        {
+          "label": "L0N195",
+          "lossIncrease": 0.0004177093505859375
+        },
+        {
+          "label": "L0N238",
+          "lossIncrease": 0.0004153251647949219
+        },
+        {
+          "label": "L0N227",
+          "lossIncrease": 0.0004067420959472656
+        },
+        {
+          "label": "L0N287",
+          "lossIncrease": 0.0004067420959472656
+        },
+        {
+          "label": "L0N242",
+          "lossIncrease": 0.0004057884216308594
+        },
+        {
+          "label": "L0N311",
+          "lossIncrease": 0.0004000663757324219
+        },
+        {
+          "label": "L0N94",
+          "lossIncrease": 0.0003962516784667969
+        },
+        {
+          "label": "L0N251",
+          "lossIncrease": 0.0003933906555175781
+        },
+        {
+          "label": "L0N156",
+          "lossIncrease": 0.00038814544677734375
+        },
+        {
+          "label": "L0N384",
+          "lossIncrease": 0.00037860870361328125
+        },
+        {
+          "label": "L0N204",
+          "lossIncrease": 0.0003719329833984375
+        },
+        {
+          "label": "L0N4",
+          "lossIncrease": 0.00037097930908203125
+        },
+        {
+          "label": "L0N408",
+          "lossIncrease": 0.0003643035888671875
+        },
+        {
+          "label": "L0N154",
+          "lossIncrease": 0.0003638267517089844
+        },
+        {
+          "label": "L0N172",
+          "lossIncrease": 0.00035762786865234375
+        },
+        {
+          "label": "L0N42",
+          "lossIncrease": 0.0003561973571777344
+        },
+        {
+          "label": "L0N202",
+          "lossIncrease": 0.0003199577331542969
+        },
+        {
+          "label": "L0N46",
+          "lossIncrease": 0.00031757354736328125
+        },
+        {
+          "label": "L0N207",
+          "lossIncrease": 0.00031757354736328125
+        },
+        {
+          "label": "L0N109",
+          "lossIncrease": 0.0003161430358886719
+        },
+        {
+          "label": "L0N159",
+          "lossIncrease": 0.0003104209899902344
+        },
+        {
+          "label": "L0N123",
+          "lossIncrease": 0.00029087066650390625
+        },
+        {
+          "label": "L0N167",
+          "lossIncrease": 0.0002903938293457031
+        },
+        {
+          "label": "L0N219",
+          "lossIncrease": 0.00027751922607421875
+        },
+        {
+          "label": "L0N450",
+          "lossIncrease": 0.0002655982971191406
+        },
+        {
+          "label": "L0N6",
+          "lossIncrease": 0.0002560615539550781
+        },
+        {
+          "label": "L0N63",
+          "lossIncrease": 0.0002512931823730469
+        },
+        {
+          "label": "L0N245",
+          "lossIncrease": 0.0002512931823730469
+        },
+        {
+          "label": "L0N128",
+          "lossIncrease": 0.00025081634521484375
+        },
+        {
+          "label": "L0N214",
+          "lossIncrease": 0.0002498626708984375
+        },
+        {
+          "label": "L0N505",
+          "lossIncrease": 0.000247955322265625
+        },
+        {
+          "label": "L0N508",
+          "lossIncrease": 0.00024509429931640625
+        },
+        {
+          "label": "L0N340",
+          "lossIncrease": 0.00023937225341796875
+        },
+        {
+          "label": "L0N103",
+          "lossIncrease": 0.00023794174194335938
+        },
+        {
+          "label": "L0N315",
+          "lossIncrease": 0.00023031234741210938
+        },
+        {
+          "label": "L0N381",
+          "lossIncrease": 0.0002269744873046875
+        },
+        {
+          "label": "L0N182",
+          "lossIncrease": 0.0002079010009765625
+        },
+        {
+          "label": "L0N388",
+          "lossIncrease": 0.000202178955078125
+        },
+        {
+          "label": "L0N196",
+          "lossIncrease": 0.0002002716064453125
+        },
+        {
+          "label": "L0N40",
+          "lossIncrease": 0.00019979476928710938
+        },
+        {
+          "label": "L0N210",
+          "lossIncrease": 0.00019407272338867188
+        },
+        {
+          "label": "L0N341",
+          "lossIncrease": 0.00018787384033203125
+        },
+        {
+          "label": "L0N406",
+          "lossIncrease": 0.00018787384033203125
+        },
+        {
+          "label": "L0N8",
+          "lossIncrease": 0.00017690658569335938
+        },
+        {
+          "label": "L0N107",
+          "lossIncrease": 0.00017261505126953125
+        },
+        {
+          "label": "L0N433",
+          "lossIncrease": 0.0001506805419921875
+        },
+        {
+          "label": "L0N127",
+          "lossIncrease": 0.0001468658447265625
+        },
+        {
+          "label": "L0N364",
+          "lossIncrease": 0.00014400482177734375
+        },
+        {
+          "label": "L0N12",
+          "lossIncrease": 0.00013828277587890625
+        },
+        {
+          "label": "L0N200",
+          "lossIncrease": 0.0001354217529296875
+        },
+        {
+          "label": "L0N286",
+          "lossIncrease": 0.00012683868408203125
+        },
+        {
+          "label": "L0N169",
+          "lossIncrease": 0.00012159347534179688
+        },
+        {
+          "label": "L0N148",
+          "lossIncrease": 0.00011968612670898438
+        },
+        {
+          "label": "L0N37",
+          "lossIncrease": 0.00011730194091796875
+        },
+        {
+          "label": "L0N138",
+          "lossIncrease": 0.00011587142944335938
+        },
+        {
+          "label": "L0N119",
+          "lossIncrease": 0.00010919570922851562
+        },
+        {
+          "label": "L0N321",
+          "lossIncrease": 0.0001068115234375
+        },
+        {
+          "label": "L0N69",
+          "lossIncrease": 0.00010204315185546875
+        },
+        {
+          "label": "L0N298",
+          "lossIncrease": 0.000091552734375
+        },
+        {
+          "label": "L0N166",
+          "lossIncrease": 0.000087738037109375
+        },
+        {
+          "label": "L0N280",
+          "lossIncrease": 0.00007915496826171875
+        },
+        {
+          "label": "L0N29",
+          "lossIncrease": 0.00007581710815429688
+        },
+        {
+          "label": "L0N183",
+          "lossIncrease": 0.00007200241088867188
+        },
+        {
+          "label": "L0N218",
+          "lossIncrease": 0.00006008148193359375
+        },
+        {
+          "label": "L0N134",
+          "lossIncrease": 0.000057220458984375
+        },
+        {
+          "label": "L0N301",
+          "lossIncrease": 0.00005626678466796875
+        },
+        {
+          "label": "L0N171",
+          "lossIncrease": 0.00003719329833984375
+        },
+        {
+          "label": "L0N76",
+          "lossIncrease": 0.000030517578125
+        },
+        {
+          "label": "L0N155",
+          "lossIncrease": 0.00002956390380859375
+        },
+        {
+          "label": "L0N185",
+          "lossIncrease": 0.000024318695068359375
+        },
+        {
+          "label": "L0N267",
+          "lossIncrease": 0.000019073486328125
+        },
+        {
+          "label": "L0N337",
+          "lossIncrease": 0.0000152587890625
+        },
+        {
+          "label": "L0N10",
+          "lossIncrease": 0.000010967254638671875
+        },
+        {
+          "label": "L0N370",
+          "lossIncrease": 0.000005245208740234375
+        },
+        {
+          "label": "L0N135",
+          "lossIncrease": 0.000003337860107421875
+        },
+        {
+          "label": "L0N95",
+          "lossIncrease": 9.5367431640625e-7
+        },
+        {
+          "label": "L0N122",
+          "lossIncrease": -0.000003337860107421875
+        },
+        {
+          "label": "L0N446",
+          "lossIncrease": -0.000004291534423828125
+        },
+        {
+          "label": "L0N161",
+          "lossIncrease": -0.00001239776611328125
+        },
+        {
+          "label": "L0N93",
+          "lossIncrease": -0.00002288818359375
+        },
+        {
+          "label": "L0N143",
+          "lossIncrease": -0.000023365020751953125
+        },
+        {
+          "label": "L0N98",
+          "lossIncrease": -0.00002765655517578125
+        },
+        {
+          "label": "L0N413",
+          "lossIncrease": -0.000034809112548828125
+        },
+        {
+          "label": "L0N15",
+          "lossIncrease": -0.000047206878662109375
+        },
+        {
+          "label": "L0N13",
+          "lossIncrease": -0.0000629425048828125
+        },
+        {
+          "label": "L0N11",
+          "lossIncrease": -0.0000743865966796875
+        },
+        {
+          "label": "L0N66",
+          "lossIncrease": -0.00007867813110351562
+        },
+        {
+          "label": "L0N91",
+          "lossIncrease": -0.00007915496826171875
+        },
+        {
+          "label": "L0N49",
+          "lossIncrease": -0.00008726119995117188
+        },
+        {
+          "label": "L0N50",
+          "lossIncrease": -0.00008726119995117188
+        },
+        {
+          "label": "L0N430",
+          "lossIncrease": -0.00008869171142578125
+        },
+        {
+          "label": "L0N88",
+          "lossIncrease": -0.00008916854858398438
+        },
+        {
+          "label": "L0N399",
+          "lossIncrease": -0.00009822845458984375
+        },
+        {
+          "label": "L0N355",
+          "lossIncrease": -0.00009918212890625
+        },
+        {
+          "label": "L0N498",
+          "lossIncrease": -0.00010204315185546875
+        },
+        {
+          "label": "L0N176",
+          "lossIncrease": -0.00010776519775390625
+        },
+        {
+          "label": "L0N178",
+          "lossIncrease": -0.00010919570922851562
+        },
+        {
+          "label": "L0N302",
+          "lossIncrease": -0.00011301040649414062
+        },
+        {
+          "label": "L0N445",
+          "lossIncrease": -0.00011444091796875
+        },
+        {
+          "label": "L0N258",
+          "lossIncrease": -0.00011587142944335938
+        },
+        {
+          "label": "L0N294",
+          "lossIncrease": -0.0001163482666015625
+        },
+        {
+          "label": "L0N17",
+          "lossIncrease": -0.00012111663818359375
+        },
+        {
+          "label": "L0N427",
+          "lossIncrease": -0.00012254714965820312
+        },
+        {
+          "label": "L0N22",
+          "lossIncrease": -0.00013256072998046875
+        },
+        {
+          "label": "L0N497",
+          "lossIncrease": -0.00013589859008789062
+        },
+        {
+          "label": "L0N75",
+          "lossIncrease": -0.00014352798461914062
+        },
+        {
+          "label": "L0N9",
+          "lossIncrease": -0.00015115737915039062
+        },
+        {
+          "label": "L0N38",
+          "lossIncrease": -0.00015115737915039062
+        },
+        {
+          "label": "L0N256",
+          "lossIncrease": -0.00015354156494140625
+        },
+        {
+          "label": "L0N293",
+          "lossIncrease": -0.0001583099365234375
+        },
+        {
+          "label": "L0N261",
+          "lossIncrease": -0.00017023086547851562
+        },
+        {
+          "label": "L0N246",
+          "lossIncrease": -0.0001735687255859375
+        },
+        {
+          "label": "L0N131",
+          "lossIncrease": -0.00017499923706054688
+        },
+        {
+          "label": "L0N475",
+          "lossIncrease": -0.00017881393432617188
+        },
+        {
+          "label": "L0N217",
+          "lossIncrease": -0.00018024444580078125
+        },
+        {
+          "label": "L0N465",
+          "lossIncrease": -0.00018024444580078125
+        },
+        {
+          "label": "L0N389",
+          "lossIncrease": -0.00018978118896484375
+        },
+        {
+          "label": "L0N482",
+          "lossIncrease": -0.00019788742065429688
+        },
+        {
+          "label": "L0N116",
+          "lossIncrease": -0.00020694732666015625
+        },
+        {
+          "label": "L0N35",
+          "lossIncrease": -0.00022077560424804688
+        },
+        {
+          "label": "L0N102",
+          "lossIncrease": -0.00022459030151367188
+        },
+        {
+          "label": "L0N152",
+          "lossIncrease": -0.0002346038818359375
+        },
+        {
+          "label": "L0N274",
+          "lossIncrease": -0.00024080276489257812
+        },
+        {
+          "label": "L0N78",
+          "lossIncrease": -0.0002498626708984375
+        },
+        {
+          "label": "L0N53",
+          "lossIncrease": -0.00026416778564453125
+        },
+        {
+          "label": "L0N343",
+          "lossIncrease": -0.00027370452880859375
+        },
+        {
+          "label": "L0N459",
+          "lossIncrease": -0.0002837181091308594
+        },
+        {
+          "label": "L0N401",
+          "lossIncrease": -0.0002932548522949219
+        },
+        {
+          "label": "L0N308",
+          "lossIncrease": -0.00029850006103515625
+        },
+        {
+          "label": "L0N89",
+          "lossIncrease": -0.0003046989440917969
+        },
+        {
+          "label": "L0N509",
+          "lossIncrease": -0.0003075599670410156
+        },
+        {
+          "label": "L0N474",
+          "lossIncrease": -0.0003094673156738281
+        },
+        {
+          "label": "L0N140",
+          "lossIncrease": -0.00031280517578125
+        },
+        {
+          "label": "L0N480",
+          "lossIncrease": -0.0003132820129394531
+        },
+        {
+          "label": "L0N67",
+          "lossIncrease": -0.00031757354736328125
+        },
+        {
+          "label": "L0N74",
+          "lossIncrease": -0.0003247261047363281
+        },
+        {
+          "label": "L0N43",
+          "lossIncrease": -0.0003266334533691406
+        },
+        {
+          "label": "L0N419",
+          "lossIncrease": -0.00032711029052734375
+        },
+        {
+          "label": "L0N449",
+          "lossIncrease": -0.000335693359375
+        },
+        {
+          "label": "L0N0",
+          "lossIncrease": -0.0003476142883300781
+        },
+        {
+          "label": "L0N59",
+          "lossIncrease": -0.00034809112548828125
+        },
+        {
+          "label": "L0N443",
+          "lossIncrease": -0.00039005279541015625
+        },
+        {
+          "label": "L0N506",
+          "lossIncrease": -0.0003910064697265625
+        },
+        {
+          "label": "L0N447",
+          "lossIncrease": -0.00039196014404296875
+        },
+        {
+          "label": "L0N278",
+          "lossIncrease": -0.00039386749267578125
+        },
+        {
+          "label": "L0N62",
+          "lossIncrease": -0.00039577484130859375
+        },
+        {
+          "label": "L0N469",
+          "lossIncrease": -0.0004010200500488281
+        },
+        {
+          "label": "L0N397",
+          "lossIncrease": -0.00040531158447265625
+        },
+        {
+          "label": "L0N332",
+          "lossIncrease": -0.0004143714904785156
+        },
+        {
+          "label": "L0N83",
+          "lossIncrease": -0.0004296302795410156
+        },
+        {
+          "label": "L0N492",
+          "lossIncrease": -0.00043010711669921875
+        },
+        {
+          "label": "L0N395",
+          "lossIncrease": -0.00043487548828125
+        },
+        {
+          "label": "L0N411",
+          "lossIncrease": -0.0004382133483886719
+        },
+        {
+          "label": "L0N61",
+          "lossIncrease": -0.0004444122314453125
+        },
+        {
+          "label": "L0N331",
+          "lossIncrease": -0.00046253204345703125
+        },
+        {
+          "label": "L0N133",
+          "lossIncrease": -0.00046634674072265625
+        },
+        {
+          "label": "L0N189",
+          "lossIncrease": -0.0004687309265136719
+        },
+        {
+          "label": "L0N177",
+          "lossIncrease": -0.0004696846008300781
+        },
+        {
+          "label": "L0N139",
+          "lossIncrease": -0.00047206878662109375
+        },
+        {
+          "label": "L0N173",
+          "lossIncrease": -0.0004734992980957031
+        },
+        {
+          "label": "L0N41",
+          "lossIncrease": -0.0004763603210449219
+        },
+        {
+          "label": "L0N367",
+          "lossIncrease": -0.0004849433898925781
+        },
+        {
+          "label": "L0N353",
+          "lossIncrease": -0.00048542022705078125
+        },
+        {
+          "label": "L0N306",
+          "lossIncrease": -0.0004858970642089844
+        },
+        {
+          "label": "L0N374",
+          "lossIncrease": -0.0005016326904296875
+        },
+        {
+          "label": "L0N160",
+          "lossIncrease": -0.0005040168762207031
+        },
+        {
+          "label": "L0N241",
+          "lossIncrease": -0.0005040168762207031
+        },
+        {
+          "label": "L0N87",
+          "lossIncrease": -0.0005273818969726562
+        },
+        {
+          "label": "L0N110",
+          "lossIncrease": -0.0005626678466796875
+        },
+        {
+          "label": "L0N375",
+          "lossIncrease": -0.0005903244018554688
+        },
+        {
+          "label": "L0N188",
+          "lossIncrease": -0.0006036758422851562
+        },
+        {
+          "label": "L0N164",
+          "lossIncrease": -0.00061798095703125
+        },
+        {
+          "label": "L0N259",
+          "lossIncrease": -0.0006289482116699219
+        },
+        {
+          "label": "L0N477",
+          "lossIncrease": -0.0006303787231445312
+        },
+        {
+          "label": "L0N233",
+          "lossIncrease": -0.0006690025329589844
+        },
+        {
+          "label": "L0N111",
+          "lossIncrease": -0.0006718635559082031
+        },
+        {
+          "label": "L0N476",
+          "lossIncrease": -0.0006923675537109375
+        },
+        {
+          "label": "L0N244",
+          "lossIncrease": -0.0007119178771972656
+        },
+        {
+          "label": "L0N429",
+          "lossIncrease": -0.00074005126953125
+        },
+        {
+          "label": "L0N232",
+          "lossIncrease": -0.0007572174072265625
+        },
+        {
+          "label": "L0N434",
+          "lossIncrease": -0.0007643699645996094
+        },
+        {
+          "label": "L0N7",
+          "lossIncrease": -0.0007767677307128906
+        },
+        {
+          "label": "L0N310",
+          "lossIncrease": -0.0007824897766113281
+        },
+        {
+          "label": "L0N328",
+          "lossIncrease": -0.0007824897766113281
+        },
+        {
+          "label": "L0N344",
+          "lossIncrease": -0.000789642333984375
+        },
+        {
+          "label": "L0N452",
+          "lossIncrease": -0.0007920265197753906
+        },
+        {
+          "label": "L0N225",
+          "lossIncrease": -0.0008063316345214844
+        },
+        {
+          "label": "L0N56",
+          "lossIncrease": -0.0008087158203125
+        },
+        {
+          "label": "L0N247",
+          "lossIncrease": -0.0008153915405273438
+        },
+        {
+          "label": "L0N254",
+          "lossIncrease": -0.0008268356323242188
+        },
+        {
+          "label": "L0N223",
+          "lossIncrease": -0.0008282661437988281
+        },
+        {
+          "label": "L0N289",
+          "lossIncrease": -0.0008444786071777344
+        },
+        {
+          "label": "L0N291",
+          "lossIncrease": -0.0008568763732910156
+        },
+        {
+          "label": "L0N175",
+          "lossIncrease": -0.0008716583251953125
+        },
+        {
+          "label": "L0N84",
+          "lossIncrease": -0.0008878707885742188
+        },
+        {
+          "label": "L0N157",
+          "lossIncrease": -0.00089263916015625
+        },
+        {
+          "label": "L0N216",
+          "lossIncrease": -0.000904083251953125
+        },
+        {
+          "label": "L0N230",
+          "lossIncrease": -0.0009059906005859375
+        },
+        {
+          "label": "L0N496",
+          "lossIncrease": -0.0009074211120605469
+        },
+        {
+          "label": "L0N52",
+          "lossIncrease": -0.0009336471557617188
+        },
+        {
+          "label": "L0N409",
+          "lossIncrease": -0.0009465217590332031
+        },
+        {
+          "label": "L0N349",
+          "lossIncrease": -0.0009770393371582031
+        },
+        {
+          "label": "L0N464",
+          "lossIncrease": -0.0009832382202148438
+        },
+        {
+          "label": "L0N212",
+          "lossIncrease": -0.0009975433349609375
+        },
+        {
+          "label": "L0N146",
+          "lossIncrease": -0.0010128021240234375
+        },
+        {
+          "label": "L0N132",
+          "lossIncrease": -0.0010190010070800781
+        },
+        {
+          "label": "L0N270",
+          "lossIncrease": -0.0010266304016113281
+        },
+        {
+          "label": "L0N203",
+          "lossIncrease": -0.0010404586791992188
+        },
+        {
+          "label": "L0N295",
+          "lossIncrease": -0.0010418891906738281
+        },
+        {
+          "label": "L0N243",
+          "lossIncrease": -0.00104522705078125
+        },
+        {
+          "label": "L0N268",
+          "lossIncrease": -0.0010480880737304688
+        },
+        {
+          "label": "L0N25",
+          "lossIncrease": -0.0010495185852050781
+        },
+        {
+          "label": "L0N264",
+          "lossIncrease": -0.0010571479797363281
+        },
+        {
+          "label": "L0N229",
+          "lossIncrease": -0.0010709762573242188
+        },
+        {
+          "label": "L0N380",
+          "lossIncrease": -0.0010828971862792969
+        },
+        {
+          "label": "L0N420",
+          "lossIncrease": -0.0010848045349121094
+        },
+        {
+          "label": "L0N19",
+          "lossIncrease": -0.0010867118835449219
+        },
+        {
+          "label": "L0N222",
+          "lossIncrease": -0.0010881423950195312
+        },
+        {
+          "label": "L0N359",
+          "lossIncrease": -0.0010900497436523438
+        },
+        {
+          "label": "L0N346",
+          "lossIncrease": -0.0010905265808105469
+        },
+        {
+          "label": "L0N391",
+          "lossIncrease": -0.0010995864868164062
+        },
+        {
+          "label": "L0N313",
+          "lossIncrease": -0.0011010169982910156
+        },
+        {
+          "label": "L0N163",
+          "lossIncrease": -0.0012059211730957031
+        },
+        {
+          "label": "L0N320",
+          "lossIncrease": -0.001220703125
+        },
+        {
+          "label": "L0N180",
+          "lossIncrease": -0.0012302398681640625
+        },
+        {
+          "label": "L0N2",
+          "lossIncrease": -0.0012331008911132812
+        },
+        {
+          "label": "L0N136",
+          "lossIncrease": -0.0012526512145996094
+        },
+        {
+          "label": "L0N357",
+          "lossIncrease": -0.0012640953063964844
+        },
+        {
+          "label": "L0N510",
+          "lossIncrease": -0.0012927055358886719
+        },
+        {
+          "label": "L0N236",
+          "lossIncrease": -0.0013265609741210938
+        },
+        {
+          "label": "L0N249",
+          "lossIncrease": -0.0013322830200195312
+        },
+        {
+          "label": "L0N362",
+          "lossIncrease": -0.0013551712036132812
+        },
+        {
+          "label": "L0N82",
+          "lossIncrease": -0.0013680458068847656
+        },
+        {
+          "label": "L0N377",
+          "lossIncrease": -0.001369476318359375
+        },
+        {
+          "label": "L0N51",
+          "lossIncrease": -0.0013704299926757812
+        },
+        {
+          "label": "L0N502",
+          "lossIncrease": -0.0013713836669921875
+        },
+        {
+          "label": "L0N57",
+          "lossIncrease": -0.0013852119445800781
+        },
+        {
+          "label": "L0N108",
+          "lossIncrease": -0.001422882080078125
+        },
+        {
+          "label": "L0N336",
+          "lossIncrease": -0.00142669677734375
+        },
+        {
+          "label": "L0N488",
+          "lossIncrease": -0.0014624595642089844
+        },
+        {
+          "label": "L0N165",
+          "lossIncrease": -0.0014629364013671875
+        },
+        {
+          "label": "L0N460",
+          "lossIncrease": -0.00146484375
+        },
+        {
+          "label": "L0N435",
+          "lossIncrease": -0.0014719963073730469
+        },
+        {
+          "label": "L0N158",
+          "lossIncrease": -0.0014739036560058594
+        },
+        {
+          "label": "L0N405",
+          "lossIncrease": -0.0014767646789550781
+        },
+        {
+          "label": "L0N85",
+          "lossIncrease": -0.0014820098876953125
+        },
+        {
+          "label": "L0N71",
+          "lossIncrease": -0.0014920234680175781
+        },
+        {
+          "label": "L0N228",
+          "lossIncrease": -0.0015459060668945312
+        },
+        {
+          "label": "L0N226",
+          "lossIncrease": -0.0015659332275390625
+        },
+        {
+          "label": "L0N457",
+          "lossIncrease": -0.0016207695007324219
+        },
+        {
+          "label": "L0N451",
+          "lossIncrease": -0.0017571449279785156
+        },
+        {
+          "label": "L0N415",
+          "lossIncrease": -0.0017848014831542969
+        },
+        {
+          "label": "L0N303",
+          "lossIncrease": -0.0018024444580078125
+        },
+        {
+          "label": "L0N58",
+          "lossIncrease": -0.0018191337585449219
+        },
+        {
+          "label": "L0N179",
+          "lossIncrease": -0.00183868408203125
+        },
+        {
+          "label": "L0N162",
+          "lossIncrease": -0.001842498779296875
+        },
+        {
+          "label": "L0N215",
+          "lossIncrease": -0.0018529891967773438
+        },
+        {
+          "label": "L0N18",
+          "lossIncrease": -0.001934051513671875
+        },
+        {
+          "label": "L0N206",
+          "lossIncrease": -0.0019593238830566406
+        },
+        {
+          "label": "L0N277",
+          "lossIncrease": -0.0020008087158203125
+        },
+        {
+          "label": "L0N483",
+          "lossIncrease": -0.0020341873168945312
+        },
+        {
+          "label": "L0N403",
+          "lossIncrease": -0.002083301544189453
+        },
+        {
+          "label": "L0N170",
+          "lossIncrease": -0.0022063255310058594
+        },
+        {
+          "label": "L0N28",
+          "lossIncrease": -0.0022516250610351562
+        },
+        {
+          "label": "L0N378",
+          "lossIncrease": -0.0022954940795898438
+        },
+        {
+          "label": "L0N471",
+          "lossIncrease": -0.0023598670959472656
+        },
+        {
+          "label": "L0N412",
+          "lossIncrease": -0.0023832321166992188
+        },
+        {
+          "label": "L0N494",
+          "lossIncrease": -0.0023908615112304688
+        },
+        {
+          "label": "L0N345",
+          "lossIncrease": -0.0023970603942871094
+        },
+        {
+          "label": "L0N511",
+          "lossIncrease": -0.0025463104248046875
+        },
+        {
+          "label": "L0N276",
+          "lossIncrease": -0.0025682449340820312
+        },
+        {
+          "label": "L0N472",
+          "lossIncrease": -0.0029230117797851562
+        },
+        {
+          "label": "L0N297",
+          "lossIncrease": -0.003101825714111328
+        },
+        {
+          "label": "L0N440",
+          "lossIncrease": -0.0032682418823242188
+        },
+        {
+          "label": "L0N125",
+          "lossIncrease": -0.0033550262451171875
+        }
+      ]
+    },
+    "3": {
+      "top": [
+        {
+          "label": "L3N287",
+          "lossIncrease": 0.00865793228149414
+        },
+        {
+          "label": "L3N158",
+          "lossIncrease": 0.006957530975341797
+        },
+        {
+          "label": "L3N149",
+          "lossIncrease": 0.003299713134765625
+        },
+        {
+          "label": "L3N468",
+          "lossIncrease": 0.0032339096069335938
+        },
+        {
+          "label": "L3N307",
+          "lossIncrease": 0.0027914047241210938
+        },
+        {
+          "label": "L3N465",
+          "lossIncrease": 0.0027608871459960938
+        },
+        {
+          "label": "L3N433",
+          "lossIncrease": 0.002517223358154297
+        },
+        {
+          "label": "L3N154",
+          "lossIncrease": 0.0025086402893066406
+        },
+        {
+          "label": "L3N98",
+          "lossIncrease": 0.002498149871826172
+        },
+        {
+          "label": "L3N46",
+          "lossIncrease": 0.0024313926696777344
+        },
+        {
+          "label": "L3N174",
+          "lossIncrease": 0.002410411834716797
+        },
+        {
+          "label": "L3N38",
+          "lossIncrease": 0.0020084381103515625
+        },
+        {
+          "label": "L3N497",
+          "lossIncrease": 0.0019845962524414062
+        },
+        {
+          "label": "L3N355",
+          "lossIncrease": 0.0018973350524902344
+        },
+        {
+          "label": "L3N291",
+          "lossIncrease": 0.00171661376953125
+        }
+      ],
+      "bottom": [
+        {
+          "label": "L3N96",
+          "lossIncrease": -0.0016880035400390625
+        },
+        {
+          "label": "L3N388",
+          "lossIncrease": -0.0018105506896972656
+        },
+        {
+          "label": "L3N425",
+          "lossIncrease": -0.0019249916076660156
+        },
+        {
+          "label": "L3N503",
+          "lossIncrease": -0.0020780563354492188
+        },
+        {
+          "label": "L3N290",
+          "lossIncrease": -0.003043651580810547
+        }
+      ],
+      "all": [
+        {
+          "label": "L3N287",
+          "lossIncrease": 0.00865793228149414
+        },
+        {
+          "label": "L3N158",
+          "lossIncrease": 0.006957530975341797
+        },
+        {
+          "label": "L3N149",
+          "lossIncrease": 0.003299713134765625
+        },
+        {
+          "label": "L3N468",
+          "lossIncrease": 0.0032339096069335938
+        },
+        {
+          "label": "L3N307",
+          "lossIncrease": 0.0027914047241210938
+        },
+        {
+          "label": "L3N465",
+          "lossIncrease": 0.0027608871459960938
+        },
+        {
+          "label": "L3N433",
+          "lossIncrease": 0.002517223358154297
+        },
+        {
+          "label": "L3N154",
+          "lossIncrease": 0.0025086402893066406
+        },
+        {
+          "label": "L3N98",
+          "lossIncrease": 0.002498149871826172
+        },
+        {
+          "label": "L3N46",
+          "lossIncrease": 0.0024313926696777344
+        },
+        {
+          "label": "L3N174",
+          "lossIncrease": 0.002410411834716797
+        },
+        {
+          "label": "L3N38",
+          "lossIncrease": 0.0020084381103515625
+        },
+        {
+          "label": "L3N497",
+          "lossIncrease": 0.0019845962524414062
+        },
+        {
+          "label": "L3N355",
+          "lossIncrease": 0.0018973350524902344
+        },
+        {
+          "label": "L3N291",
+          "lossIncrease": 0.00171661376953125
+        },
+        {
+          "label": "L3N75",
+          "lossIncrease": 0.0017142295837402344
+        },
+        {
+          "label": "L3N30",
+          "lossIncrease": 0.0016713142395019531
+        },
+        {
+          "label": "L3N197",
+          "lossIncrease": 0.0014595985412597656
+        },
+        {
+          "label": "L3N330",
+          "lossIncrease": 0.0014119148254394531
+        },
+        {
+          "label": "L3N472",
+          "lossIncrease": 0.00138092041015625
+        },
+        {
+          "label": "L3N277",
+          "lossIncrease": 0.0013785362243652344
+        },
+        {
+          "label": "L3N483",
+          "lossIncrease": 0.0013513565063476562
+        },
+        {
+          "label": "L3N122",
+          "lossIncrease": 0.0013327598571777344
+        },
+        {
+          "label": "L3N463",
+          "lossIncrease": 0.0013155937194824219
+        },
+        {
+          "label": "L3N353",
+          "lossIncrease": 0.0012917518615722656
+        },
+        {
+          "label": "L3N337",
+          "lossIncrease": 0.001270294189453125
+        },
+        {
+          "label": "L3N263",
+          "lossIncrease": 0.0012216567993164062
+        },
+        {
+          "label": "L3N298",
+          "lossIncrease": 0.0011887550354003906
+        },
+        {
+          "label": "L3N409",
+          "lossIncrease": 0.0011816024780273438
+        },
+        {
+          "label": "L3N190",
+          "lossIncrease": 0.0011725425720214844
+        },
+        {
+          "label": "L3N89",
+          "lossIncrease": 0.0011196136474609375
+        },
+        {
+          "label": "L3N377",
+          "lossIncrease": 0.0011134147644042969
+        },
+        {
+          "label": "L3N403",
+          "lossIncrease": 0.0010943412780761719
+        },
+        {
+          "label": "L3N489",
+          "lossIncrease": 0.0010676383972167969
+        },
+        {
+          "label": "L3N364",
+          "lossIncrease": 0.0010390281677246094
+        },
+        {
+          "label": "L3N471",
+          "lossIncrease": 0.0009741783142089844
+        },
+        {
+          "label": "L3N343",
+          "lossIncrease": 0.0009694099426269531
+        },
+        {
+          "label": "L3N52",
+          "lossIncrease": 0.00096893310546875
+        },
+        {
+          "label": "L3N448",
+          "lossIncrease": 0.0009593963623046875
+        },
+        {
+          "label": "L3N20",
+          "lossIncrease": 0.0009264945983886719
+        },
+        {
+          "label": "L3N161",
+          "lossIncrease": 0.0009260177612304688
+        },
+        {
+          "label": "L3N367",
+          "lossIncrease": 0.0009183883666992188
+        },
+        {
+          "label": "L3N7",
+          "lossIncrease": 0.0009083747863769531
+        },
+        {
+          "label": "L3N187",
+          "lossIncrease": 0.0008935928344726562
+        },
+        {
+          "label": "L3N108",
+          "lossIncrease": 0.0008931159973144531
+        },
+        {
+          "label": "L3N53",
+          "lossIncrease": 0.0008902549743652344
+        },
+        {
+          "label": "L3N219",
+          "lossIncrease": 0.0008788108825683594
+        },
+        {
+          "label": "L3N493",
+          "lossIncrease": 0.0008697509765625
+        },
+        {
+          "label": "L3N16",
+          "lossIncrease": 0.0008687973022460938
+        },
+        {
+          "label": "L3N131",
+          "lossIncrease": 0.0008673667907714844
+        },
+        {
+          "label": "L3N215",
+          "lossIncrease": 0.0008649826049804688
+        },
+        {
+          "label": "L3N455",
+          "lossIncrease": 0.0008540153503417969
+        },
+        {
+          "label": "L3N428",
+          "lossIncrease": 0.0008497238159179688
+        },
+        {
+          "label": "L3N244",
+          "lossIncrease": 0.0008482933044433594
+        },
+        {
+          "label": "L3N414",
+          "lossIncrease": 0.0008254051208496094
+        },
+        {
+          "label": "L3N242",
+          "lossIncrease": 0.0008177757263183594
+        },
+        {
+          "label": "L3N363",
+          "lossIncrease": 0.0008111000061035156
+        },
+        {
+          "label": "L3N119",
+          "lossIncrease": 0.0007905960083007812
+        },
+        {
+          "label": "L3N357",
+          "lossIncrease": 0.0007882118225097656
+        },
+        {
+          "label": "L3N369",
+          "lossIncrease": 0.00078582763671875
+        },
+        {
+          "label": "L3N391",
+          "lossIncrease": 0.0007805824279785156
+        },
+        {
+          "label": "L3N114",
+          "lossIncrease": 0.0007662773132324219
+        },
+        {
+          "label": "L3N58",
+          "lossIncrease": 0.0007638931274414062
+        },
+        {
+          "label": "L3N481",
+          "lossIncrease": 0.0007572174072265625
+        },
+        {
+          "label": "L3N446",
+          "lossIncrease": 0.0007419586181640625
+        },
+        {
+          "label": "L3N191",
+          "lossIncrease": 0.0007390975952148438
+        },
+        {
+          "label": "L3N223",
+          "lossIncrease": 0.0007381439208984375
+        },
+        {
+          "label": "L3N57",
+          "lossIncrease": 0.0007181167602539062
+        },
+        {
+          "label": "L3N329",
+          "lossIncrease": 0.0007176399230957031
+        },
+        {
+          "label": "L3N352",
+          "lossIncrease": 0.0007138252258300781
+        },
+        {
+          "label": "L3N494",
+          "lossIncrease": 0.0007123947143554688
+        },
+        {
+          "label": "L3N162",
+          "lossIncrease": 0.0007042884826660156
+        },
+        {
+          "label": "L3N447",
+          "lossIncrease": 0.0007009506225585938
+        },
+        {
+          "label": "L3N148",
+          "lossIncrease": 0.0006961822509765625
+        },
+        {
+          "label": "L3N229",
+          "lossIncrease": 0.0006899833679199219
+        },
+        {
+          "label": "L3N133",
+          "lossIncrease": 0.0006875991821289062
+        },
+        {
+          "label": "L3N63",
+          "lossIncrease": 0.0006766319274902344
+        },
+        {
+          "label": "L3N427",
+          "lossIncrease": 0.0006723403930664062
+        },
+        {
+          "label": "L3N4",
+          "lossIncrease": 0.0006685256958007812
+        },
+        {
+          "label": "L3N293",
+          "lossIncrease": 0.000659942626953125
+        },
+        {
+          "label": "L3N380",
+          "lossIncrease": 0.0006537437438964844
+        },
+        {
+          "label": "L3N10",
+          "lossIncrease": 0.0006527900695800781
+        },
+        {
+          "label": "L3N124",
+          "lossIncrease": 0.0006499290466308594
+        },
+        {
+          "label": "L3N127",
+          "lossIncrease": 0.0006489753723144531
+        },
+        {
+          "label": "L3N399",
+          "lossIncrease": 0.0006475448608398438
+        },
+        {
+          "label": "L3N280",
+          "lossIncrease": 0.0006427764892578125
+        },
+        {
+          "label": "L3N237",
+          "lossIncrease": 0.000637054443359375
+        },
+        {
+          "label": "L3N382",
+          "lossIncrease": 0.0006327629089355469
+        },
+        {
+          "label": "L3N140",
+          "lossIncrease": 0.0006279945373535156
+        },
+        {
+          "label": "L3N36",
+          "lossIncrease": 0.0006227493286132812
+        },
+        {
+          "label": "L3N334",
+          "lossIncrease": 0.0006189346313476562
+        },
+        {
+          "label": "L3N117",
+          "lossIncrease": 0.0006136894226074219
+        },
+        {
+          "label": "L3N213",
+          "lossIncrease": 0.0006108283996582031
+        },
+        {
+          "label": "L3N176",
+          "lossIncrease": 0.0006079673767089844
+        },
+        {
+          "label": "L3N434",
+          "lossIncrease": 0.0005917549133300781
+        },
+        {
+          "label": "L3N25",
+          "lossIncrease": 0.0005860328674316406
+        },
+        {
+          "label": "L3N102",
+          "lossIncrease": 0.0005860328674316406
+        },
+        {
+          "label": "L3N415",
+          "lossIncrease": 0.0005855560302734375
+        },
+        {
+          "label": "L3N327",
+          "lossIncrease": 0.0005774497985839844
+        },
+        {
+          "label": "L3N416",
+          "lossIncrease": 0.0005755424499511719
+        },
+        {
+          "label": "L3N221",
+          "lossIncrease": 0.0005731582641601562
+        },
+        {
+          "label": "L3N104",
+          "lossIncrease": 0.0005698204040527344
+        },
+        {
+          "label": "L3N203",
+          "lossIncrease": 0.000560760498046875
+        },
+        {
+          "label": "L3N83",
+          "lossIncrease": 0.0005545616149902344
+        },
+        {
+          "label": "L3N2",
+          "lossIncrease": 0.0005450248718261719
+        },
+        {
+          "label": "L3N358",
+          "lossIncrease": 0.0005426406860351562
+        },
+        {
+          "label": "L3N360",
+          "lossIncrease": 0.0005388259887695312
+        },
+        {
+          "label": "L3N128",
+          "lossIncrease": 0.0005307197570800781
+        },
+        {
+          "label": "L3N182",
+          "lossIncrease": 0.0005307197570800781
+        },
+        {
+          "label": "L3N470",
+          "lossIncrease": 0.0005245208740234375
+        },
+        {
+          "label": "L3N449",
+          "lossIncrease": 0.000522613525390625
+        },
+        {
+          "label": "L3N487",
+          "lossIncrease": 0.0005197525024414062
+        },
+        {
+          "label": "L3N338",
+          "lossIncrease": 0.0005159378051757812
+        },
+        {
+          "label": "L3N170",
+          "lossIncrease": 0.0005002021789550781
+        },
+        {
+          "label": "L3N71",
+          "lossIncrease": 0.00049591064453125
+        },
+        {
+          "label": "L3N126",
+          "lossIncrease": 0.0004949569702148438
+        },
+        {
+          "label": "L3N257",
+          "lossIncrease": 0.0004940032958984375
+        },
+        {
+          "label": "L3N105",
+          "lossIncrease": 0.0004935264587402344
+        },
+        {
+          "label": "L3N464",
+          "lossIncrease": 0.0004858970642089844
+        },
+        {
+          "label": "L3N210",
+          "lossIncrease": 0.0004782676696777344
+        },
+        {
+          "label": "L3N198",
+          "lossIncrease": 0.0004668235778808594
+        },
+        {
+          "label": "L3N461",
+          "lossIncrease": 0.000457763671875
+        },
+        {
+          "label": "L3N492",
+          "lossIncrease": 0.0004525184631347656
+        },
+        {
+          "label": "L3N49",
+          "lossIncrease": 0.00045108795166015625
+        },
+        {
+          "label": "L3N129",
+          "lossIncrease": 0.00044727325439453125
+        },
+        {
+          "label": "L3N306",
+          "lossIncrease": 0.00044345855712890625
+        },
+        {
+          "label": "L3N386",
+          "lossIncrease": 0.0004420280456542969
+        },
+        {
+          "label": "L3N111",
+          "lossIncrease": 0.000431060791015625
+        },
+        {
+          "label": "L3N137",
+          "lossIncrease": 0.00043010711669921875
+        },
+        {
+          "label": "L3N485",
+          "lossIncrease": 0.0004296302795410156
+        },
+        {
+          "label": "L3N304",
+          "lossIncrease": 0.0004248619079589844
+        },
+        {
+          "label": "L3N395",
+          "lossIncrease": 0.000423431396484375
+        },
+        {
+          "label": "L3N232",
+          "lossIncrease": 0.00042057037353515625
+        },
+        {
+          "label": "L3N417",
+          "lossIncrease": 0.0004181861877441406
+        },
+        {
+          "label": "L3N217",
+          "lossIncrease": 0.000415802001953125
+        },
+        {
+          "label": "L3N172",
+          "lossIncrease": 0.0004062652587890625
+        },
+        {
+          "label": "L3N255",
+          "lossIncrease": 0.00039958953857421875
+        },
+        {
+          "label": "L3N484",
+          "lossIncrease": 0.0003972053527832031
+        },
+        {
+          "label": "L3N208",
+          "lossIncrease": 0.0003905296325683594
+        },
+        {
+          "label": "L3N283",
+          "lossIncrease": 0.0003886222839355469
+        },
+        {
+          "label": "L3N8",
+          "lossIncrease": 0.000385284423828125
+        },
+        {
+          "label": "L3N34",
+          "lossIncrease": 0.0003790855407714844
+        },
+        {
+          "label": "L3N78",
+          "lossIncrease": 0.0003685951232910156
+        },
+        {
+          "label": "L3N250",
+          "lossIncrease": 0.0003657341003417969
+        },
+        {
+          "label": "L3N41",
+          "lossIncrease": 0.0003604888916015625
+        },
+        {
+          "label": "L3N318",
+          "lossIncrease": 0.00035953521728515625
+        },
+        {
+          "label": "L3N394",
+          "lossIncrease": 0.00035953521728515625
+        },
+        {
+          "label": "L3N404",
+          "lossIncrease": 0.00035953521728515625
+        },
+        {
+          "label": "L3N246",
+          "lossIncrease": 0.0003581047058105469
+        },
+        {
+          "label": "L3N228",
+          "lossIncrease": 0.0003566741943359375
+        },
+        {
+          "label": "L3N107",
+          "lossIncrease": 0.0003509521484375
+        },
+        {
+          "label": "L3N390",
+          "lossIncrease": 0.0003418922424316406
+        },
+        {
+          "label": "L3N193",
+          "lossIncrease": 0.00033855438232421875
+        },
+        {
+          "label": "L3N392",
+          "lossIncrease": 0.0003380775451660156
+        },
+        {
+          "label": "L3N451",
+          "lossIncrease": 0.0003352165222167969
+        },
+        {
+          "label": "L3N195",
+          "lossIncrease": 0.0003342628479003906
+        },
+        {
+          "label": "L3N37",
+          "lossIncrease": 0.000331878662109375
+        },
+        {
+          "label": "L3N288",
+          "lossIncrease": 0.0003314018249511719
+        },
+        {
+          "label": "L3N222",
+          "lossIncrease": 0.0003275871276855469
+        },
+        {
+          "label": "L3N422",
+          "lossIncrease": 0.00032520294189453125
+        },
+        {
+          "label": "L3N11",
+          "lossIncrease": 0.0003247261047363281
+        },
+        {
+          "label": "L3N480",
+          "lossIncrease": 0.0003237724304199219
+        },
+        {
+          "label": "L3N278",
+          "lossIncrease": 0.0003223419189453125
+        },
+        {
+          "label": "L3N328",
+          "lossIncrease": 0.0003204345703125
+        },
+        {
+          "label": "L3N350",
+          "lossIncrease": 0.00031566619873046875
+        },
+        {
+          "label": "L3N118",
+          "lossIncrease": 0.000301361083984375
+        },
+        {
+          "label": "L3N260",
+          "lossIncrease": 0.0002999305725097656
+        },
+        {
+          "label": "L3N282",
+          "lossIncrease": 0.0002980232238769531
+        },
+        {
+          "label": "L3N490",
+          "lossIncrease": 0.0002961158752441406
+        },
+        {
+          "label": "L3N423",
+          "lossIncrease": 0.000293731689453125
+        },
+        {
+          "label": "L3N486",
+          "lossIncrease": 0.0002923011779785156
+        },
+        {
+          "label": "L3N370",
+          "lossIncrease": 0.0002865791320800781
+        },
+        {
+          "label": "L3N29",
+          "lossIncrease": 0.0002808570861816406
+        },
+        {
+          "label": "L3N248",
+          "lossIncrease": 0.000278472900390625
+        },
+        {
+          "label": "L3N239",
+          "lossIncrease": 0.0002722740173339844
+        },
+        {
+          "label": "L3N76",
+          "lossIncrease": 0.000270843505859375
+        },
+        {
+          "label": "L3N88",
+          "lossIncrease": 0.00026798248291015625
+        },
+        {
+          "label": "L3N185",
+          "lossIncrease": 0.0002613067626953125
+        },
+        {
+          "label": "L3N303",
+          "lossIncrease": 0.0002589225769042969
+        },
+        {
+          "label": "L3N224",
+          "lossIncrease": 0.00025177001953125
+        },
+        {
+          "label": "L3N155",
+          "lossIncrease": 0.0002503395080566406
+        },
+        {
+          "label": "L3N252",
+          "lossIncrease": 0.0002503395080566406
+        },
+        {
+          "label": "L3N145",
+          "lossIncrease": 0.0002493858337402344
+        },
+        {
+          "label": "L3N460",
+          "lossIncrease": 0.00024890899658203125
+        },
+        {
+          "label": "L3N23",
+          "lossIncrease": 0.0002465248107910156
+        },
+        {
+          "label": "L3N348",
+          "lossIncrease": 0.0002460479736328125
+        },
+        {
+          "label": "L3N256",
+          "lossIncrease": 0.000244140625
+        },
+        {
+          "label": "L3N62",
+          "lossIncrease": 0.0002422332763671875
+        },
+        {
+          "label": "L3N335",
+          "lossIncrease": 0.00023937225341796875
+        },
+        {
+          "label": "L3N241",
+          "lossIncrease": 0.0002384185791015625
+        },
+        {
+          "label": "L3N268",
+          "lossIncrease": 0.0002384185791015625
+        },
+        {
+          "label": "L3N436",
+          "lossIncrease": 0.000232696533203125
+        },
+        {
+          "label": "L3N496",
+          "lossIncrease": 0.00023031234741210938
+        },
+        {
+          "label": "L3N39",
+          "lossIncrease": 0.00022411346435546875
+        },
+        {
+          "label": "L3N212",
+          "lossIncrease": 0.00022268295288085938
+        },
+        {
+          "label": "L3N301",
+          "lossIncrease": 0.00022268295288085938
+        },
+        {
+          "label": "L3N9",
+          "lossIncrease": 0.00022077560424804688
+        },
+        {
+          "label": "L3N50",
+          "lossIncrease": 0.0002193450927734375
+        },
+        {
+          "label": "L3N479",
+          "lossIncrease": 0.0002193450927734375
+        },
+        {
+          "label": "L3N365",
+          "lossIncrease": 0.00021886825561523438
+        },
+        {
+          "label": "L3N387",
+          "lossIncrease": 0.00021696090698242188
+        },
+        {
+          "label": "L3N15",
+          "lossIncrease": 0.00021266937255859375
+        },
+        {
+          "label": "L3N103",
+          "lossIncrease": 0.00020742416381835938
+        },
+        {
+          "label": "L3N430",
+          "lossIncrease": 0.00020599365234375
+        },
+        {
+          "label": "L3N411",
+          "lossIncrease": 0.00020456314086914062
+        },
+        {
+          "label": "L3N420",
+          "lossIncrease": 0.000202178955078125
+        },
+        {
+          "label": "L3N426",
+          "lossIncrease": 0.00020122528076171875
+        },
+        {
+          "label": "L3N442",
+          "lossIncrease": 0.00019788742065429688
+        },
+        {
+          "label": "L3N180",
+          "lossIncrease": 0.00019598007202148438
+        },
+        {
+          "label": "L3N216",
+          "lossIncrease": 0.0001926422119140625
+        },
+        {
+          "label": "L3N505",
+          "lossIncrease": 0.0001926422119140625
+        },
+        {
+          "label": "L3N166",
+          "lossIncrease": 0.00019121170043945312
+        },
+        {
+          "label": "L3N320",
+          "lossIncrease": 0.00019025802612304688
+        },
+        {
+          "label": "L3N309",
+          "lossIncrease": 0.00018787384033203125
+        },
+        {
+          "label": "L3N32",
+          "lossIncrease": 0.00018548965454101562
+        },
+        {
+          "label": "L3N40",
+          "lossIncrease": 0.00018262863159179688
+        },
+        {
+          "label": "L3N253",
+          "lossIncrease": 0.0001773834228515625
+        },
+        {
+          "label": "L3N325",
+          "lossIncrease": 0.00017213821411132812
+        },
+        {
+          "label": "L3N269",
+          "lossIncrease": 0.00016880035400390625
+        },
+        {
+          "label": "L3N74",
+          "lossIncrease": 0.00016689300537109375
+        },
+        {
+          "label": "L3N205",
+          "lossIncrease": 0.00016498565673828125
+        },
+        {
+          "label": "L3N346",
+          "lossIncrease": 0.00016498565673828125
+        },
+        {
+          "label": "L3N240",
+          "lossIncrease": 0.000164031982421875
+        },
+        {
+          "label": "L3N462",
+          "lossIncrease": 0.00016260147094726562
+        },
+        {
+          "label": "L3N157",
+          "lossIncrease": 0.00015687942504882812
+        },
+        {
+          "label": "L3N115",
+          "lossIncrease": 0.00015354156494140625
+        },
+        {
+          "label": "L3N27",
+          "lossIncrease": 0.00015306472778320312
+        },
+        {
+          "label": "L3N209",
+          "lossIncrease": 0.00015115737915039062
+        },
+        {
+          "label": "L3N85",
+          "lossIncrease": 0.00014925003051757812
+        },
+        {
+          "label": "L3N389",
+          "lossIncrease": 0.0001468658447265625
+        },
+        {
+          "label": "L3N189",
+          "lossIncrease": 0.00014400482177734375
+        },
+        {
+          "label": "L3N385",
+          "lossIncrease": 0.000141143798828125
+        },
+        {
+          "label": "L3N383",
+          "lossIncrease": 0.00013971328735351562
+        },
+        {
+          "label": "L3N441",
+          "lossIncrease": 0.0001373291015625
+        },
+        {
+          "label": "L3N507",
+          "lossIncrease": 0.00013685226440429688
+        },
+        {
+          "label": "L3N297",
+          "lossIncrease": 0.00013589859008789062
+        },
+        {
+          "label": "L3N73",
+          "lossIncrease": 0.00013208389282226562
+        },
+        {
+          "label": "L3N444",
+          "lossIncrease": 0.00013065338134765625
+        },
+        {
+          "label": "L3N375",
+          "lossIncrease": 0.00013017654418945312
+        },
+        {
+          "label": "L3N458",
+          "lossIncrease": 0.00012874603271484375
+        },
+        {
+          "label": "L3N482",
+          "lossIncrease": 0.00012731552124023438
+        },
+        {
+          "label": "L3N312",
+          "lossIncrease": 0.00012683868408203125
+        },
+        {
+          "label": "L3N262",
+          "lossIncrease": 0.00012493133544921875
+        },
+        {
+          "label": "L3N371",
+          "lossIncrease": 0.00012493133544921875
+        },
+        {
+          "label": "L3N456",
+          "lossIncrease": 0.00012302398681640625
+        },
+        {
+          "label": "L3N130",
+          "lossIncrease": 0.00012254714965820312
+        },
+        {
+          "label": "L3N339",
+          "lossIncrease": 0.0001201629638671875
+        },
+        {
+          "label": "L3N299",
+          "lossIncrease": 0.000118255615234375
+        },
+        {
+          "label": "L3N397",
+          "lossIncrease": 0.00011777877807617188
+        },
+        {
+          "label": "L3N33",
+          "lossIncrease": 0.0001163482666015625
+        },
+        {
+          "label": "L3N261",
+          "lossIncrease": 0.00011396408081054688
+        },
+        {
+          "label": "L3N362",
+          "lossIncrease": 0.00011348724365234375
+        },
+        {
+          "label": "L3N258",
+          "lossIncrease": 0.00011157989501953125
+        },
+        {
+          "label": "L3N65",
+          "lossIncrease": 0.00011110305786132812
+        },
+        {
+          "label": "L3N276",
+          "lossIncrease": 0.0001049041748046875
+        },
+        {
+          "label": "L3N311",
+          "lossIncrease": 0.0001049041748046875
+        },
+        {
+          "label": "L3N445",
+          "lossIncrease": 0.00010395050048828125
+        },
+        {
+          "label": "L3N86",
+          "lossIncrease": 0.00010156631469726562
+        },
+        {
+          "label": "L3N227",
+          "lossIncrease": 0.00010061264038085938
+        },
+        {
+          "label": "L3N134",
+          "lossIncrease": 0.00009965896606445312
+        },
+        {
+          "label": "L3N418",
+          "lossIncrease": 0.00009965896606445312
+        },
+        {
+          "label": "L3N326",
+          "lossIncrease": 0.000095367431640625
+        },
+        {
+          "label": "L3N405",
+          "lossIncrease": 0.000095367431640625
+        },
+        {
+          "label": "L3N498",
+          "lossIncrease": 0.00009393692016601562
+        },
+        {
+          "label": "L3N192",
+          "lossIncrease": 0.00009250640869140625
+        },
+        {
+          "label": "L3N349",
+          "lossIncrease": 0.00009059906005859375
+        },
+        {
+          "label": "L3N272",
+          "lossIncrease": 0.00008821487426757812
+        },
+        {
+          "label": "L3N84",
+          "lossIncrease": 0.00008153915405273438
+        },
+        {
+          "label": "L3N236",
+          "lossIncrease": 0.000080108642578125
+        },
+        {
+          "label": "L3N64",
+          "lossIncrease": 0.00007677078247070312
+        },
+        {
+          "label": "L3N204",
+          "lossIncrease": 0.00007677078247070312
+        },
+        {
+          "label": "L3N31",
+          "lossIncrease": 0.000072479248046875
+        },
+        {
+          "label": "L3N112",
+          "lossIncrease": 0.00007200241088867188
+        },
+        {
+          "label": "L3N178",
+          "lossIncrease": 0.00007152557373046875
+        },
+        {
+          "label": "L3N173",
+          "lossIncrease": 0.000053882598876953125
+        },
+        {
+          "label": "L3N400",
+          "lossIncrease": 0.00005340576171875
+        },
+        {
+          "label": "L3N14",
+          "lossIncrease": 0.00005245208740234375
+        },
+        {
+          "label": "L3N440",
+          "lossIncrease": 0.000049591064453125
+        },
+        {
+          "label": "L3N469",
+          "lossIncrease": 0.00004863739013671875
+        },
+        {
+          "label": "L3N378",
+          "lossIncrease": 0.000042438507080078125
+        },
+        {
+          "label": "L3N432",
+          "lossIncrease": 0.000042438507080078125
+        },
+        {
+          "label": "L3N72",
+          "lossIncrease": 0.000036716461181640625
+        },
+        {
+          "label": "L3N194",
+          "lossIncrease": 0.000035762786865234375
+        },
+        {
+          "label": "L3N61",
+          "lossIncrease": 0.00003528594970703125
+        },
+        {
+          "label": "L3N123",
+          "lossIncrease": 0.00003528594970703125
+        },
+        {
+          "label": "L3N136",
+          "lossIncrease": 0.000034332275390625
+        },
+        {
+          "label": "L3N171",
+          "lossIncrease": 0.000033855438232421875
+        },
+        {
+          "label": "L3N398",
+          "lossIncrease": 0.0000286102294921875
+        },
+        {
+          "label": "L3N6",
+          "lossIncrease": 0.000026226043701171875
+        },
+        {
+          "label": "L3N99",
+          "lossIncrease": 0.000026226043701171875
+        },
+        {
+          "label": "L3N336",
+          "lossIncrease": 0.000021457672119140625
+        },
+        {
+          "label": "L3N302",
+          "lossIncrease": 0.00002002716064453125
+        },
+        {
+          "label": "L3N406",
+          "lossIncrease": 0.00001621246337890625
+        },
+        {
+          "label": "L3N300",
+          "lossIncrease": 0.000014781951904296875
+        },
+        {
+          "label": "L3N200",
+          "lossIncrease": 0.00001239776611328125
+        },
+        {
+          "label": "L3N28",
+          "lossIncrease": 0.000009059906005859375
+        },
+        {
+          "label": "L3N473",
+          "lossIncrease": 0.000009059906005859375
+        },
+        {
+          "label": "L3N132",
+          "lossIncrease": 0.000007152557373046875
+        },
+        {
+          "label": "L3N196",
+          "lossIncrease": 0.00000667572021484375
+        },
+        {
+          "label": "L3N323",
+          "lossIncrease": 0.00000286102294921875
+        },
+        {
+          "label": "L3N429",
+          "lossIncrease": 0.00000286102294921875
+        },
+        {
+          "label": "L3N184",
+          "lossIncrease": -9.5367431640625e-7
+        },
+        {
+          "label": "L3N151",
+          "lossIncrease": -0.000003337860107421875
+        },
+        {
+          "label": "L3N101",
+          "lossIncrease": -0.000003814697265625
+        },
+        {
+          "label": "L3N97",
+          "lossIncrease": -0.00000858306884765625
+        },
+        {
+          "label": "L3N109",
+          "lossIncrease": -0.00000858306884765625
+        },
+        {
+          "label": "L3N186",
+          "lossIncrease": -0.000011444091796875
+        },
+        {
+          "label": "L3N125",
+          "lossIncrease": -0.0000133514404296875
+        },
+        {
+          "label": "L3N220",
+          "lossIncrease": -0.000013828277587890625
+        },
+        {
+          "label": "L3N69",
+          "lossIncrease": -0.0000152587890625
+        },
+        {
+          "label": "L3N508",
+          "lossIncrease": -0.0000152587890625
+        },
+        {
+          "label": "L3N284",
+          "lossIncrease": -0.000020503997802734375
+        },
+        {
+          "label": "L3N82",
+          "lossIncrease": -0.00002193450927734375
+        },
+        {
+          "label": "L3N214",
+          "lossIncrease": -0.00002288818359375
+        },
+        {
+          "label": "L3N87",
+          "lossIncrease": -0.000025272369384765625
+        },
+        {
+          "label": "L3N286",
+          "lossIncrease": -0.000026702880859375
+        },
+        {
+          "label": "L3N19",
+          "lossIncrease": -0.00002765655517578125
+        },
+        {
+          "label": "L3N26",
+          "lossIncrease": -0.000032901763916015625
+        },
+        {
+          "label": "L3N43",
+          "lossIncrease": -0.000033855438232421875
+        },
+        {
+          "label": "L3N410",
+          "lossIncrease": -0.000036716461181640625
+        },
+        {
+          "label": "L3N296",
+          "lossIncrease": -0.000037670135498046875
+        },
+        {
+          "label": "L3N393",
+          "lossIncrease": -0.00003814697265625
+        },
+        {
+          "label": "L3N94",
+          "lossIncrease": -0.0000400543212890625
+        },
+        {
+          "label": "L3N144",
+          "lossIncrease": -0.000040531158447265625
+        },
+        {
+          "label": "L3N201",
+          "lossIncrease": -0.00005340576171875
+        },
+        {
+          "label": "L3N225",
+          "lossIncrease": -0.000053882598876953125
+        },
+        {
+          "label": "L3N153",
+          "lossIncrease": -0.00006008148193359375
+        },
+        {
+          "label": "L3N344",
+          "lossIncrease": -0.00006008148193359375
+        },
+        {
+          "label": "L3N18",
+          "lossIncrease": -0.00006151199340820312
+        },
+        {
+          "label": "L3N211",
+          "lossIncrease": -0.0000629425048828125
+        },
+        {
+          "label": "L3N331",
+          "lossIncrease": -0.00006628036499023438
+        },
+        {
+          "label": "L3N21",
+          "lossIncrease": -0.00006818771362304688
+        },
+        {
+          "label": "L3N265",
+          "lossIncrease": -0.00007009506225585938
+        },
+        {
+          "label": "L3N92",
+          "lossIncrease": -0.00007152557373046875
+        },
+        {
+          "label": "L3N113",
+          "lossIncrease": -0.00007152557373046875
+        },
+        {
+          "label": "L3N42",
+          "lossIncrease": -0.00007534027099609375
+        },
+        {
+          "label": "L3N361",
+          "lossIncrease": -0.00007963180541992188
+        },
+        {
+          "label": "L3N501",
+          "lossIncrease": -0.00008153915405273438
+        },
+        {
+          "label": "L3N93",
+          "lossIncrease": -0.0000820159912109375
+        },
+        {
+          "label": "L3N1",
+          "lossIncrease": -0.00008296966552734375
+        },
+        {
+          "label": "L3N3",
+          "lossIncrease": -0.00009441375732421875
+        },
+        {
+          "label": "L3N116",
+          "lossIncrease": -0.00009489059448242188
+        },
+        {
+          "label": "L3N110",
+          "lossIncrease": -0.0001010894775390625
+        },
+        {
+          "label": "L3N273",
+          "lossIncrease": -0.00010204315185546875
+        },
+        {
+          "label": "L3N421",
+          "lossIncrease": -0.00010347366333007812
+        },
+        {
+          "label": "L3N233",
+          "lossIncrease": -0.0001049041748046875
+        },
+        {
+          "label": "L3N238",
+          "lossIncrease": -0.0001049041748046875
+        },
+        {
+          "label": "L3N314",
+          "lossIncrease": -0.00010538101196289062
+        },
+        {
+          "label": "L3N332",
+          "lossIncrease": -0.0001068115234375
+        },
+        {
+          "label": "L3N167",
+          "lossIncrease": -0.000110626220703125
+        },
+        {
+          "label": "L3N254",
+          "lossIncrease": -0.0001125335693359375
+        },
+        {
+          "label": "L3N67",
+          "lossIncrease": -0.00012731552124023438
+        },
+        {
+          "label": "L3N413",
+          "lossIncrease": -0.00012826919555664062
+        },
+        {
+          "label": "L3N177",
+          "lossIncrease": -0.00013017654418945312
+        },
+        {
+          "label": "L3N324",
+          "lossIncrease": -0.00013017654418945312
+        },
+        {
+          "label": "L3N143",
+          "lossIncrease": -0.00013065338134765625
+        },
+        {
+          "label": "L3N138",
+          "lossIncrease": -0.000133514404296875
+        },
+        {
+          "label": "L3N317",
+          "lossIncrease": -0.00014162063598632812
+        },
+        {
+          "label": "L3N44",
+          "lossIncrease": -0.00014257431030273438
+        },
+        {
+          "label": "L3N475",
+          "lossIncrease": -0.00014352798461914062
+        },
+        {
+          "label": "L3N121",
+          "lossIncrease": -0.00014400482177734375
+        },
+        {
+          "label": "L3N249",
+          "lossIncrease": -0.00014448165893554688
+        },
+        {
+          "label": "L3N150",
+          "lossIncrease": -0.00015687942504882812
+        },
+        {
+          "label": "L3N315",
+          "lossIncrease": -0.0001583099365234375
+        },
+        {
+          "label": "L3N333",
+          "lossIncrease": -0.00015974044799804688
+        },
+        {
+          "label": "L3N340",
+          "lossIncrease": -0.00016021728515625
+        },
+        {
+          "label": "L3N437",
+          "lossIncrease": -0.00016260147094726562
+        },
+        {
+          "label": "L3N230",
+          "lossIncrease": -0.00016546249389648438
+        },
+        {
+          "label": "L3N91",
+          "lossIncrease": -0.00016927719116210938
+        },
+        {
+          "label": "L3N235",
+          "lossIncrease": -0.000171661376953125
+        },
+        {
+          "label": "L3N289",
+          "lossIncrease": -0.00017786026000976562
+        },
+        {
+          "label": "L3N147",
+          "lossIncrease": -0.000179290771484375
+        },
+        {
+          "label": "L3N55",
+          "lossIncrease": -0.00017976760864257812
+        },
+        {
+          "label": "L3N146",
+          "lossIncrease": -0.00018024444580078125
+        },
+        {
+          "label": "L3N466",
+          "lossIncrease": -0.00018215179443359375
+        },
+        {
+          "label": "L3N499",
+          "lossIncrease": -0.00018358230590820312
+        },
+        {
+          "label": "L3N24",
+          "lossIncrease": -0.00018644332885742188
+        },
+        {
+          "label": "L3N384",
+          "lossIncrease": -0.00018835067749023438
+        },
+        {
+          "label": "L3N45",
+          "lossIncrease": -0.0001888275146484375
+        },
+        {
+          "label": "L3N457",
+          "lossIncrease": -0.00018978118896484375
+        },
+        {
+          "label": "L3N407",
+          "lossIncrease": -0.0001926422119140625
+        },
+        {
+          "label": "L3N459",
+          "lossIncrease": -0.0001926422119140625
+        },
+        {
+          "label": "L3N160",
+          "lossIncrease": -0.00019550323486328125
+        },
+        {
+          "label": "L3N402",
+          "lossIncrease": -0.00019741058349609375
+        },
+        {
+          "label": "L3N491",
+          "lossIncrease": -0.00020170211791992188
+        },
+        {
+          "label": "L3N511",
+          "lossIncrease": -0.00020170211791992188
+        },
+        {
+          "label": "L3N179",
+          "lossIncrease": -0.00020265579223632812
+        },
+        {
+          "label": "L3N439",
+          "lossIncrease": -0.00020742416381835938
+        },
+        {
+          "label": "L3N35",
+          "lossIncrease": -0.00021123886108398438
+        },
+        {
+          "label": "L3N259",
+          "lossIncrease": -0.00021123886108398438
+        },
+        {
+          "label": "L3N51",
+          "lossIncrease": -0.00021600723266601562
+        },
+        {
+          "label": "L3N247",
+          "lossIncrease": -0.0002193450927734375
+        },
+        {
+          "label": "L3N319",
+          "lossIncrease": -0.00022268295288085938
+        },
+        {
+          "label": "L3N372",
+          "lossIncrease": -0.00022411346435546875
+        },
+        {
+          "label": "L3N156",
+          "lossIncrease": -0.00022792816162109375
+        },
+        {
+          "label": "L3N77",
+          "lossIncrease": -0.00022840499877929688
+        },
+        {
+          "label": "L3N477",
+          "lossIncrease": -0.0002288818359375
+        },
+        {
+          "label": "L3N95",
+          "lossIncrease": -0.00023317337036132812
+        },
+        {
+          "label": "L3N48",
+          "lossIncrease": -0.00023555755615234375
+        },
+        {
+          "label": "L3N199",
+          "lossIncrease": -0.00023746490478515625
+        },
+        {
+          "label": "L3N454",
+          "lossIncrease": -0.00023794174194335938
+        },
+        {
+          "label": "L3N183",
+          "lossIncrease": -0.0002474784851074219
+        },
+        {
+          "label": "L3N474",
+          "lossIncrease": -0.0002613067626953125
+        },
+        {
+          "label": "L3N106",
+          "lossIncrease": -0.00026416778564453125
+        },
+        {
+          "label": "L3N17",
+          "lossIncrease": -0.00026702880859375
+        },
+        {
+          "label": "L3N267",
+          "lossIncrease": -0.0002799034118652344
+        },
+        {
+          "label": "L3N251",
+          "lossIncrease": -0.0002875328063964844
+        },
+        {
+          "label": "L3N66",
+          "lossIncrease": -0.00029754638671875
+        },
+        {
+          "label": "L3N478",
+          "lossIncrease": -0.0002994537353515625
+        },
+        {
+          "label": "L3N270",
+          "lossIncrease": -0.00030803680419921875
+        },
+        {
+          "label": "L3N356",
+          "lossIncrease": -0.000308990478515625
+        },
+        {
+          "label": "L3N450",
+          "lossIncrease": -0.0003132820129394531
+        },
+        {
+          "label": "L3N243",
+          "lossIncrease": -0.0003170967102050781
+        },
+        {
+          "label": "L3N12",
+          "lossIncrease": -0.00031757354736328125
+        },
+        {
+          "label": "L3N379",
+          "lossIncrease": -0.0003247261047363281
+        },
+        {
+          "label": "L3N245",
+          "lossIncrease": -0.00032520294189453125
+        },
+        {
+          "label": "L3N47",
+          "lossIncrease": -0.00033092498779296875
+        },
+        {
+          "label": "L3N5",
+          "lossIncrease": -0.0003337860107421875
+        },
+        {
+          "label": "L3N305",
+          "lossIncrease": -0.0003371238708496094
+        },
+        {
+          "label": "L3N0",
+          "lossIncrease": -0.0003399848937988281
+        },
+        {
+          "label": "L3N495",
+          "lossIncrease": -0.0003409385681152344
+        },
+        {
+          "label": "L3N368",
+          "lossIncrease": -0.0003418922424316406
+        },
+        {
+          "label": "L3N271",
+          "lossIncrease": -0.00035190582275390625
+        },
+        {
+          "label": "L3N396",
+          "lossIncrease": -0.0003533363342285156
+        },
+        {
+          "label": "L3N279",
+          "lossIncrease": -0.0003566741943359375
+        },
+        {
+          "label": "L3N218",
+          "lossIncrease": -0.0003600120544433594
+        },
+        {
+          "label": "L3N408",
+          "lossIncrease": -0.00036907196044921875
+        },
+        {
+          "label": "L3N310",
+          "lossIncrease": -0.0003695487976074219
+        },
+        {
+          "label": "L3N351",
+          "lossIncrease": -0.0003695487976074219
+        },
+        {
+          "label": "L3N60",
+          "lossIncrease": -0.0003743171691894531
+        },
+        {
+          "label": "L3N275",
+          "lossIncrease": -0.0003790855407714844
+        },
+        {
+          "label": "L3N22",
+          "lossIncrease": -0.0003809928894042969
+        },
+        {
+          "label": "L3N234",
+          "lossIncrease": -0.0003886222839355469
+        },
+        {
+          "label": "L3N163",
+          "lossIncrease": -0.0003914833068847656
+        },
+        {
+          "label": "L3N366",
+          "lossIncrease": -0.0003914833068847656
+        },
+        {
+          "label": "L3N165",
+          "lossIncrease": -0.0003972053527832031
+        },
+        {
+          "label": "L3N504",
+          "lossIncrease": -0.0003991127014160156
+        },
+        {
+          "label": "L3N181",
+          "lossIncrease": -0.00039958953857421875
+        },
+        {
+          "label": "L3N142",
+          "lossIncrease": -0.00040340423583984375
+        },
+        {
+          "label": "L3N322",
+          "lossIncrease": -0.0004096031188964844
+        },
+        {
+          "label": "L3N313",
+          "lossIncrease": -0.0004277229309082031
+        },
+        {
+          "label": "L3N345",
+          "lossIncrease": -0.00043010711669921875
+        },
+        {
+          "label": "L3N376",
+          "lossIncrease": -0.0004367828369140625
+        },
+        {
+          "label": "L3N419",
+          "lossIncrease": -0.0004448890686035156
+        },
+        {
+          "label": "L3N453",
+          "lossIncrease": -0.00045013427734375
+        },
+        {
+          "label": "L3N294",
+          "lossIncrease": -0.000453948974609375
+        },
+        {
+          "label": "L3N316",
+          "lossIncrease": -0.0004558563232421875
+        },
+        {
+          "label": "L3N321",
+          "lossIncrease": -0.00046253204345703125
+        },
+        {
+          "label": "L3N56",
+          "lossIncrease": -0.0004734992980957031
+        },
+        {
+          "label": "L3N506",
+          "lossIncrease": -0.0004763603210449219
+        },
+        {
+          "label": "L3N373",
+          "lossIncrease": -0.0004878044128417969
+        },
+        {
+          "label": "L3N80",
+          "lossIncrease": -0.0004925727844238281
+        },
+        {
+          "label": "L3N500",
+          "lossIncrease": -0.0004935264587402344
+        },
+        {
+          "label": "L3N476",
+          "lossIncrease": -0.0005059242248535156
+        },
+        {
+          "label": "L3N141",
+          "lossIncrease": -0.0005068778991699219
+        },
+        {
+          "label": "L3N164",
+          "lossIncrease": -0.0005097389221191406
+        },
+        {
+          "label": "L3N431",
+          "lossIncrease": -0.0005173683166503906
+        },
+        {
+          "label": "L3N452",
+          "lossIncrease": -0.0005192756652832031
+        },
+        {
+          "label": "L3N510",
+          "lossIncrease": -0.0005230903625488281
+        },
+        {
+          "label": "L3N285",
+          "lossIncrease": -0.0005369186401367188
+        },
+        {
+          "label": "L3N159",
+          "lossIncrease": -0.0005412101745605469
+        },
+        {
+          "label": "L3N347",
+          "lossIncrease": -0.0005526542663574219
+        },
+        {
+          "label": "L3N412",
+          "lossIncrease": -0.0005598068237304688
+        },
+        {
+          "label": "L3N169",
+          "lossIncrease": -0.0005612373352050781
+        },
+        {
+          "label": "L3N79",
+          "lossIncrease": -0.0005636215209960938
+        },
+        {
+          "label": "L3N90",
+          "lossIncrease": -0.0005655288696289062
+        },
+        {
+          "label": "L3N13",
+          "lossIncrease": -0.0005679130554199219
+        },
+        {
+          "label": "L3N207",
+          "lossIncrease": -0.0005888938903808594
+        },
+        {
+          "label": "L3N70",
+          "lossIncrease": -0.0005960464477539062
+        },
+        {
+          "label": "L3N292",
+          "lossIncrease": -0.0005984306335449219
+        },
+        {
+          "label": "L3N264",
+          "lossIncrease": -0.00060272216796875
+        },
+        {
+          "label": "L3N226",
+          "lossIncrease": -0.0006146430969238281
+        },
+        {
+          "label": "L3N359",
+          "lossIncrease": -0.0006198883056640625
+        },
+        {
+          "label": "L3N295",
+          "lossIncrease": -0.0006237030029296875
+        },
+        {
+          "label": "L3N354",
+          "lossIncrease": -0.0006260871887207031
+        },
+        {
+          "label": "L3N120",
+          "lossIncrease": -0.0006365776062011719
+        },
+        {
+          "label": "L3N274",
+          "lossIncrease": -0.0006551742553710938
+        },
+        {
+          "label": "L3N68",
+          "lossIncrease": -0.000659942626953125
+        },
+        {
+          "label": "L3N281",
+          "lossIncrease": -0.0006604194641113281
+        },
+        {
+          "label": "L3N152",
+          "lossIncrease": -0.0006666183471679688
+        },
+        {
+          "label": "L3N502",
+          "lossIncrease": -0.0006995201110839844
+        },
+        {
+          "label": "L3N135",
+          "lossIncrease": -0.0007266998291015625
+        },
+        {
+          "label": "L3N54",
+          "lossIncrease": -0.000766754150390625
+        },
+        {
+          "label": "L3N438",
+          "lossIncrease": -0.0007882118225097656
+        },
+        {
+          "label": "L3N168",
+          "lossIncrease": -0.000812530517578125
+        },
+        {
+          "label": "L3N231",
+          "lossIncrease": -0.0008187294006347656
+        },
+        {
+          "label": "L3N188",
+          "lossIncrease": -0.0008807182312011719
+        },
+        {
+          "label": "L3N175",
+          "lossIncrease": -0.0009169578552246094
+        },
+        {
+          "label": "L3N59",
+          "lossIncrease": -0.0009222030639648438
+        },
+        {
+          "label": "L3N308",
+          "lossIncrease": -0.0009593963623046875
+        },
+        {
+          "label": "L3N381",
+          "lossIncrease": -0.0009603500366210938
+        },
+        {
+          "label": "L3N435",
+          "lossIncrease": -0.0009717941284179688
+        },
+        {
+          "label": "L3N100",
+          "lossIncrease": -0.0009951591491699219
+        },
+        {
+          "label": "L3N266",
+          "lossIncrease": -0.0010194778442382812
+        },
+        {
+          "label": "L3N202",
+          "lossIncrease": -0.0010495185852050781
+        },
+        {
+          "label": "L3N206",
+          "lossIncrease": -0.0010690689086914062
+        },
+        {
+          "label": "L3N81",
+          "lossIncrease": -0.0010786056518554688
+        },
+        {
+          "label": "L3N374",
+          "lossIncrease": -0.0010952949523925781
+        },
+        {
+          "label": "L3N488",
+          "lossIncrease": -0.0011992454528808594
+        },
+        {
+          "label": "L3N443",
+          "lossIncrease": -0.0012040138244628906
+        },
+        {
+          "label": "L3N509",
+          "lossIncrease": -0.0012292861938476562
+        },
+        {
+          "label": "L3N342",
+          "lossIncrease": -0.0013704299926757812
+        },
+        {
+          "label": "L3N139",
+          "lossIncrease": -0.0014262199401855469
+        },
+        {
+          "label": "L3N424",
+          "lossIncrease": -0.0014996528625488281
+        },
+        {
+          "label": "L3N401",
+          "lossIncrease": -0.0015854835510253906
+        },
+        {
+          "label": "L3N467",
+          "lossIncrease": -0.0015940666198730469
+        },
+        {
+          "label": "L3N341",
+          "lossIncrease": -0.0016484260559082031
+        },
+        {
+          "label": "L3N96",
+          "lossIncrease": -0.0016880035400390625
+        },
+        {
+          "label": "L3N388",
+          "lossIncrease": -0.0018105506896972656
+        },
+        {
+          "label": "L3N425",
+          "lossIncrease": -0.0019249916076660156
+        },
+        {
+          "label": "L3N503",
+          "lossIncrease": -0.0020780563354492188
+        },
+        {
+          "label": "L3N290",
+          "lossIncrease": -0.003043651580810547
+        }
+      ]
+    }
+  },
+  "caseStudy": null,
+  "generations": [
+    {
+      "what": "head L2H0 (mean)",
+      "base": " bal of his lestic, and\nfold the captulks were so much in the press.\n\nThe Redielan had the rattine with the grock of his cipe. And now he\nsought up the binning of the Count of Southmickdia to Baskerva and\nchar",
+      "ablated": " way, and went for the room, and he was out, and did not bring off his head and said, “I’ll tell you. I want to see the last thing. We’ll come into his foot, and so you get your hands and be assured, the king’s all?”\n\n\n“How do you get about us!”\n\n\n“Well",
+      "sameTokens": 0,
+      "total": 80,
+      "identical": false
+    },
+    {
+      "what": "all heads of layer 0 (mean)",
+      "base": " bal of his lestic, and\nfold the captulks were so much in the press.\n\nThe Redielan had the rattine with the grock of his cipe. And now he\nsought up the binning of the Count of Southmickdia to Baskerva and\nchar",
+      "ablated": "\nmars of the states, and the fogrot of the ground from the\npolic of the wilers. I was going to see a little moment, but I had\nbeen told him, and that I should see at this, and when I was, too much a little thing, that\nthat is the best time you went here and put me. But",
+      "sameTokens": 0,
+      "total": 80,
+      "identical": false
+    },
+    {
+      "what": "neuron L0N39 (mean)",
+      "base": " bal of his lestic, and\nfold the captulks were so much in the press.\n\nThe Redielan had the rattine with the grock of his cipe. And now he\nsought up the binning of the Count of Southmickdia to Baskerva and\nchar",
+      "ablated": "\nfire of the Sacris, and on the stupidates by the gest.\n\n“Better,” said the doctor, “I am sure of such a great gentleman’s house,\nand that is at present. I do not see.\n\nIt’s no such anciential thing. You must make off these people.”\n\n“",
+      "sameTokens": 0,
+      "total": 80,
+      "identical": false
+    }
+  ]
+}

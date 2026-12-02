@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, -apple-system, sans-serif" font-size="12" role="img" aria-label="Validation bits per byte against parameters">
+<style>
+  .bg { fill: #ffffff } .text { fill: #191919 } .muted { fill: #666666 } .grid { stroke: #e6e6e6 } .axis { stroke: #c2c2c2 }
+  .s1 { stroke: #257de0; fill: #257de0 } .s2 { stroke: #f47230; fill: #f47230 } .s3 { stroke: #00b894; fill: #00b894 }
+  .s4 { stroke: #f2a600; fill: #f2a600 } .s5 { stroke: #ee7fac; fill: #ee7fac } .ring { stroke: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #191919 } .text { fill: #efefef } .muted { fill: #9c9c9c } .grid { stroke: #333333 } .axis { stroke: #474747 }
+    .s1 { stroke: #338ced; fill: #338ced } .s2 { stroke: #e76624; fill: #e76624 } .s3 { stroke: #00a888; fill: #00a888 }
+    .s4 { stroke: #d28e05; fill: #d28e05 } .s5 { stroke: #e24d8b; fill: #e24d8b } .ring { stroke: #191919 }
+  }
+</style>
+<rect class="bg" width="640" height="360"/>
+<line class="grid" x1="60" x2="616" y1="284.45356284118697" y2="284.45356284118697"/><text class="muted" x="52" y="288.45356284118697" text-anchor="end">1.85</text>
+<line class="grid" x1="60" x2="616" y1="202.0719842739879" y2="202.0719842739879"/><text class="muted" x="52" y="206.0719842739879" text-anchor="end">1.90</text>
+<line class="grid" x1="60" x2="616" y1="119.69040570678848" y2="119.69040570678848"/><text class="muted" x="52" y="123.69040570678848" text-anchor="end">1.95</text>
+<text class="muted" x="129.0474385237269" y="330" text-anchor="middle">500k</text>
+<text class="muted" x="314.2795115042562" y="330" text-anchor="middle">1M</text>
+<text class="muted" x="499.5115844847856" y="330" text-anchor="middle">2M</text>
+<line class="axis" x1="60" x2="616" y1="312" y2="312"/>
+<text class="muted" x="338" y="352" text-anchor="middle">parameters (log scale)</text>
+<text class="muted" x="14" y="176" text-anchor="middle" transform="rotate(-90 14 176)">validation bits per byte</text>
+<path class="s1" d="M293.5,185.7L388.8,228.5L458.9,243.9" style="fill:none" stroke-width="2"/>
+<circle class="s1 ring" cx="293.5" cy="185.7" r="5" stroke-width="2"><title>gb-4k-L2-d128: 1.9099 bits/byte, 930k</title></circle><text class="text" x="285.5" y="203.7" text-anchor="end">2 layers</text>
+<circle class="s1 ring" cx="388.8" cy="228.5" r="5" stroke-width="2"><title>gb-4k-L4-d128: 1.8840 bits/byte, 1.3M</title></circle>
+<circle class="s1 ring" cx="458.9" cy="243.9" r="5" stroke-width="2"><title>gb-4k-L6-d128: 1.8746 bits/byte, 1.7M</title></circle><text class="text" x="450.9" y="261.9" text-anchor="end">6 layers</text>
+<path class="s2" d="M109.2,71.4L388.8,228.5L566.8,280.6" style="fill:none" stroke-width="2"/>
+<circle class="s2 ring" cx="109.2" cy="71.4" r="5" stroke-width="2"><title>gb-4k-L4-d64: 1.9793 bits/byte, 460k</title></circle><text class="text" x="117.2" y="63.4">d 64</text>
+<circle class="s2 ring" cx="388.8" cy="228.5" r="5" stroke-width="2"><title>gb-4k-L4-d128: 1.8840 bits/byte, 1.3M</title></circle><text class="text" x="396.8" y="220.5">4 layers, d 128</text>
+<circle class="s2 ring" cx="566.8" cy="280.6" r="5" stroke-width="2"><title>gb-4k-L4-d192: 1.8523 bits/byte, 2.6M</title></circle><text class="text" x="574.8" y="272.6">d 192</text>
+<g transform="translate(60,16)">
+<line class="s1" x1="0" x2="18" y1="0" y2="0" stroke-width="2"/><text class="text" x="24" y="4">more layers (d_model 128)</text>
+<line class="s2" x1="210" x2="228" y1="0" y2="0" stroke-width="2"/><text class="text" x="234" y="4">wider (4 layers)</text>
+</g>
+</svg>

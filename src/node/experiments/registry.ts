@@ -1,5 +1,6 @@
 /** Every experiment `pnpm exp` can run (issue 804), by name. */
 import { ablation } from './ablation';
+import { corpusStudy } from './corpus-study';
 import type { Runner } from './framework';
 import { labAblation, labSimilarity, labSteering } from './lab';
 import { neuronSweep } from './neuron-sweep';
@@ -20,6 +21,7 @@ export const RUNNERS: Runner[] = [
   labSteering,
   labSimilarity,
   sae,
+  corpusStudy,
 ] as unknown as Runner[];
 
 /** Runners by experiment name, including names used by older records. */

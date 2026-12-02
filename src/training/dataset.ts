@@ -95,6 +95,12 @@ export interface PrepareOptions {
    * <|endoftext|> tokens. Otherwise the text is one document and the tail is held out.
    */
   documentSeparator?: string;
+  /**
+   * With `documentSeparator`: hold out exactly the last N documents (instead
+   * of as many as `valFraction` of the characters needs), e.g. a chosen set of
+   * books placed at the end of a corpus (issue 903).
+   */
+  valDocuments?: number;
 }
 
 export interface PreparedDataset {
@@ -110,19 +116,28 @@ export interface PreparedDataset {
     mode: 'tail' | 'documents';
     trainDocuments: number;
     valDocuments: number;
+    /** Share of the cleaned documents' characters held out. */
+    valShare: number;
   };
 }
 
 /** Clean → split → tokenizer (trained on the training part only) → encode. Pure. */
 export function prepareDataset(rawText: string, options: PrepareOptions): PreparedDataset {
-  const { valFraction = 0.1, clean = {}, documentSeparator } = options;
+  const { valFraction = 0.1, clean = {}, documentSeparator, valDocuments } = options;
+  if (valDocuments !== undefined && documentSeparator === undefined)
+    throw new Error('prepareDataset: valDocuments needs a documentSeparator');
   const text = cleanText(rawText, clean);
 
   let trainDocs: string[];
   let valDocs: string[];
   if (documentSeparator !== undefined) {
     const docs = text.split(documentSeparator).filter((d) => d.length > 0);
-    ({ train: trainDocs, val: valDocs } = splitDocuments(docs, valFraction));
+    if (valDocuments !== undefined) {
+      if (!(Number.isInteger(valDocuments) && valDocuments >= 1 && valDocuments < docs.length))
+        throw new RangeError(`valDocuments must be 1..${docs.length - 1}, got ${valDocuments}`);
+      trainDocs = docs.slice(0, docs.length - valDocuments);
+      valDocs = docs.slice(docs.length - valDocuments);
+    } else ({ train: trainDocs, val: valDocs } = splitDocuments(docs, valFraction));
   } else {
     const { train, val } = splitTrainVal(text, valFraction);
     trainDocs = [train];
@@ -171,6 +186,9 @@ export function prepareDataset(rawText: string, options: PrepareOptions): Prepar
       mode: documentSeparator !== undefined ? 'documents' : 'tail',
       trainDocuments: trainDocs.length,
       valDocuments: valDocs.length,
+      valShare:
+        valDocs.reduce((n, d) => n + d.length, 0) /
+        [...trainDocs, ...valDocs].reduce((n, d) => n + d.length, 0),
     },
   };
 }

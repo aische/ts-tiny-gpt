@@ -35,7 +35,8 @@
     "lab": "vite --config web/vite.config.ts",
     "lab:build": "vite build --config web/vite.config.ts",
     "build:wasm": "tsx scripts/build-wasm.ts",
-    "bench:tfjs": "tsx scripts/bench-tfjs.ts"
+    "bench:tfjs": "tsx scripts/bench-tfjs.ts",
+    "corpus": "tsx scripts/corpus.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

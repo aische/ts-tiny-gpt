@@ -17,9 +17,19 @@ import {
 import { Rng } from '../../util/rng';
 import type { ExperimentContext, Runner } from './framework';
 
+interface CaseStudy {
+  layer: number;
+  neuron: number;
+  names: string[];
+  lead: string;
+  randomNeurons: number;
+  seed: string;
+}
+
 const defaults = {
   /** Layers whose neurons are ranked one by one. */
   layers: [0, 3],
+  /** The Shakespeare speaker-name neuron (705); null skips the case study (other corpora, 903). */
   caseStudy: {
     layer: 3,
     neuron: 264,
@@ -27,7 +37,7 @@ const defaults = {
     lead: 'I pray you, sir, what is the matter?\n\n',
     randomNeurons: 20,
     seed: 'random-neurons',
-  },
+  } as CaseStudy | null,
   generation: { prompt: 'TRANIO:\n', maxNewTokens: 80, temperature: 0.8, topK: 40, seed: 7 },
 };
 type Config = typeof defaults;
@@ -103,36 +113,40 @@ async function run(ctx: ExperimentContext, config: Config) {
     );
   }
 
-  ctx.log('case study…');
-  const colon = (hooks: HookSpec[]) =>
-    cs.names.map(
-      (name) =>
-        compareNextToken(model, tokenizer, `${cs.lead}${name}`, hooks, { targets: [':'] })
-          .targets[0]?.ablated as number,
+  const caseStudy = (cs: CaseStudy) => {
+    ctx.log('case study…');
+    const colon = (hooks: HookSpec[]) =>
+      cs.names.map(
+        (name) =>
+          compareNextToken(model, tokenizer, `${cs.lead}${name}`, hooks, { targets: [':'] })
+            .targets[0]?.ablated as number,
+      );
+    const colonBase = colon([]);
+    const colonNeuron = colon([
+      ablateNeurons(cs.layer, [cs.neuron], 'mean', { means: nm(cs.layer) }),
+    ]);
+    const rng = new Rng(cs.seed);
+    const randomNeurons = Array.from({ length: cs.randomNeurons }, () => rng.int(dFF)).filter(
+      (n) => n !== cs.neuron,
     );
-  const colonBase = colon([]);
-  const colonNeuron = colon([
-    ablateNeurons(cs.layer, [cs.neuron], 'mean', { means: nm(cs.layer) }),
-  ]);
-  const rng = new Rng(cs.seed);
-  const randomNeurons = Array.from({ length: cs.randomNeurons }, () => rng.int(dFF)).filter(
-    (n) => n !== cs.neuron,
-  );
-  const colonRandom = randomNeurons.map((n) => {
-    const p = colon([ablateNeurons(cs.layer, [n], 'mean', { means: nm(cs.layer) })]);
-    return {
-      neuron: n,
-      meanDrop: colonBase.reduce((s, b, i) => s + b - (p[i] as number), 0) / p.length,
-    };
-  });
-  const dropNeuron =
-    colonBase.reduce((s, b, i) => s + b - (colonNeuron[i] as number), 0) / colonBase.length;
-  const lossNeuron = lossDiff(
-    model,
-    lossTokens,
-    [ablateNeurons(cs.layer, [cs.neuron], 'mean', { means: nm(cs.layer) })],
-    LOSS,
-  ).diff;
+    const colonRandom = randomNeurons.map((n) => {
+      const p = colon([ablateNeurons(cs.layer, [n], 'mean', { means: nm(cs.layer) })]);
+      return {
+        neuron: n,
+        meanDrop: colonBase.reduce((s, b, i) => s + b - (p[i] as number), 0) / p.length,
+      };
+    });
+    const dropNeuron =
+      colonBase.reduce((s, b, i) => s + b - (colonNeuron[i] as number), 0) / colonBase.length;
+    const lossNeuron = lossDiff(
+      model,
+      lossTokens,
+      [ablateNeurons(cs.layer, [cs.neuron], 'mean', { means: nm(cs.layer) })],
+      LOSS,
+    ).diff;
+    return { colonBase, colonNeuron, randomNeurons, colonRandom, dropNeuron, lossNeuron };
+  };
+  const caseResult = cs ? caseStudy(cs) : null;
 
   ctx.log('generations…');
   const topHead = [...heads].sort((a, b) => b.mean - a.mean)[0] as { layer: number; head: number };
@@ -140,7 +154,7 @@ async function run(ctx: ExperimentContext, config: Config) {
   const topNeuron = neurons[config.layers[0] as number]?.[0]?.label ?? `L${config.layers[0]}N0`;
   const [topL, topN] = topNeuron.slice(1).split('N').map(Number) as [number, number];
   const { prompt, ...genOptions } = config.generation;
-  const caseLabel = `L${cs.layer}N${cs.neuron}`;
+  const caseLabel = cs ? `L${cs.layer}N${cs.neuron}` : '';
   const generations = [
     {
       what: `head L${topHead.layer}H${topHead.head} (mean)`,
@@ -154,10 +168,14 @@ async function run(ctx: ExperimentContext, config: Config) {
       what: `neuron ${topNeuron} (mean)`,
       hooks: [ablateNeurons(topL, [topN], 'mean', { means: nm(topL) })],
     },
-    {
-      what: `neuron ${caseLabel} (mean)`,
-      hooks: [ablateNeurons(cs.layer, [cs.neuron], 'mean', { means: nm(cs.layer) })],
-    },
+    ...(cs
+      ? [
+          {
+            what: `neuron ${caseLabel} (mean)`,
+            hooks: [ablateNeurons(cs.layer, [cs.neuron], 'mean', { means: nm(cs.layer) })],
+          },
+        ]
+      : []),
   ].map((g) => ({
     what: g.what,
     ...generationDiff(model, tokenizer, prompt, g.hooks, genOptions),
@@ -174,12 +192,12 @@ async function run(ctx: ExperimentContext, config: Config) {
         { top: r.slice(0, 15), bottom: r.slice(-5), all: r },
       ]),
     ),
-    caseStudy: {
-      colonBase,
-      colon264: colonNeuron,
-      drop264: dropNeuron,
-      randomDrops: colonRandom,
-      loss264: lossNeuron,
+    caseStudy: caseResult && {
+      colonBase: caseResult.colonBase,
+      colon264: caseResult.colonNeuron,
+      drop264: caseResult.dropNeuron,
+      randomDrops: caseResult.colonRandom,
+      loss264: caseResult.lossNeuron,
     },
     generations,
   };
@@ -230,7 +248,9 @@ Ablation *helps* most: ${r
   })
   .join('\n\n')}
 
-## Case study: neuron ${caseLabel}
+${
+  cs && caseResult
+    ? `## Case study: neuron ${caseLabel}
 
 Does the neuron *cause* the prediction of ":" after a speaker name? Prompt "${JSON.stringify(cs.lead).slice(1, -1)}<NAME>"; probability of ":" next:
 
@@ -238,16 +258,18 @@ ${table(
   ['name', 'intact', `${caseLabel} mean-ablated`],
   cs.names.map((n, i) => [
     n,
-    (colonBase[i] as number).toFixed(4),
-    (colonNeuron[i] as number).toFixed(4),
+    (caseResult.colonBase[i] as number).toFixed(4),
+    (caseResult.colonNeuron[i] as number).toFixed(4),
   ]),
 )}
 
-- **Mean drop for ${caseLabel}:** ${fmt(dropNeuron)}.
-- **Mean drop for ${randomNeurons.length} random layer-${cs.layer} neurons:** median ${fmt(quantiles(colonRandom.map((r) => r.meanDrop)).p50)}, max ${fmt(Math.max(...colonRandom.map((r) => r.meanDrop)))}.
-- **Validation loss** increase from ablating ${caseLabel}: ${fmt(lossNeuron)}.
+- **Mean drop for ${caseLabel}:** ${fmt(caseResult.dropNeuron)}.
+- **Mean drop for ${caseResult.randomNeurons.length} random layer-${cs.layer} neurons:** median ${fmt(quantiles(caseResult.colonRandom.map((r) => r.meanDrop)).p50)}, max ${fmt(Math.max(...caseResult.colonRandom.map((r) => r.meanDrop)))}.
+- **Validation loss** increase from ablating ${caseLabel}: ${fmt(caseResult.lossNeuron)}.
 
-## Generation with and without ablation
+`
+    : ''
+}## Generation with and without ablation
 
 Prompt "${JSON.stringify(prompt).slice(1, -1)}", ${genOptions.maxNewTokens} tokens, temperature ${genOptions.temperature}, top-k ${genOptions.topK}, seed ${genOptions.seed}.
 
@@ -289,7 +311,11 @@ export const ablation: Runner<Config> = {
     return {
       config: {
         layers: c.layers,
-        caseStudy: { ...defaults.caseStudy, names: c.caseStudy.names, lead: c.caseStudy.lead },
+        caseStudy: {
+          ...(defaults.caseStudy as CaseStudy),
+          names: c.caseStudy.names,
+          lead: c.caseStudy.lead,
+        },
         generation: c.generation,
       },
       checkpoint: legacy.checkpoint as string,

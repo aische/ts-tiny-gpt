@@ -1,0 +1,116 @@
+{
+  "format": "tinygpt-experiment",
+  "version": 1,
+  "experiment": "similarity",
+  "runId": "2026-12-02T18-05-20",
+  "createdAt": "2026-12-02T18:05:20.597Z",
+  "git": {
+    "sha": "11a128f2df3384e9a060887d5d3b4e9bf2b6ffb1",
+    "dirty": true
+  },
+  "command": "pnpm exp run similarity --ckpt checkpoints/gb-4k-L4-d128/step-002442",
+  "checkpoint": {
+    "path": "checkpoints/gb-4k-L4-d128/step-002442",
+    "step": 2442,
+    "modelSha256": "e0e17e766983ee4740e0ca17a290a3cc43cf6f0168c36b13cc8310dd89a53fa6"
+  },
+  "dataset": {
+    "dir": "data/prepared/gutenberg-corpus-4k",
+    "manifestHash": "dd1ece001c31003b14f6726bd4ef597222e33f25bc902cbb91fb1d9356fd6bde"
+  },
+  "config": {
+    "related": [
+      [
+        "king",
+        "queen"
+      ],
+      [
+        "dog",
+        "cat"
+      ],
+      [
+        "happy",
+        "joyful"
+      ],
+      [
+        "car",
+        "automobile"
+      ],
+      [
+        "lord",
+        "lady"
+      ],
+      [
+        "father",
+        "mother"
+      ],
+      [
+        "day",
+        "night"
+      ],
+      [
+        "sword",
+        "dagger"
+      ]
+    ],
+    "controls": [
+      [
+        "king",
+        "cat"
+      ],
+      [
+        "dog",
+        "joyful"
+      ],
+      [
+        "happy",
+        "automobile"
+      ],
+      [
+        "queen",
+        "sword"
+      ],
+      [
+        "father",
+        "night"
+      ]
+    ],
+    "contexts": [
+      "I saw the {w} today.",
+      "O, the {w}!",
+      "And there the {w} stood,",
+      "What is the {w}?",
+      "Speak not of the {w}."
+    ],
+    "sentences": [
+      [
+        "The king is dead.",
+        "The queen is dead.",
+        "a word swapped for a related one"
+      ],
+      [
+        "The king is dead.",
+        "Long live the king!",
+        "same topic, different words"
+      ],
+      [
+        "The king is dead.",
+        "Give me some wine.",
+        "unrelated"
+      ],
+      [
+        "I love thee well.",
+        "I hate thee well.",
+        "one word swapped for its opposite"
+      ]
+    ],
+    "randomPairs": 400,
+    "baselineWordCount": 150,
+    "seed": "similarity"
+  },
+  "environment": {
+    "runtime": "node",
+    "engine": "Node 24.22.1 (V8 13.6.233.17-node.58)",
+    "backend": "cpu"
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "description": "Public-domain books from Project Gutenberg (issue 903). Files are fetched from <host>/cache/epub/<id>/pg<id>.txt (gutenberg.pglaf.org, else www.gutenberg.org) and pinned by SHA-256; the Project Gutenberg header and licence footer are stripped. The 'val' books come last in the corpus file and form the validation split.",
+  "books": [
+    {
+      "id": 1342,
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75"
+    },
+    {
+      "id": 158,
+      "title": "Emma",
+      "author": "Jane Austen",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "532b122b4e6a76cc556d6fdcd729b5892f5c4ce4a1b7060b9f832adfad8680dc"
+    },
+    {
+      "id": 161,
+      "title": "Sense and Sensibility",
+      "author": "Jane Austen",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "7bcd77c45cb32fb8d9f89402561270cc6a911c0a4e20667176d5be779fc3974a"
+    },
+    {
+      "id": 105,
+      "title": "Persuasion",
+      "author": "Jane Austen",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "7365e47089a3d63c64b011342bd00e2375cc51ee642dcf9af5aaba75cfd771bc"
+    },
+    {
+      "id": 1260,
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "13414dee2951c3ee731d76d2ffd822016b2479c892162760c5d0eb2aa5fa7631"
+    },
+    {
+      "id": 98,
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "d54c2b80d40a40b982cd88852c6180bb944d95acdb028af3d0e01a1750681784"
+    },
+    {
+      "id": 1400,
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8"
+    },
+    {
+      "id": 730,
+      "title": "Oliver Twist",
+      "author": "Charles Dickens",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "6c37f41a8a253e95eba0f990f61cf60ac2e6d625c306c13027672d67885a6b6a"
+    },
+    {
+      "id": 110,
+      "title": "Tess of the d'Urbervilles",
+      "author": "Thomas Hardy",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "503e08df0ca12fb21f4db9df75cfa97f9ba31b4d136add695b9e3e350b1699b1"
+    },
+    {
+      "id": 174,
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "38f36b510417177aa87a6a24c968e3ec63a447b7df36a9c1a7c5a3f2d9e51547"
+    },
+    {
+      "id": 2554,
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "genre": "novel (translation)",
+      "split": "train",
+      "sha256": "4a84a709a6e355f5fa555c7276c8a90125eb9d06f63bc8663410c3d1297eb688"
+    },
+    {
+      "id": 2701,
+      "title": "Moby Dick",
+      "author": "Herman Melville",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d"
+    },
+    {
+      "id": 74,
+      "title": "The Adventures of Tom Sawyer",
+      "author": "Mark Twain",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "74d77384b123a6360db9ab58463cff8b38df8525fbdc6000c81ee388e1f3cf10"
+    },
+    {
+      "id": 76,
+      "title": "Adventures of Huckleberry Finn",
+      "author": "Mark Twain",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "d617a37aa7ae1e1a93dcde2634db2bccb86824e31e29a55230bdbf77d6872d59"
+    },
+    {
+      "id": 25344,
+      "title": "The Scarlet Letter",
+      "author": "Nathaniel Hawthorne",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "82836a0a74a55163187b1d62e0ee6e6500a9ae2714711dcef28f66780ce5650c"
+    },
+    {
+      "id": 160,
+      "title": "The Awakening",
+      "author": "Kate Chopin",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "31d4577d255806b92c6296419adddd5ca460bdb788743878a09ded1e19f4161a"
+    },
+    {
+      "id": 64317,
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "ce760ec377accd352b41bb8f64504a72d7aa18ab3afb42ded2b56cecacf29e35"
+    },
+    {
+      "id": 219,
+      "title": "Heart of Darkness",
+      "author": "Joseph Conrad",
+      "genre": "novella",
+      "split": "train",
+      "sha256": "1bcdf0a1ac611dd6b70a20d100a07085754da4e90a949d6031717b86cd6d020a"
+    },
+    {
+      "id": 84,
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "genre": "gothic",
+      "split": "train",
+      "sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42"
+    },
+    {
+      "id": 345,
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "genre": "gothic",
+      "split": "train",
+      "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28"
+    },
+    {
+      "id": 43,
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+      "author": "Robert Louis Stevenson",
+      "genre": "gothic",
+      "split": "train",
+      "sha256": "b43448a88391591f9cf82b25553df00faf47a2752a873185fcdd1156eebdb990"
+    },
+    {
+      "id": 36,
+      "title": "The War of the Worlds",
+      "author": "H. G. Wells",
+      "genre": "science fiction",
+      "split": "train",
+      "sha256": "8417469e3ab664749f7b36ebb85799075818207b0380b54c27d07d592a44117d"
+    },
+    {
+      "id": 5230,
+      "title": "The Invisible Man",
+      "author": "H. G. Wells",
+      "genre": "science fiction",
+      "split": "train",
+      "sha256": "28c70e3809ce945efbe5f8681532916a2c4253fee5cca6e1a191707af22280d3"
+    },
+    {
+      "id": 164,
+      "title": "Twenty Thousand Leagues under the Sea",
+      "author": "Jules Verne",
+      "genre": "science fiction (translation)",
+      "split": "train",
+      "sha256": "3562e063ad9027725d1feb2f945e86a0a90804a8ab19f8cb272884c436ebc34f"
+    },
+    {
+      "id": 103,
+      "title": "Around the World in Eighty Days",
+      "author": "Jules Verne",
+      "genre": "adventure (translation)",
+      "split": "train",
+      "sha256": "6f608ea2da50caf73245ad2996e4ee3c02ef1aa2152f7fcfe209df9aa39e7512"
+    },
+    {
+      "id": 120,
+      "title": "Treasure Island",
+      "author": "Robert Louis Stevenson",
+      "genre": "adventure",
+      "split": "train",
+      "sha256": "5bc08275eacea8640b1aa185c645283bb8c564d7b23df6b03437d229b4fc6ebd"
+    },
+    {
+      "id": 829,
+      "title": "Gulliver's Travels",
+      "author": "Jonathan Swift",
+      "genre": "satire",
+      "split": "train",
+      "sha256": "fca36de3de0d8b831b7588cf1df84639ccf4c503172d6444ee61d1c1b2036edd"
+    },
+    {
+      "id": 521,
+      "title": "The Life and Adventures of Robinson Crusoe",
+      "author": "Daniel Defoe",
+      "genre": "adventure",
+      "split": "train",
+      "sha256": "6c5c1dc78db2ecd92905b6dd75779eba2361d7ee38e55300002e5cbedda63778"
+    },
+    {
+      "id": 2852,
+      "title": "The Hound of the Baskervilles",
+      "author": "Arthur Conan Doyle",
+      "genre": "detective",
+      "split": "train",
+      "sha256": "aea75dfb3977a0a0222f838593c45dfbcb1af9fbb7bf5b60b1f13d5e452cbcf7"
+    },
+    {
+      "id": 244,
+      "title": "A Study in Scarlet",
+      "author": "Arthur Conan Doyle",
+      "genre": "detective",
+      "split": "train",
+      "sha256": "8bbec71f9fa9c2acc9afe9be70560ca5f65c1bc95ef5af8252e9097f8d012497"
+    },
+    {
+      "id": 1695,
+      "title": "The Man Who Was Thursday",
+      "author": "G. K. Chesterton",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "16fde29acf764ba5742fd5db8833f424b6b89c0f6e282d518f6c626006faf6e1"
+    },
+    {
+      "id": 11,
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "genre": "children's",
+      "split": "train",
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+    },
+    {
+      "id": 12,
+      "title": "Through the Looking-Glass",
+      "author": "Lewis Carroll",
+      "genre": "children's",
+      "split": "train",
+      "sha256": "e40a38f5da841f9fb6acc557355c447b7c2ccb56a208caf5fcf2b05081f14d42"
+    },
+    {
+      "id": 16,
+      "title": "Peter Pan",
+      "author": "J. M. Barrie",
+      "genre": "children's",
+      "split": "train",
+      "sha256": "6b08714281fe38266a756741e4c62915cda7536c2f78cca501f7fd53f3f445ae"
+    },
+    {
+      "id": 55,
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "genre": "children's",
+      "split": "train",
+      "sha256": "969bffab7740d4d8a0bac332d78bd0152ad4a40a2efc52f06c74a9bb6120be75"
+    },
+    {
+      "id": 45,
+      "title": "Anne of Green Gables",
+      "author": "L. M. Montgomery",
+      "genre": "children's",
+      "split": "train",
+      "sha256": "89a5e9fb2e0bb44562a969785385366f94e1da736aebee7d9cdf459eb0b5f9f6"
+    },
+    {
+      "id": 514,
+      "title": "Little Women",
+      "author": "Louisa May Alcott",
+      "genre": "children's",
+      "split": "train",
+      "sha256": "36831477b339dbcd7e7206119d77e9e58b9727ef3c299d1a1dc4446e1db97850"
+    },
+    {
+      "id": 2591,
+      "title": "Grimms' Fairy Tales",
+      "author": "Jacob and Wilhelm Grimm",
+      "genre": "fairy tales (translation)",
+      "split": "train",
+      "sha256": "377ebb8ca06cd8bc0b1015ddb54766c44f50dece731c53bb030f1cc00f54092a"
+    },
+    {
+      "id": 2814,
+      "title": "Dubliners",
+      "author": "James Joyce",
+      "genre": "short stories",
+      "split": "train",
+      "sha256": "6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c"
+    },
+    {
+      "id": 4217,
+      "title": "A Portrait of the Artist as a Young Man",
+      "author": "James Joyce",
+      "genre": "novel",
+      "split": "train",
+      "sha256": "1bd1403d4877d1bcc7b80df89acd291fec54d6bfb668013187f0ce301428f107"
+    },
+    {
+      "id": 5200,
+      "title": "Metamorphosis",
+      "author": "Franz Kafka",
+      "genre": "novella (translation)",
+      "split": "train",
+      "sha256": "0933283a19a4daaef0d412e8f69c74fae126b0a946cb74b8f3c783a8e869830d"
+    },
+    {
+      "id": 3825,
+      "title": "Pygmalion",
+      "author": "George Bernard Shaw",
+      "genre": "play",
+      "split": "train",
+      "sha256": "bf2518b5c0f1e46e3190ab2e77a0ecb3e35a1e120b233e6cb27134395dff048a"
+    },
+    {
+      "id": 1727,
+      "title": "The Odyssey",
+      "author": "Homer (tr. Samuel Butler)",
+      "genre": "epic (prose translation)",
+      "split": "train",
+      "sha256": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69"
+    },
+    {
+      "id": 8800,
+      "title": "The Divine Comedy",
+      "author": "Dante Alighieri (tr. Longfellow)",
+      "genre": "epic poem (translation)",
+      "split": "train",
+      "sha256": "3a7dd97b5fec82456c58237b33383a593480c2bfe088aeaaa4a519de2a10d39c"
+    },
+    {
+      "id": 23,
+      "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+      "author": "Frederick Douglass",
+      "genre": "memoir",
+      "split": "train",
+      "sha256": "234c15348a66919bad1d534cdd48ee8ddf91f50115a706cbefaa8edd049672fd"
+    },
+    {
+      "id": 15399,
+      "title": "The Interesting Narrative of the Life of Olaudah Equiano",
+      "author": "Olaudah Equiano",
+      "genre": "memoir",
+      "split": "train",
+      "sha256": "0bb6c55d53e1b4cd673e303bd8779bb22aad87b6e40eefa7a4d6e3aa52a1ca47"
+    },
+    {
+      "id": 408,
+      "title": "The Souls of Black Folk",
+      "author": "W. E. B. Du Bois",
+      "genre": "essays",
+      "split": "train",
+      "sha256": "87f8e832484792b761a510b953d67e3835fa46a9f4231a508bfeb914a98559ca"
+    },
+    {
+      "id": 1232,
+      "title": "The Prince",
+      "author": "Niccolò Machiavelli",
+      "genre": "philosophy (translation)",
+      "split": "train",
+      "sha256": "33496a305f7a4b933784fb5aec95f920fbc3d4687794817e4cc444aa6578d2e4"
+    },
+    {
+      "id": 2680,
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "genre": "philosophy (translation)",
+      "split": "train",
+      "sha256": "6977474f82a39dd88a4af31a59504821658174d33c177732c54357e4d680b96c"
+    },
+    {
+      "id": 1497,
+      "title": "The Republic",
+      "author": "Plato",
+      "genre": "philosophy (translation)",
+      "split": "train",
+      "sha256": "3d2e397122881d7737a48fb80e71cddf4c78cda54ceac7e0905fe945dfab48fd"
+    },
+    {
+      "id": 147,
+      "title": "Common Sense",
+      "author": "Thomas Paine",
+      "genre": "politics",
+      "split": "train",
+      "sha256": "9c467182c78bd246ab05ce5bef11c32cb748ebaa5622dedc4bd4c02a8a0fff90"
+    },
+    {
+      "id": 7370,
+      "title": "Second Treatise of Government",
+      "author": "John Locke",
+      "genre": "politics",
+      "split": "train",
+      "sha256": "720196308ba75205761d1a763f6e42d3fb4bec8f8457a77c181f9df3bcf75eb8"
+    },
+    {
+      "id": 1404,
+      "title": "The Federalist Papers",
+      "author": "Alexander Hamilton, John Jay and James Madison",
+      "genre": "politics",
+      "split": "train",
+      "sha256": "0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d"
+    },
+    {
+      "id": 1998,
+      "title": "Thus Spake Zarathustra",
+      "author": "Friedrich Nietzsche",
+      "genre": "philosophy (translation)",
+      "split": "train",
+      "sha256": "0854ebabe235d46c8e5e099418c5189b1df0848898c552009b70d924b9065d05"
+    },
+    {
+      "id": 4363,
+      "title": "Beyond Good and Evil",
+      "author": "Friedrich Nietzsche",
+      "genre": "philosophy (translation)",
+      "split": "train",
+      "sha256": "6ee088f717d3760036086f108c03d57588036c9d344b7d71edbef4e631bd374a"
+    },
+    {
+      "id": 2500,
+      "title": "Siddhartha",
+      "author": "Hermann Hesse",
+      "genre": "novel (translation)",
+      "split": "train",
+      "sha256": "345b21d95cb61c0756d482230ae4cb8c1858a0cef1835e1ba89d18cd471343a3"
+    },
+    {
+      "id": 1661,
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "genre": "detective",
+      "split": "val",
+      "sha256": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0"
+    },
+    {
+      "id": 768,
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë",
+      "genre": "novel",
+      "split": "val",
+      "sha256": "e533fe750589f0421d5d744576315f5c2b9b0d69e981179ea0551bbf134c5e02"
+    },
+    {
+      "id": 113,
+      "title": "The Secret Garden",
+      "author": "Frances Hodgson Burnett",
+      "genre": "children's",
+      "split": "val",
+      "sha256": "40709a2894f0816a97dd8a67d3082cfc4dac31e45b45ee55a908d62e1dd18c23"
+    },
+    {
+      "id": 35,
+      "title": "The Time Machine",
+      "author": "H. G. Wells",
+      "genre": "science fiction",
+      "split": "val",
+      "sha256": "2892e919000e17c83e1dac51b30f4675db50536b644d7579fe8a89bb399a9bdc"
+    },
+    {
+      "id": 844,
+      "title": "The Importance of Being Earnest",
+      "author": "Oscar Wilde",
+      "genre": "play",
+      "split": "val",
+      "sha256": "1b8a58099bb1cdef6a845277a4bacf2f4a268702c165bde30124d4b5105d1851"
+    },
+    {
+      "id": 205,
+      "title": "Walden",
+      "author": "Henry David Thoreau",
+      "genre": "essays",
+      "split": "val",
+      "sha256": "2d9a76a2e3e8195c69430516ebd33c4d0757a53ad432ff6186b7b794e6fe99f9"
+    }
+  ]
+}

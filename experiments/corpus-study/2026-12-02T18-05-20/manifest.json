@@ -1,0 +1,81 @@
+{
+  "format": "tinygpt-experiment",
+  "version": 1,
+  "experiment": "corpus-study",
+  "runId": "2026-12-02T18-05-20",
+  "createdAt": "2026-12-02T18:05:20.512Z",
+  "git": {
+    "sha": "11a128f2df3384e9a060887d5d3b4e9bf2b6ffb1",
+    "dirty": true
+  },
+  "command": "pnpm exp run corpus-study --backend wasm-simd",
+  "config": {
+    "tokenizerRuns": [
+      "gb-2k-L4-d128",
+      "gb-4k-L4-d128",
+      "gb-8k-L4-d128"
+    ],
+    "depthRuns": [
+      "gb-4k-L2-d128",
+      "gb-4k-L4-d128",
+      "gb-4k-L6-d128"
+    ],
+    "widthRuns": [
+      "gb-4k-L4-d64",
+      "gb-4k-L4-d128",
+      "gb-4k-L4-d192"
+    ],
+    "evalBatchSize": 16
+  },
+  "inputs": {
+    "runs": [
+      {
+        "run": "gb-2k-L4-d128",
+        "metricsSha256": "8d3185227d3c23f212752fe234f02ce59855386b2c7a8a736084a06d0561e9e2",
+        "checkpoint": "step-002442",
+        "modelSha256": "dab52eebcc92e8dd1c982be7b1553af62da4b633aab16afb8257539ffb40bd49"
+      },
+      {
+        "run": "gb-4k-L4-d128",
+        "metricsSha256": "383921c0ee70cf7ce25bdd0f9eed51e690d5c16c3fc6313614b7551e2b26d82d",
+        "checkpoint": "step-002442",
+        "modelSha256": "e0e17e766983ee4740e0ca17a290a3cc43cf6f0168c36b13cc8310dd89a53fa6"
+      },
+      {
+        "run": "gb-8k-L4-d128",
+        "metricsSha256": "1691c2d9067253d4e20f8c81ba8e4eddb39b6065aa93dc33a365e1a73e0eb9e6",
+        "checkpoint": "step-002442",
+        "modelSha256": "38a41b21e8e8f08f904ef74919f27c274ed493ca45807e12f1b448f513d273a7"
+      },
+      {
+        "run": "gb-4k-L2-d128",
+        "metricsSha256": "a10befb619bbed0acf32b31f918e64758d885baffe6580f0f974a55052e2a606",
+        "checkpoint": "step-002442",
+        "modelSha256": "f2dca6e9436c0bbd85e0c36c5ab217015e4f04f6e17c336f06759c7356eab2e3"
+      },
+      {
+        "run": "gb-4k-L6-d128",
+        "metricsSha256": "4ca59879e8f94fc24519f51d8f67288bdd87a4f68bc8268988edcb62dc4c8e20",
+        "checkpoint": "step-002442",
+        "modelSha256": "426a5e5dd5f1c05af2d2da1b449d66c61871aefe4c14c5934316d985fe1d328b"
+      },
+      {
+        "run": "gb-4k-L4-d64",
+        "metricsSha256": "a36a7d6390792d6fb3cbec596f5ef13bd8144cee41c89e0e330d8b9b618682f1",
+        "checkpoint": "step-002442",
+        "modelSha256": "3b1a969057cce2afe5691d99d5072cd3ad9185a599d1b945db6d9146a1bd4d28"
+      },
+      {
+        "run": "gb-4k-L4-d192",
+        "metricsSha256": "0bd0a62fa26287549c26933acb30641515ada733cbfcb73536854739a058e585",
+        "checkpoint": "step-002442",
+        "modelSha256": "7b80c3db724edbcd0f0eeb81295f838fded62f576fa57e623ba1591aba605624"
+      }
+    ]
+  },
+  "environment": {
+    "runtime": "node",
+    "engine": "Node 24.22.1 (V8 13.6.233.17-node.58)",
+    "backend": "wasm-simd"
+  }
+}

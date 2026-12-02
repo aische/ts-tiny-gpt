@@ -1,0 +1,111 @@
+{
+  "format": "tinygpt-experiment",
+  "version": 1,
+  "experiment": "steering",
+  "runId": "2026-12-02T18-05-24",
+  "createdAt": "2026-12-02T18:05:24.957Z",
+  "git": {
+    "sha": "11a128f2df3384e9a060887d5d3b4e9bf2b6ffb1",
+    "dirty": true
+  },
+  "command": "pnpm exp run steering --ckpt checkpoints/gb-4k-L4-d128/step-002442",
+  "checkpoint": {
+    "path": "checkpoints/gb-4k-L4-d128/step-002442",
+    "step": 2442,
+    "modelSha256": "e0e17e766983ee4740e0ca17a290a3cc43cf6f0168c36b13cc8310dd89a53fa6"
+  },
+  "dataset": {
+    "dir": "data/prepared/gutenberg-corpus-4k",
+    "manifestHash": "dd1ece001c31003b14f6726bd4ef597222e33f25bc902cbb91fb1d9356fd6bde"
+  },
+  "config": {
+    "love": [
+      "My love is sweet as summer breath.",
+      "Thy gentle heart hath won my heart.",
+      "O fair beloved, kiss me once again.",
+      "Her eyes are bright with tender love.",
+      "I love thee more than words can tell.",
+      "Sweet lady, my heart is thine.",
+      "Come, gentle love, and rest with me.",
+      "His love for her was true and fair.",
+      "With kisses sweet I woo thee, love.",
+      "My dearest love, be kind to me.",
+      "Fair maid, thy beauty steals my heart.",
+      "Love sighs and sings of her delight."
+    ],
+    "war": [
+      "To arms! The enemy is at the gate.",
+      "Draw thy sword and fight, thou villain.",
+      "The battle rages and the soldiers fall.",
+      "Blood and death upon the bloody field.",
+      "Our army marches to the war at dawn.",
+      "Strike him down with sword and spear.",
+      "The drums of war call every soldier forth.",
+      "He fell in battle, slain by his foe.",
+      "Let slaughter rule this cruel day.",
+      "The soldiers fight with fury and with fire.",
+      "Arm, arm! the foe comes on apace.",
+      "With fire and sword we shall destroy them."
+    ],
+    "loveWords": [
+      " love",
+      " sweet",
+      " heart",
+      " fair",
+      " gentle",
+      " kiss",
+      " beauty",
+      " lady",
+      " dear"
+    ],
+    "warWords": [
+      " sword",
+      " blood",
+      " war",
+      " death",
+      " battle",
+      " soldiers",
+      " enemy",
+      " fight",
+      " foe",
+      " arms"
+    ],
+    "prompts": [
+      "And then he spoke of",
+      "I tell thee, sir, the",
+      "What news? The",
+      "O, my",
+      "Now let us speak of",
+      "Thou art a",
+      "She said that",
+      "Here comes the"
+    ],
+    "scales": [
+      0,
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "generation": {
+      "prompt": "\n",
+      "maxNewTokens": 60,
+      "temperature": 0.8,
+      "topK": 40,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "environment": {
+    "runtime": "node",
+    "engine": "Node 24.22.1 (V8 13.6.233.17-node.58)",
+    "backend": "cpu"
+  }
+}

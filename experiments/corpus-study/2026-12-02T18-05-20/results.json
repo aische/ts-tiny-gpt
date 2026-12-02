@@ -1,0 +1,613 @@
+{
+  "units": "bitsPerByte: bits per UTF-8 byte of validation text (book separators not counted); valLoss: nats per token",
+  "validation": {
+    "books": 6,
+    "note": "the whole validation split; the training curves use its first tokens only"
+  },
+  "runs": [
+    {
+      "run": "gb-2k-L4-d128",
+      "vocab": 2000,
+      "layers": 4,
+      "dModel": 128,
+      "params": 1065728,
+      "nonEmbeddingParams": 793344,
+      "trainingFlops": 35213681885184,
+      "tokens": 5001216,
+      "trainingSeconds": 2868,
+      "tokensPerSecond": 1744,
+      "valTokens": 879360,
+      "valBytes": 2620672,
+      "bytesPerToken": 2.9799,
+      "valLoss": 4.018862943774227,
+      "bitsPerToken": 5.797993638995498,
+      "bitsPerByte": 1.945668338468151,
+      "finalTrainLoss": 3.8917579650878906,
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "bitsPerByte": 3.681
+        },
+        {
+          "step": 250,
+          "tokens": 512000,
+          "bitsPerByte": 2.3854
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "bitsPerByte": 2.2397
+        },
+        {
+          "step": 750,
+          "tokens": 1536000,
+          "bitsPerByte": 2.1279
+        },
+        {
+          "step": 1000,
+          "tokens": 2048000,
+          "bitsPerByte": 2.0543
+        },
+        {
+          "step": 1250,
+          "tokens": 2560000,
+          "bitsPerByte": 1.9999
+        },
+        {
+          "step": 1500,
+          "tokens": 3072000,
+          "bitsPerByte": 1.962
+        },
+        {
+          "step": 1750,
+          "tokens": 3584000,
+          "bitsPerByte": 1.927
+        },
+        {
+          "step": 2000,
+          "tokens": 4096000,
+          "bitsPerByte": 1.8933
+        },
+        {
+          "step": 2250,
+          "tokens": 4608000,
+          "bitsPerByte": 1.8777
+        },
+        {
+          "step": 2442,
+          "tokens": 5001216,
+          "bitsPerByte": 1.8675
+        }
+      ]
+    },
+    {
+      "run": "gb-4k-L4-d128",
+      "vocab": 4000,
+      "layers": 4,
+      "dModel": 128,
+      "params": 1321728,
+      "nonEmbeddingParams": 793344,
+      "trainingFlops": 42895549661184,
+      "tokens": 5001216,
+      "trainingSeconds": 2478,
+      "tokensPerSecond": 2018,
+      "valTokens": 789632,
+      "valBytes": 2620672,
+      "bytesPerToken": 3.3185,
+      "valLoss": 4.333474908699806,
+      "bitsPerToken": 6.251882760597963,
+      "bitsPerByte": 1.8839726470905123,
+      "finalTrainLoss": 4.277736186981201,
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "bitsPerByte": 3.5855
+        },
+        {
+          "step": 250,
+          "tokens": 512000,
+          "bitsPerByte": 2.2578
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "bitsPerByte": 2.1273
+        },
+        {
+          "step": 750,
+          "tokens": 1536000,
+          "bitsPerByte": 2.0279
+        },
+        {
+          "step": 1000,
+          "tokens": 2048000,
+          "bitsPerByte": 1.9661
+        },
+        {
+          "step": 1250,
+          "tokens": 2560000,
+          "bitsPerByte": 1.9144
+        },
+        {
+          "step": 1500,
+          "tokens": 3072000,
+          "bitsPerByte": 1.8709
+        },
+        {
+          "step": 1750,
+          "tokens": 3584000,
+          "bitsPerByte": 1.8413
+        },
+        {
+          "step": 2000,
+          "tokens": 4096000,
+          "bitsPerByte": 1.8184
+        },
+        {
+          "step": 2250,
+          "tokens": 4608000,
+          "bitsPerByte": 1.8027
+        },
+        {
+          "step": 2442,
+          "tokens": 5001216,
+          "bitsPerByte": 1.7937
+        }
+      ]
+    },
+    {
+      "run": "gb-8k-L4-d128",
+      "vocab": 8000,
+      "layers": 4,
+      "dModel": 128,
+      "params": 1833728,
+      "nonEmbeddingParams": 793344,
+      "trainingFlops": 58259285213184,
+      "tokens": 5001216,
+      "trainingSeconds": 5254,
+      "tokensPerSecond": 952,
+      "valTokens": 726912,
+      "valBytes": 2620672,
+      "bytesPerToken": 3.6046,
+      "valLoss": 4.626551237087851,
+      "bitsPerToken": 6.674702526165341,
+      "bitsPerByte": 1.8517040581949928,
+      "finalTrainLoss": 4.762899398803711,
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "bitsPerByte": 3.5807
+        },
+        {
+          "step": 250,
+          "tokens": 512000,
+          "bitsPerByte": 2.1473
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "bitsPerByte": 2.0315
+        },
+        {
+          "step": 750,
+          "tokens": 1536000,
+          "bitsPerByte": 1.965
+        },
+        {
+          "step": 1000,
+          "tokens": 2048000,
+          "bitsPerByte": 1.8978
+        },
+        {
+          "step": 1250,
+          "tokens": 2560000,
+          "bitsPerByte": 1.8574
+        },
+        {
+          "step": 1500,
+          "tokens": 3072000,
+          "bitsPerByte": 1.8167
+        },
+        {
+          "step": 1750,
+          "tokens": 3584000,
+          "bitsPerByte": 1.7927
+        },
+        {
+          "step": 2000,
+          "tokens": 4096000,
+          "bitsPerByte": 1.7704
+        },
+        {
+          "step": 2250,
+          "tokens": 4608000,
+          "bitsPerByte": 1.7583
+        },
+        {
+          "step": 2442,
+          "tokens": 5001216,
+          "bitsPerByte": 1.7514
+        }
+      ]
+    },
+    {
+      "run": "gb-4k-L2-d128",
+      "vocab": 4000,
+      "layers": 2,
+      "dModel": 128,
+      "params": 925184,
+      "nonEmbeddingParams": 396800,
+      "trainingFlops": 29129642606592,
+      "tokens": 5001216,
+      "trainingSeconds": 1621,
+      "tokensPerSecond": 3086,
+      "valTokens": 789632,
+      "valBytes": 2620672,
+      "bytesPerToken": 3.3185,
+      "valLoss": 4.393184153723318,
+      "bitsPerToken": 6.338024992288609,
+      "bitsPerByte": 1.9099311646249946,
+      "finalTrainLoss": 4.339820384979248,
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "bitsPerByte": 3.5866
+        },
+        {
+          "step": 250,
+          "tokens": 512000,
+          "bitsPerByte": 2.2489
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "bitsPerByte": 2.1227
+        },
+        {
+          "step": 750,
+          "tokens": 1536000,
+          "bitsPerByte": 2.0308
+        },
+        {
+          "step": 1000,
+          "tokens": 2048000,
+          "bitsPerByte": 1.9822
+        },
+        {
+          "step": 1250,
+          "tokens": 2560000,
+          "bitsPerByte": 1.9431
+        },
+        {
+          "step": 1500,
+          "tokens": 3072000,
+          "bitsPerByte": 1.8966
+        },
+        {
+          "step": 1750,
+          "tokens": 3584000,
+          "bitsPerByte": 1.866
+        },
+        {
+          "step": 2000,
+          "tokens": 4096000,
+          "bitsPerByte": 1.8457
+        },
+        {
+          "step": 2250,
+          "tokens": 4608000,
+          "bitsPerByte": 1.8285
+        },
+        {
+          "step": 2442,
+          "tokens": 5001216,
+          "bitsPerByte": 1.8198
+        }
+      ]
+    },
+    {
+      "run": "gb-4k-L6-d128",
+      "vocab": 4000,
+      "layers": 6,
+      "dModel": 128,
+      "params": 1718272,
+      "nonEmbeddingParams": 1189888,
+      "trainingFlops": 56661456715776,
+      "tokens": 5001216,
+      "trainingSeconds": 3328,
+      "tokensPerSecond": 1503,
+      "valTokens": 789632,
+      "valBytes": 2620672,
+      "bytesPerToken": 3.3185,
+      "valLoss": 4.311954538562074,
+      "bitsPerToken": 6.220835429322163,
+      "bitsPerByte": 1.874616693831534,
+      "finalTrainLoss": 4.24402379989624,
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "bitsPerByte": 3.5872
+        },
+        {
+          "step": 250,
+          "tokens": 512000,
+          "bitsPerByte": 2.2699
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "bitsPerByte": 2.1326
+        },
+        {
+          "step": 750,
+          "tokens": 1536000,
+          "bitsPerByte": 2.0299
+        },
+        {
+          "step": 1000,
+          "tokens": 2048000,
+          "bitsPerByte": 1.965
+        },
+        {
+          "step": 1250,
+          "tokens": 2560000,
+          "bitsPerByte": 1.9088
+        },
+        {
+          "step": 1500,
+          "tokens": 3072000,
+          "bitsPerByte": 1.8681
+        },
+        {
+          "step": 1750,
+          "tokens": 3584000,
+          "bitsPerByte": 1.8324
+        },
+        {
+          "step": 2000,
+          "tokens": 4096000,
+          "bitsPerByte": 1.8099
+        },
+        {
+          "step": 2250,
+          "tokens": 4608000,
+          "bitsPerByte": 1.793
+        },
+        {
+          "step": 2442,
+          "tokens": 5001216,
+          "bitsPerByte": 1.783
+        }
+      ]
+    },
+    {
+      "run": "gb-4k-L4-d64",
+      "vocab": 4000,
+      "layers": 4,
+      "dModel": 64,
+      "params": 464256,
+      "nonEmbeddingParams": 200064,
+      "trainingFlops": 15548100378624,
+      "tokens": 5001216,
+      "trainingSeconds": 1232,
+      "tokensPerSecond": 4058,
+      "valTokens": 789632,
+      "valBytes": 2620672,
+      "bytesPerToken": 3.3185,
+      "valLoss": 4.55278705402757,
+      "bitsPerToken": 6.568283305069049,
+      "bitsPerByte": 1.9793183204074984,
+      "finalTrainLoss": 4.53996467590332,
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "bitsPerByte": 3.587
+        },
+        {
+          "step": 250,
+          "tokens": 512000,
+          "bitsPerByte": 2.3074
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "bitsPerByte": 2.2004
+        },
+        {
+          "step": 750,
+          "tokens": 1536000,
+          "bitsPerByte": 2.1018
+        },
+        {
+          "step": 1000,
+          "tokens": 2048000,
+          "bitsPerByte": 2.0451
+        },
+        {
+          "step": 1250,
+          "tokens": 2560000,
+          "bitsPerByte": 1.9939
+        },
+        {
+          "step": 1500,
+          "tokens": 3072000,
+          "bitsPerByte": 1.9618
+        },
+        {
+          "step": 1750,
+          "tokens": 3584000,
+          "bitsPerByte": 1.9336
+        },
+        {
+          "step": 2000,
+          "tokens": 4096000,
+          "bitsPerByte": 1.913
+        },
+        {
+          "step": 2250,
+          "tokens": 4608000,
+          "bitsPerByte": 1.8992
+        },
+        {
+          "step": 2442,
+          "tokens": 5001216,
+          "bitsPerByte": 1.8933
+        }
+      ]
+    },
+    {
+      "run": "gb-4k-L4-d192",
+      "vocab": 4000,
+      "layers": 4,
+      "dModel": 192,
+      "params": 2572416,
+      "nonEmbeddingParams": 1779840,
+      "trainingFlops": 82042347847680,
+      "tokens": 5001216,
+      "trainingSeconds": 5157,
+      "tokensPerSecond": 970,
+      "valTokens": 789632,
+      "valBytes": 2620672,
+      "bytesPerToken": 3.3185,
+      "valLoss": 4.2606900249622806,
+      "bitsPerToken": 6.146876369778156,
+      "bitsPerByte": 1.8523295124301797,
+      "finalTrainLoss": 4.150973320007324,
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "bitsPerByte": 3.5894
+        },
+        {
+          "step": 250,
+          "tokens": 512000,
+          "bitsPerByte": 2.2421
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "bitsPerByte": 2.1023
+        },
+        {
+          "step": 750,
+          "tokens": 1536000,
+          "bitsPerByte": 2.0023
+        },
+        {
+          "step": 1000,
+          "tokens": 2048000,
+          "bitsPerByte": 1.9464
+        },
+        {
+          "step": 1250,
+          "tokens": 2560000,
+          "bitsPerByte": 1.8852
+        },
+        {
+          "step": 1500,
+          "tokens": 3072000,
+          "bitsPerByte": 1.8449
+        },
+        {
+          "step": 1750,
+          "tokens": 3584000,
+          "bitsPerByte": 1.8133
+        },
+        {
+          "step": 2000,
+          "tokens": 4096000,
+          "bitsPerByte": 1.7893
+        },
+        {
+          "step": 2250,
+          "tokens": 4608000,
+          "bitsPerByte": 1.7726
+        },
+        {
+          "step": 2442,
+          "tokens": 5001216,
+          "bitsPerByte": 1.7612
+        }
+      ]
+    }
+  ],
+  "tokenizer": [
+    {
+      "run": "gb-2k-L4-d128",
+      "vocab": 2000,
+      "params": 1065728,
+      "bytesPerToken": 2.9799,
+      "valLoss": 4.018862943774227,
+      "bitsPerByte": 1.945668338468151
+    },
+    {
+      "run": "gb-4k-L4-d128",
+      "vocab": 4000,
+      "params": 1321728,
+      "bytesPerToken": 3.3185,
+      "valLoss": 4.333474908699806,
+      "bitsPerByte": 1.8839726470905123
+    },
+    {
+      "run": "gb-8k-L4-d128",
+      "vocab": 8000,
+      "params": 1833728,
+      "bytesPerToken": 3.6046,
+      "valLoss": 4.626551237087851,
+      "bitsPerByte": 1.8517040581949928
+    }
+  ],
+  "depth": [
+    {
+      "run": "gb-4k-L2-d128",
+      "layers": 2,
+      "params": 925184,
+      "trainingFlops": 29129642606592,
+      "bitsPerByte": 1.9099311646249946
+    },
+    {
+      "run": "gb-4k-L4-d128",
+      "layers": 4,
+      "params": 1321728,
+      "trainingFlops": 42895549661184,
+      "bitsPerByte": 1.8839726470905123
+    },
+    {
+      "run": "gb-4k-L6-d128",
+      "layers": 6,
+      "params": 1718272,
+      "trainingFlops": 56661456715776,
+      "bitsPerByte": 1.874616693831534
+    }
+  ],
+  "width": [
+    {
+      "run": "gb-4k-L4-d64",
+      "dModel": 64,
+      "params": 464256,
+      "trainingFlops": 15548100378624,
+      "bitsPerByte": 1.9793183204074984
+    },
+    {
+      "run": "gb-4k-L4-d128",
+      "dModel": 128,
+      "params": 1321728,
+      "trainingFlops": 42895549661184,
+      "bitsPerByte": 1.8839726470905123
+    },
+    {
+      "run": "gb-4k-L4-d192",
+      "dModel": 192,
+      "params": 2572416,
+      "trainingFlops": 82042347847680,
+      "bitsPerByte": 1.8523295124301797
+    }
+  ]
+}

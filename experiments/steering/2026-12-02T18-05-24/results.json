@@ -1,0 +1,451 @@
+{
+  "seconds": 57.8,
+  "baseLoss": 4.6682963371276855,
+  "baseMass": {
+    "love": 0.014535483136667728,
+    "war": 0.002799552254825417
+  },
+  "sweep": [
+    {
+      "layer": 0,
+      "site": "blocks.0.hook_resid_post",
+      "norm": 5.436635557611495,
+      "activationNorm": 29.90553607177219,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.09089680827930602,
+          "steered": {
+            "love": 0.020243721220143063,
+            "war": 0.00263835629426697,
+            "loss": 0.04029083251953125
+          },
+          "random": {
+            "love": 0.014073178711676041,
+            "war": 0.002499487275472097,
+            "loss": 0.035433292388916016
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.18179361655861204,
+          "steered": {
+            "love": 0.026371223254143226,
+            "war": 0.0024021581341509735,
+            "loss": 0.12449789047241211
+          },
+          "random": {
+            "love": 0.013289421535927291,
+            "war": 0.002212852513881653,
+            "loss": 0.1107635498046875
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.3635872331172241,
+          "steered": {
+            "love": 0.03828749394856029,
+            "war": 0.0018704045391665502,
+            "loss": 0.3999614715576172
+          },
+          "random": {
+            "love": 0.010866263874434288,
+            "war": 0.0015320832427944998,
+            "loss": 0.32798337936401367
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 0.7271744662344481,
+          "steered": {
+            "love": 0.055027547671488854,
+            "war": 0.0011144005849037842,
+            "loss": 1.176867961883545
+          },
+          "random": {
+            "love": 0.005177952700480672,
+            "war": 0.00048778884672820823,
+            "loss": 0.94091796875
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 1.4543489324688963,
+          "steered": {
+            "love": 0.06232409355876917,
+            "war": 0.0006413729940710837,
+            "loss": 2.474074363708496
+          },
+          "random": {
+            "love": 0.0008672841700134962,
+            "war": 0.00008130209666817686,
+            "loss": 2.325766086578369
+          }
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "site": "blocks.1.hook_resid_post",
+      "norm": 6.395710758643651,
+      "activationNorm": 43.06236123136001,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.0742610318589079,
+          "steered": {
+            "love": 0.02097583079031203,
+            "war": 0.0026319395831759756,
+            "loss": 0.0413975715637207
+          },
+          "random": {
+            "love": 0.015512446569652127,
+            "war": 0.002820184723839987,
+            "loss": 0.00839996337890625
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.1485220637178158,
+          "steered": {
+            "love": 0.028268573955224835,
+            "war": 0.00240551919358472,
+            "loss": 0.12347745895385742
+          },
+          "random": {
+            "love": 0.016060955073279155,
+            "war": 0.0028188051815227094,
+            "loss": 0.03646421432495117
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.2970441274356316,
+          "steered": {
+            "love": 0.043733181212629486,
+            "war": 0.0019156822282540356,
+            "loss": 0.38208627700805664
+          },
+          "random": {
+            "love": 0.015580132907349354,
+            "war": 0.0027339218524045725,
+            "loss": 0.15635061264038086
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 0.5940882548712632,
+          "steered": {
+            "love": 0.07002659219018986,
+            "war": 0.0012135790852892624,
+            "loss": 1.0954313278198242
+          },
+          "random": {
+            "love": 0.011020008161177146,
+            "war": 0.002319891395634068,
+            "loss": 0.6019420623779297
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 1.1881765097425263,
+          "steered": {
+            "love": 0.09858397774669662,
+            "war": 0.0007548688444629125,
+            "loss": 2.2878198623657227
+          },
+          "random": {
+            "love": 0.00529968540984916,
+            "war": 0.0016440454269306983,
+            "loss": 1.5036592483520508
+          }
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "site": "blocks.2.hook_resid_post",
+      "norm": 7.832843935951432,
+      "activationNorm": 40.382835449615506,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.09698234223453978,
+          "steered": {
+            "love": 0.020429988478692155,
+            "war": 0.0027003134131221847,
+            "loss": 0.03128814697265625
+          },
+          "random": {
+            "love": 0.01536812585837053,
+            "war": 0.0027182852923557962,
+            "loss": -0.003738880157470703
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.19396468446907955,
+          "steered": {
+            "love": 0.026997579464386634,
+            "war": 0.002527628738672778,
+            "loss": 0.10030460357666016
+          },
+          "random": {
+            "love": 0.015732931327030242,
+            "war": 0.0026184210112253714,
+            "loss": 0.020217418670654297
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.3879293689381591,
+          "steered": {
+            "love": 0.04057513590701353,
+            "war": 0.002114335992439387,
+            "loss": 0.33642578125
+          },
+          "random": {
+            "love": 0.014911073544708402,
+            "war": 0.002388725939736577,
+            "loss": 0.15125799179077148
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 0.7758587378763182,
+          "steered": {
+            "love": 0.06204344310905428,
+            "war": 0.0014813804953209028,
+            "loss": 0.9990639686584473
+          },
+          "random": {
+            "love": 0.010144893314768836,
+            "war": 0.0019478097512810202,
+            "loss": 0.6204280853271484
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 1.5517174757526364,
+          "steered": {
+            "love": 0.076877788971878,
+            "war": 0.0010032745830097585,
+            "loss": 2.116703987121582
+          },
+          "random": {
+            "love": 0.0047837728084623105,
+            "war": 0.0014378314990947767,
+            "loss": 1.5032477378845215
+          }
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "site": "blocks.3.hook_resid_post",
+      "norm": 9.247597823223902,
+      "activationNorm": 38.76388992611145,
+      "rows": [
+        {
+          "scale": 0,
+          "relativePush": 0,
+          "steered": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          },
+          "random": {
+            "love": 0.014535483136667728,
+            "war": 0.002799552254825417,
+            "loss": 0
+          }
+        },
+        {
+          "scale": 0.5,
+          "relativePush": 0.11928108660986958,
+          "steered": {
+            "love": 0.020195712124316735,
+            "war": 0.0027285373643973244,
+            "loss": 0.031355857849121094
+          },
+          "random": {
+            "love": 0.011993569828281838,
+            "war": 0.00290290536274705,
+            "loss": 0.027396202087402344
+          }
+        },
+        {
+          "scale": 1,
+          "relativePush": 0.23856217321973916,
+          "steered": {
+            "love": 0.02661568427221202,
+            "war": 0.0026266846811979798,
+            "loss": 0.09946966171264648
+          },
+          "random": {
+            "love": 0.009763654720027994,
+            "war": 0.003005239930166484,
+            "loss": 0.08706378936767578
+          }
+        },
+        {
+          "scale": 2,
+          "relativePush": 0.4771243464394783,
+          "steered": {
+            "love": 0.04047227243824997,
+            "war": 0.0023640668202066363,
+            "loss": 0.3258376121520996
+          },
+          "random": {
+            "love": 0.006573128904269439,
+            "war": 0.0031598886955725007,
+            "loss": 0.27774906158447266
+          }
+        },
+        {
+          "scale": 4,
+          "relativePush": 0.9542486928789566,
+          "steered": {
+            "love": 0.06575101071954415,
+            "war": 0.0018341193467774583,
+            "loss": 0.9925484657287598
+          },
+          "random": {
+            "love": 0.00366813299165985,
+            "war": 0.0031639778429279394,
+            "loss": 0.7859911918640137
+          }
+        },
+        {
+          "scale": 8,
+          "relativePush": 1.9084973857579133,
+          "steered": {
+            "love": 0.08686157182795078,
+            "war": 0.0012368444366430116,
+            "loss": 2.2698941230773926
+          },
+          "random": {
+            "love": 0.002073009550669658,
+            "war": 0.0026930148971816745,
+            "loss": 1.7250456809997559
+          }
+        }
+      ]
+    }
+  ],
+  "generationLayer": 1,
+  "generation": [
+    {
+      "condition": "no steering",
+      "lovePer1000": 2.7777777777777777,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "\n“I’d know, if I wanted it to hear the bones; the time I was at the\ndone poured of a stalestin, and for a foating luggling like a dus,\nand the dying stufflends"
+    },
+    {
+      "condition": "toward love, scale 2",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "\n“I have a little of my eyes too?”\n\n“I wish I’m very well.”\n\n\n“She does not be so much more.”\n\n“I have a bad idea, you like what you know. I am not. I say her. I\nyou"
+    },
+    {
+      "condition": "toward war, scale 2",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "he had to the fulfle. Without the wall, a green fipel of the\ncor in the greense, and the sunp of the sea, the\nOf the bore the shore. Thesey of the fasuries of the\np"
+    },
+    {
+      "condition": "random, scale 2",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "\n“O I’m a good manage,” he says, and looked as a man in, he\nforne’s geathed his head, and as he was, but I’d’ll see it.\n\n“I’ll take you,” he said"
+    },
+    {
+      "condition": "toward love, scale 4",
+      "lovePer1000": 16.666666666666668,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "\n“I said, you not like to write?”; when I was sure of\ns you have been in the very well.” she would, you say—I was to go\n\n\nknow so, you?” but not like to have not to you a friend.”\n\n\n_"
+    },
+    {
+      "condition": "toward war, scale 4",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "orseorarrain, in the sky’eating,\nwith theeatorassendea of Speror, of The Catratroe,\nThe Aces of Inuticuinghapitorseousicant, in"
+    },
+    {
+      "condition": "random, scale 4",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "\nHe was to and he he would be glad for he saw he\npassed, and he was so he’d as it came to the she came for he\nhe said and he and they went and he had come to go and he’d\nlane for it was he was"
+    },
+    {
+      "condition": "toward love, scale 8",
+      "lovePer1000": 86.11111111111111,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "s she so I have not to know that... think you dear?\nshe have\n\n“ should do you you you know but Miss?”\n\n think she do you will do and I\n really think. you?” do not your she I am you\n\n you dear dear mothers her"
+    },
+    {
+      "condition": "toward war, scale 8",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "orseorororseorseorantsouricatediiatedueanoranicorupatoreourutoatseentoruatseioiatedsefananumesanuhaatoroasseoreseseoric"
+    },
+    {
+      "condition": "random, scale 8",
+      "lovePer1000": 0,
+      "warPer1000": 0,
+      "tokens": 360,
+      "sample": "or’ll he he’n’ and ain’ll they’d help he\nst he’’er he he’’ but he he’’ it’n’’d he and now’d’ he but he’in’ he’n’’ for it’ and he"
+    }
+  ]
+}

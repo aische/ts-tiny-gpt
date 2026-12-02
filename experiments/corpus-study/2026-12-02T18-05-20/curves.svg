@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580" font-family="system-ui, -apple-system, sans-serif" font-size="12" role="img" aria-label="Validation bits per byte during training">
+<style>
+  .bg { fill: #ffffff } .text { fill: #191919 } .muted { fill: #666666 } .grid { stroke: #e6e6e6 } .axis { stroke: #c2c2c2 }
+  .s1 { stroke: #257de0; fill: #257de0 } .s2 { stroke: #f47230; fill: #f47230 } .s3 { stroke: #00b894; fill: #00b894 }
+  .s4 { stroke: #f2a600; fill: #f2a600 } .s5 { stroke: #ee7fac; fill: #ee7fac } .ring { stroke: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #191919 } .text { fill: #efefef } .muted { fill: #9c9c9c } .grid { stroke: #333333 } .axis { stroke: #474747 }
+    .s1 { stroke: #338ced; fill: #338ced } .s2 { stroke: #e76624; fill: #e76624 } .s3 { stroke: #00a888; fill: #00a888 }
+    .s4 { stroke: #d28e05; fill: #d28e05 } .s5 { stroke: #e24d8b; fill: #e24d8b } .ring { stroke: #191919 }
+  }
+</style>
+<rect class="bg" width="640" height="580"/>
+<text class="text" x="60" y="20" font-weight="600">Tokenizer (4 layers, d_model 128)</text>
+<line class="grid" x1="60" x2="520" y1="210.3046783625731" y2="210.3046783625731"/><text class="muted" x="52" y="214.3046783625731" text-anchor="end">1.8</text>
+<line class="grid" x1="60" x2="520" y1="150.07076023391818" y2="150.07076023391818"/><text class="muted" x="52" y="154.07076023391818" text-anchor="end">2.0</text>
+<line class="grid" x1="60" x2="520" y1="89.83684210526314" y2="89.83684210526314"/><text class="muted" x="52" y="93.83684210526314" text-anchor="end">2.2</text>
+<line class="axis" x1="60" x2="520" y1="240" y2="240"/>
+<text class="muted" x="60" y="256" text-anchor="middle">0</text>
+<text class="muted" x="151.97763104013103" y="256" text-anchor="middle">1M</text>
+<text class="muted" x="243.9552620802621" y="256" text-anchor="middle">2M</text>
+<text class="muted" x="335.93289312039315" y="256" text-anchor="middle">3M</text>
+<text class="muted" x="427.9105241605242" y="256" text-anchor="middle">4M</text>
+<text class="muted" x="519.8881552006551" y="256" text-anchor="middle">5M</text>
+<path class="s1" d="M107.1,34.0L154.2,77.9L201.3,111.6L248.4,133.7L295.5,150.1L342.6,161.5L389.6,172.1L436.7,182.2L483.8,186.9L520.0,190.0" style="fill:none" stroke-width="2"><title>vocab 2k</title></path>
+<path class="s2" d="M107.1,72.4L154.2,111.7L201.3,141.7L248.4,160.3L295.5,175.9L342.6,189.0L389.6,197.9L436.7,204.8L483.8,209.5L520.0,212.2" style="fill:none" stroke-width="2"><title>vocab 4k</title></path>
+<path class="s3" d="M107.1,105.7L154.2,140.6L201.3,160.6L248.4,180.9L295.5,193.0L342.6,205.3L389.6,212.5L436.7,219.2L483.8,222.9L520.0,224.9" style="fill:none" stroke-width="2"><title>vocab 8k</title></path>
+<circle class="s1" cx="526" cy="185.9757309941521" r="4"/><text class="text" x="534" y="189.9757309941521">vocab 2k 1.87</text>
+<circle class="s2" cx="526" cy="208.20204678362572" r="4"/><text class="text" x="534" y="212.20204678362572">vocab 4k 1.79</text>
+<circle class="s3" cx="526" cy="221.20204678362572" r="4"/><text class="text" x="534" y="225.20204678362572">vocab 8k 1.75</text>
+<text class="text" x="60" y="300" font-weight="600">Scaling (vocabulary 4k)</text>
+<line class="grid" x1="60" x2="520" y1="490.3046783625731" y2="490.3046783625731"/><text class="muted" x="52" y="494.3046783625731" text-anchor="end">1.8</text>
+<line class="grid" x1="60" x2="520" y1="430.0707602339182" y2="430.0707602339182"/><text class="muted" x="52" y="434.0707602339182" text-anchor="end">2.0</text>
+<line class="grid" x1="60" x2="520" y1="369.83684210526314" y2="369.83684210526314"/><text class="muted" x="52" y="373.83684210526314" text-anchor="end">2.2</text>
+<line class="axis" x1="60" x2="520" y1="520" y2="520"/>
+<text class="muted" x="60" y="536" text-anchor="middle">0</text>
+<text class="muted" x="151.97763104013103" y="536" text-anchor="middle">1M</text>
+<text class="muted" x="243.9552620802621" y="536" text-anchor="middle">2M</text>
+<text class="muted" x="335.93289312039315" y="536" text-anchor="middle">3M</text>
+<text class="muted" x="427.9105241605242" y="536" text-anchor="middle">4M</text>
+<text class="muted" x="519.8881552006551" y="536" text-anchor="middle">5M</text>
+<path class="s1" d="M107.1,355.1L154.2,393.1L201.3,420.8L248.4,435.4L295.5,447.2L342.6,461.2L389.6,470.4L436.7,476.5L483.8,481.7L520.0,484.3" style="fill:none" stroke-width="2"><title>L2 d128</title></path>
+<path class="s2" d="M107.1,352.4L154.2,391.7L201.3,421.7L248.4,440.3L295.5,455.9L342.6,469.0L389.6,477.9L436.7,484.8L483.8,489.5L520.0,492.2" style="fill:none" stroke-width="2"><title>L4 d128</title></path>
+<path class="s3" d="M107.1,348.8L154.2,390.1L201.3,421.1L248.4,440.6L295.5,457.5L342.6,469.8L389.6,480.5L436.7,487.3L483.8,492.4L520.0,495.4" style="fill:none" stroke-width="2"><title>L6 d128</title></path>
+<path class="s4" d="M107.1,337.5L154.2,369.7L201.3,399.4L248.4,416.5L295.5,431.9L342.6,441.6L389.6,450.1L436.7,456.3L483.8,460.4L520.0,462.2" style="fill:none" stroke-width="2"><title>L4 d64</title></path>
+<path class="s5" d="M107.1,357.2L154.2,399.3L201.3,429.4L248.4,446.2L295.5,464.6L342.6,476.8L389.6,486.3L436.7,493.5L483.8,498.6L520.0,502.0" style="fill:none" stroke-width="2"><title>L4 d192</title></path>
+<circle class="s4" cx="526" cy="458.2055555555556" r="4"/><text class="text" x="534" y="462.2055555555556">L4 d64 1.89</text>
+<circle class="s1" cx="526" cy="480.34152046783623" r="4"/><text class="text" x="534" y="484.34152046783623">L2 d128 1.82</text>
+<circle class="s2" cx="526" cy="493.34152046783623" r="4"/><text class="text" x="534" y="497.34152046783623">L4 d128 1.79</text>
+<circle class="s3" cx="526" cy="506.34152046783623" r="4"/><text class="text" x="534" y="510.34152046783623">L6 d128 1.78</text>
+<circle class="s5" cx="526" cy="519.3415204678363" r="4"/><text class="text" x="534" y="523.3415204678363">L4 d192 1.76</text>
+<text class="muted" x="290" y="570" text-anchor="middle">training tokens · bits per byte on the first validation tokens (the start of the first held-out book)</text>
+</svg>
