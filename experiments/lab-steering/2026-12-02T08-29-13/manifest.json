@@ -1,0 +1,46 @@
+{
+  "format": "tinygpt-experiment",
+  "version": 1,
+  "experiment": "lab-steering",
+  "runId": "2026-12-02T08-29-13",
+  "createdAt": "2026-12-02T08:29:13.565Z",
+  "git": {
+    "sha": "806fb8d9f5030c5a45ce2a631a6e4789c5c7dea4",
+    "dirty": true
+  },
+  "command": "Experiment Lab (pnpm lab): lab-steering",
+  "checkpoint": {
+    "path": "checkpoints/shakespeare-baseline/step-002250",
+    "step": 2250,
+    "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38"
+  },
+  "config": {
+    "layer": 1,
+    "groupA": [
+      "My love is sweet as summer breath.",
+      "Thy gentle heart hath won my heart.",
+      "I love thee more than words can tell.",
+      "Sweet lady, my heart is thine."
+    ],
+    "groupB": [
+      "To arms! The enemy is at the gate.",
+      "Draw thy sword and fight, thou villain.",
+      "The battle rages and the soldiers fall.",
+      "Blood and death upon the bloody field."
+    ],
+    "scale": 2,
+    "prompt": "\n",
+    "generation": {
+      "maxNewTokens": 60,
+      "temperature": 0.8,
+      "topK": 40,
+      "seed": 1
+    },
+    "controlSeed": "lab-control"
+  },
+  "environment": {
+    "runtime": "browser",
+    "engine": "Chrome 158",
+    "backend": "wasm-simd"
+  }
+}

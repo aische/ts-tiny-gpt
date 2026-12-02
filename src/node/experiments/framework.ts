@@ -18,12 +18,14 @@ import {
   EXPERIMENT_VERSION,
   type ExperimentManifest,
   isRoundingDifference,
+  type Numerics,
   toJson,
   validateManifest,
 } from '../../interp/experiment';
 import { type CheckpointMeta, modelFromCheckpoint } from '../../io/checkpoint';
 import type { GPT } from '../../model/gpt';
-import { cpuBackend, setBackend } from '../../tensor/backend';
+import { cpuBackend, getBackend, setBackend } from '../../tensor/backend';
+import { createWasmBackend } from '../../tensor/wasm/backend';
 import type { Tokenizer } from '../../tokenizer/tokenizer';
 import { loadCheckpoint } from '../fs-checkpoint';
 import { type LoadedDataset, loadDataset, sha256 } from '../fs-dataset';
@@ -177,15 +179,40 @@ export async function prepareContext(
   return ctx;
 }
 
-/** Run with the worker backend when a model is involved (results are bit-identical to one thread). */
-async function withBackend<T>(useWorkers: boolean, fn: () => Promise<T>): Promise<T> {
-  if (!useWorkers) return fn();
+/**
+ * Run with a fast backend when a model is involved: the worker threads for
+ * 'cpu' numerics (bit-identical to one thread), the WebAssembly SIMD kernels
+ * for 'wasm-simd' (issue 902).
+ */
+async function withBackend<T>(
+  numerics: Numerics,
+  useFast: boolean,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const previous = getBackend(); // restored afterwards, whatever it was
+  if (numerics === 'wasm-simd') {
+    setBackend(createWasmBackend());
+    try {
+      return await fn();
+    } finally {
+      setBackend(previous);
+    }
+  }
+  if (!useFast) {
+    // 'cpu' numerics: the CPU kernels, even if another backend is set.
+    setBackend(cpuBackend);
+    try {
+      return await fn();
+    } finally {
+      setBackend(previous);
+    }
+  }
   const backend = await createWorkerBackend();
   setBackend(backend);
   try {
     return await fn();
   } finally {
-    setBackend(cpuBackend);
+    setBackend(previous);
     await backend.close();
   }
 }
@@ -196,9 +223,10 @@ export async function runExperiment<C extends Record<string, unknown>>(
   ctx: ExperimentContext,
   config: C,
   command: string,
+  numerics: Numerics = 'cpu',
 ): Promise<{ manifest: ExperimentManifest; output: RunOutput }> {
   const createdAt = new Date();
-  const output = await withBackend(runner.useWorkers ?? runner.needs.checkpoint, () =>
+  const output = await withBackend(numerics, runner.useWorkers ?? runner.needs.checkpoint, () =>
     runner.run(ctx, config),
   );
   const manifest = buildManifest(root, {
@@ -209,6 +237,7 @@ export async function runExperiment<C extends Record<string, unknown>>(
     ...(ctx.dataset ? { dataset: ctx.dataset.ref } : ctx.raw ? { dataset: ctx.raw.ref } : {}),
     config,
     ...(output.inputs ? { inputs: output.inputs } : {}),
+    environment: { ...NODE_ENVIRONMENT, backend: numerics },
   });
   return { manifest, output };
 }
@@ -258,7 +287,9 @@ export async function rerunRecord(
   if (!runner) throw new InputError(`no runner for experiment "${manifest.experiment}"`);
   const ctx = await prepareContext(root, runner, { expected: manifest, ...(log ? { log } : {}) });
   const config = { ...runner.defaults, ...manifest.config };
-  const output = await withBackend(runner.useWorkers ?? runner.needs.checkpoint, () =>
+  // Rerun with the numerics the record was made with (older records: 'cpu').
+  const numerics = manifest.environment?.backend ?? 'cpu';
+  const output = await withBackend(numerics, runner.useWorkers ?? runner.needs.checkpoint, () =>
     runner.run(ctx, config),
   );
   const stored = JSON.parse(await readFile(join(recordDir, 'results.json'), 'utf8')) as unknown;

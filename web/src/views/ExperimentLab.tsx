@@ -83,6 +83,8 @@ function useStoredConfig<C>(key: string, fallback: C): [C, (c: C) => void] {
 interface Run<C, R> {
   experiment: LabExperiment;
   checkpoint: string;
+  /** The worker's matmul numerics, recorded so `pnpm exp rerun` uses the same (902). */
+  backend: 'cpu' | 'wasm-simd';
   config: C;
   result: R;
   ms: number;
@@ -107,6 +109,7 @@ async function saveRecord(run: Run<unknown, unknown>) {
     body: toJson({
       experiment: run.experiment,
       checkpoint: run.checkpoint,
+      backend: run.backend,
       config: run.config,
       results: run.result,
     }),
@@ -154,11 +157,19 @@ function Panel<C, R>({
     setState({ status: 'running', started });
     setSave({ status: 'idle' });
     const checkpoint = info.path;
+    const backend = info.numerics ?? 'cpu';
     call(built).then(
       (result) =>
         setState({
           status: 'done',
-          run: { experiment, checkpoint, config: built, result, ms: performance.now() - started },
+          run: {
+            experiment,
+            checkpoint,
+            backend,
+            config: built,
+            result,
+            ms: performance.now() - started,
+          },
         }),
       (e: Error) =>
         setState(
@@ -200,7 +211,7 @@ function Panel<C, R>({
         <div className="card">
           <div className="row lab-actions">
             <span className="muted">
-              {done.checkpoint} · {(done.ms / 1000).toFixed(1)} s in the browser
+              {done.checkpoint} · {(done.ms / 1000).toFixed(1)} s in the browser ({done.backend})
             </span>
             <button
               type="button"
@@ -1011,6 +1022,14 @@ function RecordView({
               {m.git.dirty ? ' with uncommitted changes' : ''}
             </td>
           </tr>
+          {m.environment && (
+            <tr>
+              <th scope="row">computed</th>
+              <td>
+                {m.environment.engine}, {m.environment.backend ?? 'cpu'} matmuls
+              </td>
+            </tr>
+          )}
           <tr>
             <th scope="row">check</th>
             <td>

@@ -432,11 +432,13 @@ describe('crossEntropy', () => {
 
 describe('backend', () => {
   it('defaults to the CPU kernels and can be swapped', () => {
-    expect(getBackend()).toBe(cpuBackend);
+    const initial = getBackend();
+    // TINYGPT_BACKEND=wasm (tests/setup/backend.ts) swaps the default for the whole suite.
+    if (!process.env.TINYGPT_BACKEND) expect(initial).toBe(cpuBackend);
     const custom = { ...cpuBackend, name: 'custom' };
     setBackend(custom);
     expect(getBackend().name).toBe('custom');
-    setBackend(cpuBackend);
-    expect(getBackend()).toBe(cpuBackend);
+    setBackend(initial);
+    expect(getBackend()).toBe(initial);
   });
 });

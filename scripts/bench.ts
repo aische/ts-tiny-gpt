@@ -1,11 +1,17 @@
 /**
  * Benchmarks.
  *
- *   pnpm bench kernels [--threads 1,8]
- *                         matmul throughput (GFLOP/s) on the shapes of one training step,
- *                         for each thread count (1 = CPU backend, more = worker threads)
- *   pnpm bench model [--batch 1,8,16] [--vocab 2000,4000,8000] [--iters 2] [--threads 1,8]
+ *   pnpm bench kernels [--backends cpu,workers,wasm]
+ *                         matmul throughput (GFLOP/s) on the shapes of one training step
+ *   pnpm bench model [--batch 1,8,16] [--vocab 2000,4000,8000] [--iters 2] [--backends cpu]
  *                         full training steps at T = 128: forward, backward, optimizer
+ *   pnpm bench accuracy [--backends wasm] [--steps 50]
+ *                         one training step's logits and gradients against the CPU backend,
+ *                         then the loss over `steps` training steps on each backend
+ *
+ * Backends: cpu (one thread), workers or workers:N (worker threads, all cores by
+ * default; bit-identical to cpu), wasm (WebAssembly SIMD, one thread, issue 902).
+ * --threads 1,8 is the older spelling of --backends cpu,workers:8.
  */
 import { parseArgs } from 'node:util';
 import { backward } from '../src/autograd/graph';
@@ -17,6 +23,7 @@ import { AdamW } from '../src/optim/adamw';
 import { clipGradNorm } from '../src/optim/clip';
 import { type Backend, cpuBackend, setBackend } from '../src/tensor/backend';
 import type { Tensor } from '../src/tensor/tensor';
+import { createWasmBackend } from '../src/tensor/wasm/backend';
 import { bench } from '../src/util/bench';
 import { Rng } from '../src/util/rng';
 
@@ -60,31 +67,47 @@ const BATCHED = {
   matmulAtB: 'batchedMatmulAtB',
 } as const;
 
-/** "1,8" → [1, 8]; 1 thread means the plain CPU backend. */
-const threadList = (value: string) => value.split(',').map(Number);
+/** Backend names from --backends, or from the older --threads (1 = cpu, n = workers:n). */
+function backendList(values: { backends?: string | undefined; threads?: string | undefined }) {
+  if (values.backends) return values.backends.split(',');
+  return (values.threads ?? '1').split(',').map((t) => (t === '1' ? 'cpu' : `workers:${t}`));
+}
 
-/** The backend for a thread count: cpu for 1, workers otherwise (all matmuls threaded). */
-async function backendFor(threads: number, minWork?: number) {
-  if (threads === 1) return { backend: cpuBackend as Backend, close: async () => {} };
+/** A backend by name: cpu, wasm, workers (all cores) or workers:N. */
+async function backendFor(spec: string, minWork?: number) {
+  if (spec === 'cpu')
+    return { label: 'cpu', backend: cpuBackend as Backend, close: async () => {} };
+  if (spec === 'wasm')
+    return { label: 'wasm', backend: createWasmBackend(), close: async () => {} };
+  const m = /^workers(?::(\d+))?$/.exec(spec);
+  if (!m) throw new Error(`unknown backend "${spec}" (cpu, wasm, workers, workers:N)`);
   const backend = await createWorkerBackend({
-    threads,
+    ...(m[1] ? { threads: Number(m[1]) } : {}),
     ...(minWork !== undefined ? { minWork } : {}),
   });
-  return { backend: backend as Backend, close: () => backend.close() };
+  return {
+    label: `workers:${backend.threads}`,
+    backend: backend as Backend,
+    close: () => backend.close(),
+  };
 }
 
 async function benchKernels(args: string[]) {
-  const { values } = parseArgs({ args, options: { threads: { type: 'string', default: '1' } } });
-  const threads = threadList(values.threads);
+  const { values } = parseArgs({
+    args,
+    options: { threads: { type: 'string' }, backends: { type: 'string' } },
+  });
+  const specs = backendList(values);
   const rng = new Rng('bench');
   const random = (n: number) => Float32Array.from({ length: n }, () => rng.normal());
+  const backends = [];
+  for (const spec of specs) backends.push(await backendFor(spec, 0));
   console.log(
-    `matmul kernels, f32, GFLOP/s (×speed-up over 1 thread) for ${threads.join(', ')} threads\n`,
+    `matmul kernels, f32, GFLOP/s (×speed-up over the first backend): ${backends.map((b) => b.label).join(', ')}\n`,
   );
   console.log(
-    `${'case'.padEnd(28)}${'variant'.padEnd(11)}${'[batch×]M×K×N'.padEnd(18)}${threads.map((t) => `${t} thr`.padStart(16)).join('')}`,
+    `${'case'.padEnd(28)}${'variant'.padEnd(11)}${'[batch×]M×K×N'.padEnd(18)}${backends.map((b) => b.label.padStart(16)).join('')}`,
   );
-  const backends = await Promise.all(threads.map((t) => backendFor(t, 0)));
 
   for (const { label, variant, batch = 1, M, K, N } of CASES) {
     const [aLen, bLen, outLen] =
@@ -129,10 +152,11 @@ async function benchModel(args: string[]) {
       batch: { type: 'string', default: '1,8,16' },
       vocab: { type: 'string', default: '2000,4000,8000' },
       iters: { type: 'string', default: '2' },
-      threads: { type: 'string', default: '1' },
+      threads: { type: 'string' },
+      backends: { type: 'string' },
     },
   });
-  const threads = threadList(values.threads);
+  const specs = backendList(values);
   const batches = values.batch.split(',').map(Number);
   const vocabs = values.vocab.split(',').map(Number);
   const iters = Number(values.iters);
@@ -144,7 +168,7 @@ async function benchModel(args: string[]) {
     [
       'vocab',
       'B',
-      'threads',
+      'backend',
       'forward',
       'backward',
       'optim',
@@ -154,12 +178,12 @@ async function benchModel(args: string[]) {
       'RSS',
       'estimate',
     ]
-      .map((h, i) => (i < 3 ? h.padEnd(8) : h.padStart(10)))
+      .map((h, i) => (i < 2 ? h.padEnd(8) : i === 2 ? h.padEnd(12) : h.padStart(10)))
       .join(''),
   );
 
-  for (const threadCount of threads) {
-    const { backend, close } = await backendFor(threadCount);
+  for (const spec of specs) {
+    const { label, backend, close } = await backendFor(spec);
     setBackend(backend);
     for (const V of vocabs) {
       const config = withVocab(DEFAULT_CONFIG, V);
@@ -203,7 +227,7 @@ async function benchModel(args: string[]) {
           `${Math.round(estimateMemory(config, B, T).total / MiB)} MiB`,
         ];
         console.log(
-          `${String(V).padEnd(8)}${String(B).padEnd(8)}${String(threadCount).padEnd(8)}${cells.map((c) => c.padStart(10)).join('')}`,
+          `${String(V).padEnd(8)}${String(B).padEnd(8)}${label.padEnd(12)}${cells.map((c) => c.padStart(10)).join('')}`,
         );
       }
     }
@@ -212,14 +236,102 @@ async function benchModel(args: string[]) {
   }
 }
 
+/**
+ * How far another backend's numbers drift from the CPU backend's: one
+ * training step of the spec model (vocab 4,000, B = 8), then `steps` steps
+ * of training from the same initialization on the same batches.
+ */
+async function benchAccuracy(args: string[]) {
+  const { values } = parseArgs({
+    args,
+    options: {
+      backends: { type: 'string', default: 'wasm' },
+      steps: { type: 'string', default: '50' },
+    },
+  });
+  const steps = Number(values.steps);
+  const config = withVocab(DEFAULT_CONFIG, 4000);
+  const T = config.nCtx;
+  const B = 8;
+  const batchFor = (step: number) => {
+    const rng = new Rng(`accuracy-${step}`);
+    // Learnable data: each sequence counts up from a random start.
+    const starts = Array.from({ length: B }, () => rng.int(config.vocabSize));
+    const ids = Int32Array.from(
+      { length: B * T },
+      (_, i) => ((starts[Math.floor(i / T)] as number) + (i % T)) % 4000,
+    );
+    const targets = ids.map((v) => (v + 1) % 4000);
+    return { ids, targets };
+  };
+  const run = (backend: Backend) => {
+    setBackend(backend);
+    try {
+      const model = new GPT(config, { seed: 'accuracy' });
+      const opt = new AdamW(defaultParamGroups(model, 0.1), { lr: 1e-3 });
+      const first = batchFor(0);
+      const out = model.forward(first.ids, { B, T, targets: first.targets });
+      backward(out.loss as Tensor);
+      const logits = Float32Array.from(out.logits.data);
+      const grads = model.parameters().map((p) => Float32Array.from(p.grad?.data ?? []));
+      opt.zeroGrad();
+      const losses: number[] = [];
+      for (let s = 0; s < steps; s++) {
+        const { ids, targets } = batchFor(s);
+        const { loss } = model.forward(ids, { B, T, targets });
+        losses.push((loss as Tensor).item());
+        backward(loss as Tensor);
+        clipGradNorm(model.parameters(), 1);
+        opt.step();
+        opt.zeroGrad();
+      }
+      return { logits, grads, losses };
+    } finally {
+      setBackend(cpuBackend);
+    }
+  };
+  /** Largest |x − y| relative to the largest |x|. */
+  const rel = (x: Float32Array, y: Float32Array) => {
+    let d = 0;
+    let m = 0;
+    for (let i = 0; i < x.length; i++) {
+      d = Math.max(d, Math.abs((x[i] as number) - (y[i] as number)));
+      m = Math.max(m, Math.abs(x[i] as number));
+    }
+    return d / (m || 1);
+  };
+  console.log(`deviation from the cpu backend (spec model, vocab 4000, B = ${B}, T = ${T})\n`);
+  const reference = run(cpuBackend);
+  for (const spec of values.backends.split(',')) {
+    const { label, backend, close } = await backendFor(spec);
+    const r = run(backend);
+    await close();
+    const gradDev = Math.max(...reference.grads.map((g, i) => rel(g, r.grads[i] as Float32Array)));
+    const at = (s: number) =>
+      `${(reference.losses[s] as number).toFixed(5)} vs ${(r.losses[s] as number).toFixed(5)}`;
+    console.log(
+      `${label}: logits max rel. deviation ${rel(reference.logits, r.logits).toExponential(2)}, gradients (worst parameter) ${gradDev.toExponential(2)}`,
+    );
+    console.log(
+      `  loss at step 1: ${at(0)} · step ${Math.ceil(steps / 2)}: ${at(Math.ceil(steps / 2) - 1)} · step ${steps}: ${at(steps - 1)}`,
+    );
+    const maxLossDiff = Math.max(
+      ...r.losses.map((l, s) => Math.abs(l - (reference.losses[s] as number))),
+    );
+    console.log(`  largest loss difference over ${steps} steps: ${maxLossDiff.toExponential(2)}`);
+  }
+}
+
 const [command, ...rest] = process.argv.slice(2);
 if (command === 'kernels') {
   await benchKernels(rest);
 } else if (command === 'model') {
   await benchModel(rest);
+} else if (command === 'accuracy') {
+  await benchAccuracy(rest);
 } else {
   console.error(
-    'Usage: pnpm bench kernels [--threads 1,8] | pnpm bench model [--batch 1,8,16] [--vocab 2000,4000,8000] [--iters 2] [--threads 1,8]',
+    'Usage: pnpm bench kernels [--backends cpu,workers,wasm] | model [--batch 1,8,16] [--vocab 2000,4000,8000] [--iters 2] [--backends cpu] | accuracy [--backends wasm] [--steps 50]',
   );
   process.exitCode = 1;
 }

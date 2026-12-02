@@ -41,8 +41,11 @@ const toy: Runner<{ batches: number }> = {
       seqLen: 16,
       maxBatches: config.batches,
     }).loss;
+    // One sequence's logits: sensitive to how the matmuls round.
+    const ids = Array.from(data.val.slice(0, 16));
+    const logits = Array.from(model.forward(ids, { B: 1, T: 16 }).logits.data);
     return {
-      results: { loss, tokens: data.val.length, seconds: Math.random() },
+      results: { loss, logits, tokens: data.val.length, seconds: Math.random() },
       report: (m) => `# ${m.runId}\n`,
     };
   },
@@ -166,6 +169,37 @@ describe('experiment framework', () => {
     await expect(rerunRecord(root, dir, registry, () => {})).rejects.toThrow(
       /no runner for experiment "nope"/,
     );
+  });
+
+  it('records the matmul numerics and reruns with them (wasm-simd bit-identical, cpu not)', async () => {
+    const ctx = await prepareContext(root, toy as unknown as Runner, {
+      ckpt: 'checkpoints/run/step-000001',
+      data: 'data/prepared/toy',
+      log: () => {},
+    });
+    const { manifest, output } = await runExperiment(
+      root,
+      toy,
+      ctx,
+      { batches: 2 },
+      'test',
+      'wasm-simd',
+    );
+    expect(manifest.environment?.backend).toBe('wasm-simd');
+    const dir = await writeRecord(root, { ...manifest, runId: 'wasm' }, output);
+    expect((await rerunRecord(root, dir, registry, () => {})).differences).toEqual([]);
+    // The same record rerun on the CPU kernels differs in the last bits, and that is reported:
+    // the engine is the same, so it is not excused as engine rounding.
+    const path = join(dir, 'manifest.json');
+    const m = JSON.parse(await readFile(path, 'utf8'));
+    await writeFile(
+      path,
+      JSON.stringify({ ...m, environment: { ...m.environment, backend: 'cpu' } }),
+    );
+    const cpu = await rerunRecord(root, dir, registry, () => {});
+    expect(cpu.differences.length).toBeGreaterThan(0);
+    expect(cpu.differences.every((d) => /^(loss|logits\.\d+)$/.test(d.path))).toBe(true);
+    expect(cpu.roundingOnly).toBe(false);
   });
 
   it('migrates a record written before the framework, then reruns it', async () => {

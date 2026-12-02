@@ -1,0 +1,45 @@
+{
+  "format": "tinygpt-experiment",
+  "version": 1,
+  "experiment": "lab-ablation",
+  "runId": "2026-12-02T08-29-12",
+  "createdAt": "2026-12-02T08:29:12.468Z",
+  "git": {
+    "sha": "806fb8d9f5030c5a45ce2a631a6e4789c5c7dea4",
+    "dirty": true
+  },
+  "command": "Experiment Lab (pnpm lab): lab-ablation",
+  "checkpoint": {
+    "path": "checkpoints/shakespeare-baseline/step-002250",
+    "step": 2250,
+    "modelSha256": "211bfd376398a739119676b91d378c84b45208ed9768ae5b6745caf35b47fb38"
+  },
+  "dataset": {
+    "dir": "data/prepared/tinyshakespeare-4k",
+    "manifestHash": "022684554e6a5d62da537815e43733f556d50fcdd2e3c1101e09940e9b3069d4"
+  },
+  "config": {
+    "prompt": "I pray you, sir, what is the matter?\n\nBIONDELLO",
+    "layer": 3,
+    "component": "neurons",
+    "indices": [
+      264
+    ],
+    "mode": "mean",
+    "targets": [
+      ":"
+    ],
+    "generation": {
+      "maxNewTokens": 60,
+      "temperature": 0.8,
+      "topK": 40,
+      "seed": 1
+    },
+    "meanBatches": 2
+  },
+  "environment": {
+    "runtime": "browser",
+    "engine": "Chrome 158",
+    "backend": "wasm-simd"
+  }
+}

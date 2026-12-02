@@ -33,14 +33,20 @@
     "exp:ablation": "tsx scripts/exp.ts run ablation",
     "exp:steering": "tsx scripts/exp.ts run steering",
     "lab": "vite --config web/vite.config.ts",
-    "lab:build": "vite build --config web/vite.config.ts"
+    "lab:build": "vite build --config web/vite.config.ts",
+    "build:wasm": "tsx scripts/build-wasm.ts",
+    "bench:tfjs": "tsx scripts/bench-tfjs.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@tensorflow/tfjs-backend-cpu": "^4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+    "@tensorflow/tfjs-core": "^4.22.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "assemblyscript": "^0.28.21",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",

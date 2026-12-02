@@ -4,6 +4,8 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // TINYGPT_BACKEND=wasm runs the suite on the WebAssembly SIMD backend (902).
+    setupFiles: ['tests/setup/backend.ts'],
     tags: [
       {
         name: 'slow',

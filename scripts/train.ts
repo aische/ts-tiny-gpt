@@ -9,8 +9,9 @@
  * Training (defaults in DEFAULT_TRAIN_CONFIG): --steps --batch --seq --accum --lr
  * --min-lr-ratio --warmup --wd --clip --eval-every --eval-batches (a number or "all")
  * --ckpt-every --layer-stats-every --seed.
- * Speed: --backend workers|cpu (default workers: matmuls on all cores, bit-identical
- * results to cpu), --threads N (default: all cores).
+ * Speed: --backend workers|wasm|cpu (default workers: matmuls on all cores, bit-identical
+ * results to cpu; wasm: WebAssembly SIMD on one thread, faster still but rounding
+ * differently, issue 902), --threads N (default: all cores).
  * Other: --keep-last N (keep only the newest N checkpoints), --stop-after N (stop and save a
  * checkpoint after step N, like Ctrl-C; the schedule still runs to --steps), --print-every 1, --force.
  *
@@ -37,6 +38,7 @@ import { writeFileAtomic } from '../src/node/fs-io';
 import { JsonlWriter, toJson, truncateMetrics } from '../src/node/fs-metrics';
 import { createWorkerBackend } from '../src/node/matmul-workers';
 import { setBackend } from '../src/tensor/backend';
+import { createWasmBackend } from '../src/tensor/wasm/backend';
 import {
   DEFAULT_TRAIN_CONFIG,
   type TrainConfig,
@@ -203,13 +205,17 @@ const gitInfo = {
 const dataInfo = { dir: relative(ROOT, dataDir), manifestHash: dataset.manifestHash };
 
 // Backends give bit-identical results, so they can differ between a run and its resume.
-if (values.backend !== 'cpu' && values.backend !== 'workers') {
-  fail(`Unknown --backend "${values.backend}" (use workers or cpu)`);
+// wasm (issue 902) is faster still, but not bit-identical to the other two: resume a
+// wasm run with wasm to keep it exact.
+if (values.backend !== 'cpu' && values.backend !== 'workers' && values.backend !== 'wasm') {
+  fail(`Unknown --backend "${values.backend}" (use workers, wasm or cpu)`);
 }
 const backend =
   values.backend === 'workers'
     ? await createWorkerBackend(values.threads ? { threads: Number(values.threads) } : {})
-    : undefined;
+    : values.backend === 'wasm'
+      ? createWasmBackend()
+      : undefined;
 if (backend) setBackend(backend);
 const backendName = backend?.name ?? 'cpu';
 const modelSeed = values['model-seed'] ?? 'gpt';

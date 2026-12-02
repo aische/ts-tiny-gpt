@@ -2,13 +2,16 @@
  * Experiments as records (issue 804, D-13).
  *
  *   pnpm exp list
- *   pnpm exp run <name> [--ckpt <dir>] [--data <dir|file>] [--config <file.json>] [--set key=value]…
+ *   pnpm exp run <name> [--ckpt <dir>] [--data <dir|file>] [--config <file.json>] [--set key=value]… [--backend cpu|wasm-simd]
  *   pnpm exp rerun <record dir> [--restore]
  *   pnpm exp migrate [<record dir>…]
  *
  * run      runs an experiment and writes experiments/<name>/<run-id>/ (manifest.json,
  *          results.json, report.md and any further files). --set overrides one config
  *          value (dotted keys for nested values; the value is JSON if it parses).
+ *          --backend picks the matmul numerics: cpu (default; run on the worker
+ *          threads, bit-identical) or wasm-simd (WebAssembly SIMD, issue 902).
+ *          A rerun uses the numerics the record was made with.
  * rerun    verifies that the record's checkpoint and data are present and unchanged
  *          (by hash), runs the experiment again from its manifest, and compares the
  *          results (exactly, except the runner's volatile values such as timings).
@@ -20,6 +23,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { NUMERICS, type Numerics } from '../src/interp/experiment';
 import {
   InputError,
   migrateRecord,
@@ -40,6 +44,7 @@ const { values, positionals } = parseArgs({
     config: { type: 'string' },
     set: { type: 'string', multiple: true },
     restore: { type: 'boolean', default: false },
+    backend: { type: 'string', default: 'cpu' },
   },
 });
 const [command, ...args] = positionals;
@@ -105,7 +110,16 @@ async function main() {
       log,
     });
     const cmd = `pnpm exp ${process.argv.slice(2).join(' ')}`;
-    const { manifest, output } = await runExperiment(ROOT, runner, ctx, config, cmd);
+    if (!(NUMERICS as readonly string[]).includes(values.backend))
+      throw new InputError(`--backend must be one of ${NUMERICS.join(', ')}`);
+    const { manifest, output } = await runExperiment(
+      ROOT,
+      runner,
+      ctx,
+      config,
+      cmd,
+      values.backend as Numerics,
+    );
     const dir = await writeRecord(ROOT, manifest, output);
     log(`wrote ${relative(ROOT, dir)}/`);
     return;

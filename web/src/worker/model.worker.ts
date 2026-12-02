@@ -4,7 +4,17 @@
  * generation streams its text back as 'token' events. Recorded activation
  * arrays are transferred, not copied.
  */
+import { setBackend } from '../../../src/tensor/backend';
+import { createWasmBackend, wasmSimdSupported } from '../../../src/tensor/wasm/backend';
 import { ModelService, type WorkerMessage, type WorkerRequest } from './service';
+
+/**
+ * Matmuls on the WebAssembly SIMD kernels, about 20× the plain JavaScript
+ * ones (issue 902). Lab records saved from here say so ('wasm-simd'), and
+ * `pnpm exp rerun` uses the same kernels.
+ */
+export const NUMERICS = wasmSimdSupported() ? 'wasm-simd' : 'cpu';
+if (NUMERICS === 'wasm-simd') setBackend(createWasmBackend());
 
 interface WorkerScope {
   onmessage: ((event: MessageEvent<WorkerRequest>) => void) | null;
@@ -29,10 +39,8 @@ async function handle(
   switch (request.method) {
     case 'load': {
       const [path] = request.args;
-      return {
-        result: await service.load(path, (file, as) => fetchFile(path, file, as)),
-        transfer: [],
-      };
+      const info = await service.load(path, (file, as) => fetchFile(path, file, as));
+      return { result: { ...info, numerics: NUMERICS }, transfer: [] };
     }
     case 'tokenize':
       return { result: service.tokenize(...request.args), transfer: [] };

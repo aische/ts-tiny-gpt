@@ -10,7 +10,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import type { ExperimentManifest } from '../../interp/experiment';
-import { browserEngine, toJson } from '../../interp/experiment';
+import { browserEngine, NUMERICS, type Numerics, toJson } from '../../interp/experiment';
 import {
   ABLATION_PROBE_DEFAULTS,
   type AblationProbeConfig,
@@ -233,6 +233,8 @@ export class SaveError extends Error {
 
 export interface SaveRequest {
   experiment: string;
+  /** The matmul numerics the browser computed with (default 'cpu'; the lab worker uses 'wasm-simd'). */
+  backend?: string;
   /** "<run>/<checkpoint>", as the lab API names checkpoints. */
   checkpoint: string;
   config: Record<string, unknown>;
@@ -276,7 +278,9 @@ export async function saveLabRecord(
   options: { now?: Date; userAgent?: string } = {},
 ): Promise<string> {
   const { now = new Date(), userAgent = '' } = options;
-  const { experiment, checkpoint, config, results } = request;
+  const { experiment, checkpoint, config, results, backend = 'cpu' } = request;
+  if (!(NUMERICS as readonly string[]).includes(backend))
+    throw new SaveError(`backend must be one of ${NUMERICS.join(', ')}`);
   if (!(LAB_EXPERIMENTS as readonly string[]).includes(experiment))
     throw new SaveError(`only the Lab's experiments can be saved (${LAB_EXPERIMENTS.join(', ')})`);
   const runner = LAB_RUNNERS.find((r) => r.name === experiment) as Runner;
@@ -312,7 +316,11 @@ export async function saveLabRecord(
     experiment,
     createdAt: now,
     command: `Experiment Lab (pnpm lab): ${experiment}`,
-    environment: { runtime: 'browser', engine: browserEngine(userAgent) },
+    environment: {
+      runtime: 'browser',
+      engine: browserEngine(userAgent),
+      backend: backend as Numerics,
+    },
     checkpoint: ckptRef,
     ...(dataset ? { dataset } : {}),
     config,

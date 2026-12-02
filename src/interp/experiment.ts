@@ -58,7 +58,17 @@ export interface Environment {
   runtime: 'node' | 'browser';
   /** e.g. "Node 24.22.1 (V8 13.6.233.17-node.58)" or "Chrome 158". */
   engine: string;
+  /**
+   * The matmul numerics (issue 902): 'cpu' for the CPU kernels and the worker
+   * threads (bit-identical), 'wasm-simd' for the WebAssembly SIMD kernels.
+   * Absent in older records, which all used 'cpu'.
+   */
+  backend?: Numerics;
 }
+
+/** Matmul numerics: backends within one class give bit-identical results. */
+export type Numerics = 'cpu' | 'wasm-simd';
+export const NUMERICS: readonly Numerics[] = ['cpu', 'wasm-simd'];
 
 /** The browser and its major version from a User-Agent header, e.g. "Chrome 158". */
 export function browserEngine(userAgent: string): string {

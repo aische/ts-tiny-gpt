@@ -55,6 +55,8 @@ export interface ModelInfo {
   dataDir: string | null;
   hookSites: string[];
   loadMs: number;
+  /** The matmul numerics the worker runs ('wasm-simd' or 'cpu'), set by model.worker.ts (902). */
+  numerics?: 'cpu' | 'wasm-simd';
 }
 
 /** Fetches one file of a checkpoint directory, as text or bytes. */

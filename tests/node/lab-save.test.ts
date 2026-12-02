@@ -18,8 +18,12 @@ import { SaveError, saveLabRecord } from '../../src/node/experiments/lab';
 import { REGISTRY } from '../../src/node/experiments/registry';
 import { saveCheckpoint } from '../../src/node/fs-checkpoint';
 import { loadDataset, writePreparedDataset } from '../../src/node/fs-dataset';
+import { getBackend } from '../../src/tensor/backend';
 import { prepareDataset } from '../../src/training/dataset';
 import { handleLabSave, type LabRoots, MAX_SAVE_BYTES } from '../../web/lab-server';
+
+/** The numerics the results below are computed with (the whole suite may run on wasm, 902). */
+const backend = getBackend().name === 'wasm-simd' ? 'wasm-simd' : 'cpu';
 
 let root: string;
 let model: GPT;
@@ -94,6 +98,7 @@ describe('saving an Experiment Lab result as a record', () => {
       {
         experiment: 'lab-ablation',
         checkpoint: 'run/step-000001',
+        backend,
         config: ablation,
         results: wire(results),
       },
@@ -124,6 +129,7 @@ describe('saving an Experiment Lab result as a record', () => {
       {
         experiment: 'lab-steering',
         checkpoint: 'run/step-000001',
+        backend,
         config: steering,
         results: wire(results),
       },
@@ -140,6 +146,7 @@ describe('saving an Experiment Lab result as a record', () => {
       {
         experiment: 'lab-steering',
         checkpoint: 'run/step-000001',
+        backend,
         config: steering,
         results: { ...(steeringResults as object), norm: 1 },
       },
@@ -156,14 +163,20 @@ describe('saving an Experiment Lab result as a record', () => {
     const save = (now: string, results: unknown, userAgent?: string) =>
       saveLabRecord(
         root,
-        { experiment: 'lab-steering', checkpoint: 'run/step-000001', config: steering, results },
+        {
+          experiment: 'lab-steering',
+          checkpoint: 'run/step-000001',
+          backend,
+          config: steering,
+          results,
+        },
         { now: new Date(now), ...(userAgent ? { userAgent } : {}) },
       );
     const ua =
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
     const browser = await save('2026-12-01T12:00:00Z', { ...r, norm: r.norm + ulp }, ua);
     const manifest = JSON.parse(await readFile(join(root, browser, 'manifest.json'), 'utf8'));
-    expect(manifest.environment).toEqual({ runtime: 'browser', engine: 'Chrome 158' });
+    expect(manifest.environment).toEqual({ runtime: 'browser', engine: 'Chrome 158', backend });
     const rerun = await rerunRecord(root, join(root, browser), REGISTRY, () => {});
     expect(rerun.differences.map((d) => d.path)).toEqual(['norm']);
     expect(rerun.roundingOnly).toBe(true);
@@ -188,6 +201,7 @@ describe('saving an Experiment Lab result as a record', () => {
     const request = {
       experiment: 'lab-steering',
       checkpoint: 'run/step-000001',
+      backend,
       config: steering,
       results: steeringResults,
     };
@@ -208,6 +222,9 @@ describe('saving an Experiment Lab result as a record', () => {
     await expect(save({ checkpoint: 'run/step-000009' })).rejects.toMatchObject({ status: 404 });
     await expect(save({ results: null })).rejects.toThrow(/results missing/);
     await expect(save({ results: { norm: 1 } })).rejects.toThrow(/do not have the form/);
+    await expect(save({ backend: 'webgpu' })).rejects.toThrow(
+      /backend must be one of cpu, wasm-simd/,
+    );
     await save({});
     await expect(save({})).rejects.toMatchObject({ status: 409 });
     expect(existsSync(join(root, 'experiments/ablation'))).toBe(false);
@@ -217,6 +234,7 @@ describe('saving an Experiment Lab result as a record', () => {
     const body = JSON.stringify({
       experiment: 'lab-steering',
       checkpoint: 'run/step-000001',
+      backend,
       config: steering,
       results: steeringResults,
     });
