@@ -5,17 +5,19 @@ import { AttentionExplorer } from './views/AttentionExplorer';
 import { type AblationLink, ExperimentLab } from './views/ExperimentLab';
 import { ModelExplorer } from './views/ModelExplorer';
 import { NeuronExplorer } from './views/NeuronExplorer';
-import { TextGeneration } from './views/TextGeneration';
+import { RunComparison } from './views/RunComparison';
+import { type GenerationLink, TextGeneration } from './views/TextGeneration';
 import { TrainingDashboard } from './views/TrainingDashboard';
 import type { ModelInfo } from './worker/service';
 
-/** The six sections of spec §11. */
+/** The six sections of spec §11, and Run Comparison (904). */
 const SECTIONS = [
   { id: 'model', label: 'Model Explorer' },
   { id: 'generate', label: 'Text Generation' },
   { id: 'attention', label: 'Attention Explorer' },
   { id: 'neurons', label: 'Neuron Explorer' },
   { id: 'training', label: 'Training Dashboard' },
+  { id: 'compare', label: 'Run Comparison' },
   { id: 'experiments', label: 'Experiment Lab' },
 ] as const;
 type SectionId = (typeof SECTIONS)[number]['id'];
@@ -72,6 +74,7 @@ export function App() {
   });
   const frameGap = useFrameGap();
   const [labLink, setLabLink] = useState<AblationLink | null>(null);
+  const [genLink, setGenLink] = useState<GenerationLink | null>(null);
   const ablate = (link: Omit<AblationLink, 'nonce'>) => {
     setLabLink({ ...link, nonce: (labLink?.nonce ?? 0) + 1 });
     setSection('experiments');
@@ -179,7 +182,7 @@ export function App() {
           {current.id === 'model' ? (
             <ModelExplorer info={info} />
           ) : current.id === 'generate' ? (
-            <TextGeneration info={info} runs={runs} />
+            <TextGeneration info={info} runs={runs} link={genLink} />
           ) : current.id === 'attention' ? (
             <AttentionExplorer
               info={info}
@@ -198,6 +201,14 @@ export function App() {
               onOpen={(path, target) => {
                 load(path);
                 setSection(target);
+              }}
+            />
+          ) : current.id === 'compare' ? (
+            <RunComparison
+              onCompareGenerations={(paths) => {
+                if (paths[0]) load(paths[0]);
+                setGenLink({ paths, nonce: (genLink?.nonce ?? 0) + 1 });
+                setSection('generate');
               }}
             />
           ) : (

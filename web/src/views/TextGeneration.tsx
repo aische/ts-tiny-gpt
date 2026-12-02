@@ -100,12 +100,20 @@ function Output({
   );
 }
 
+/** Checkpoints to put side by side (from Run Comparison, 904); the first is loaded as the main model by App. */
+export interface GenerationLink {
+  paths: string[];
+  nonce: number;
+}
+
 export function TextGeneration({
   info,
   runs,
+  link = null,
 }: {
   info: ModelInfo | null;
   runs: RunCheckpoints[] | null;
+  link?: GenerationLink | null;
 }) {
   const [prompt, setPrompt] = useState('ROMEO:\n');
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
@@ -152,6 +160,15 @@ export function TextGeneration({
         update(slot + 1, (c) => ({ ...c, status: 'error', message: e.message })),
       );
   };
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs once per link (nonce); choose() only sets state and loads workers
+  useEffect(() => {
+    if (!link) return;
+    for (const slot of [0, 1]) {
+      const path = link.paths[slot + 1] ?? '';
+      if (path || extra[slot]?.path) choose(slot, path); // no worker for a slot that stays empty
+    }
+  }, [link?.nonce]);
 
   const columns = [main, ...extra];
   const running = columns.some((c) => c.status === 'running');

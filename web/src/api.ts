@@ -88,8 +88,7 @@ async function loadSweep(id: string): Promise<LoadedSweep> {
     getJson<unknown>(`/api/data/${dataset}/tokenizer.json`),
     fetch(`/api/data/${dataset}/manifest.json`).then((r) => r.text()),
   ]);
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(dataManifest));
-  const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  const hash = await sha256Hex(dataManifest);
   return {
     id,
     kind: files.kind,
@@ -99,6 +98,45 @@ async function loadSweep(id: string): Promise<LoadedSweep> {
     tokens: new Uint16Array(tokenBytes),
     tokenizer: fromJSON(parseTokenizerJSON(tokenizerJson)),
     dataMatches: hash === manifest.dataset.manifestHash,
+  };
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** A prepared dataset's validation split, its tokenizer and manifest (for bits per byte, 904). */
+export interface ValidationSplit {
+  /** data/prepared/<name> */
+  dir: string;
+  manifest: {
+    source: { sha256: string };
+    cleaning: Record<string, unknown>;
+    split: Record<string, unknown>;
+  };
+  /** SHA-256 of manifest.json, as runs record it (config.json → data.manifestHash). */
+  manifestHash: string;
+  val: Uint16Array;
+  tokenizer: Tokenizer;
+}
+
+async function validationSplit(dir: string): Promise<ValidationSplit> {
+  const name = dir.split('/').pop() as string;
+  const [manifestText, tokenizerJson, val] = await Promise.all([
+    fetch(`/api/data/${name}/manifest.json`).then((r) => {
+      if (!r.ok) throw new Error(`${dir} not found`);
+      return r.text();
+    }),
+    getJson<unknown>(`/api/data/${name}/tokenizer.json`),
+    getBytes(`/api/data/${name}/val.bin`),
+  ]);
+  return {
+    dir,
+    manifest: JSON.parse(manifestText),
+    manifestHash: await sha256Hex(manifestText),
+    val: new Uint16Array(val),
+    tokenizer: fromJSON(parseTokenizerJSON(tokenizerJson)),
   };
 }
 
@@ -112,4 +150,5 @@ export const api = {
       return files !== undefined && e.files.includes(`${files.prefix}.safetensors`);
     }),
   loadSweep,
+  validationSplit,
 };

@@ -9,8 +9,15 @@
   --accent: #257de0;
   --accent-text: #ffffff;
   --error: #c62828;
+  /* Categorical slots in their fixed order (D-15); dark steps below. */
   --series-1: #257de0;
   --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
   --grid: #e7e7e7;
   --baseline: #c2c2c2;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -30,6 +37,12 @@
     --error: #ef6b6b;
     --series-1: #338ced;
     --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
     --grid: #303030;
     --baseline: #474747;
   }
@@ -46,6 +59,12 @@
   --error: #ef6b6b;
   --series-1: #338ced;
   --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
   --grid: #303030;
   --baseline: #474747;
 }
@@ -756,11 +775,32 @@ table.concept th[scope="row"] {
   border-radius: 2px;
   vertical-align: baseline;
 }
-.swatch.slot-1 {
-  background: var(--series-1);
+.slot-1 {
+  --c: var(--series-1);
 }
-.swatch.slot-2 {
-  background: var(--series-2);
+.slot-2 {
+  --c: var(--series-2);
+}
+.slot-3 {
+  --c: var(--series-3);
+}
+.slot-4 {
+  --c: var(--series-4);
+}
+.slot-5 {
+  --c: var(--series-5);
+}
+.slot-6 {
+  --c: var(--series-6);
+}
+.slot-7 {
+  --c: var(--series-7);
+}
+.slot-8 {
+  --c: var(--series-8);
+}
+.swatch {
+  background: var(--c);
 }
 .chart-wrap {
   position: relative;
@@ -774,6 +814,7 @@ table.concept th[scope="row"] {
 }
 .series path {
   fill: none;
+  stroke: var(--c);
   stroke-width: 2;
   stroke-linejoin: round;
 }
@@ -781,34 +822,19 @@ table.concept th[scope="row"] {
   stroke-width: 1;
   opacity: 0.25;
 }
-.series.slot-1 path {
-  stroke: var(--series-1);
-}
-.series.slot-2 path {
-  stroke: var(--series-2);
-}
 .series circle {
-  fill: var(--series-2);
+  fill: var(--c);
   stroke: var(--surface);
   stroke-width: 2;
-}
-.series.slot-1 circle {
-  fill: var(--series-1);
 }
 .crosshair line {
   stroke: var(--muted);
   stroke-width: 1;
 }
-.crosshair .slot-1,
-.crosshair .slot-2 {
+.crosshair circle {
+  fill: var(--c);
   stroke: var(--surface);
   stroke-width: 2;
-}
-.crosshair .slot-1 {
-  fill: var(--series-1);
-}
-.crosshair .slot-2 {
-  fill: var(--series-2);
 }
 .chart .hit {
   fill: transparent;
@@ -912,4 +938,44 @@ table.meta-table th[scope="row"] {
 h3 {
   font-size: 1rem;
   margin: 0.4rem 0;
+}
+
+/* --- 904: Run Comparison --- */
+.run-chips {
+  margin: 0.4rem 0 0.8rem;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.chip.selected {
+  border-color: var(--c);
+  box-shadow: inset 0 0 0 1px var(--c);
+  font-weight: 600;
+}
+.chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tabs .muted {
+  align-self: center;
+  margin-right: 0.25rem;
+  font-size: 0.85rem;
+}
+.note.warn {
+  border-left-color: var(--series-4);
+}
+table.config-diff tr:not(.differs) td {
+  color: var(--muted);
+}
+table.config-diff tr.differs td {
+  font-weight: 600;
+}
+.legend-item {
+  white-space: nowrap;
+}
+.legend-items {
+  flex-wrap: wrap;
+}
+.chart-tooltip.left {
+  transform: translateX(calc(-100% - 8px));
 }

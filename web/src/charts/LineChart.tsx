@@ -4,14 +4,16 @@
  * step. Series colours are the palette's categorical slots (CSS variables,
  * light and dark).
  */
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import type { Point } from '../metrics';
+
+export type Slot = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export interface Series {
   name: string;
   points: Point[];
-  /** Categorical colour slot (1 = blue, 2 = orange). */
-  slot: 1 | 2;
+  /** Categorical colour slot, in the palette's fixed order (1 = blue, 2 = orange, 3 = aqua, …). */
+  slot: Slot;
   /** line (2 px), faint (thin and light, e.g. raw values under a smoothed line), dots (markers joined by a line). */
   style?: 'line' | 'faint' | 'dots';
   /** Hide from the legend and tooltip (e.g. the faint raw line). */
@@ -23,6 +25,17 @@ interface Props {
   series: Series[];
   xMax: number;
   yFormat?: (v: number) => string;
+  /** Tick labels on the x-axis (default: the number). */
+  xFormat?: (v: number) => string;
+  /** How the tooltip names an x value (default: "step 1,000"). */
+  xLabel?: (v: number) => string;
+  /** Values in the tooltip (default: yFormat), e.g. with more digits than the ticks. */
+  yTooltip?: (v: number) => string;
+  /**
+   * Fit the y-axis to points with x ≥ yFrom only; earlier points run off the
+   * chart (clipped). Lets late differences show when early losses are far higher.
+   */
+  yFrom?: number;
   /** Horizontal reference lines, e.g. a baseline or the clipping threshold. */
   references?: { y: number; label: string }[];
   logY?: boolean;
@@ -59,6 +72,10 @@ export function LineChart({
   series,
   xMax,
   yFormat = (v) => v.toPrecision(3),
+  xFormat = (v) => v.toLocaleString('en'),
+  xLabel = (v) => `step ${v.toLocaleString('en')}`,
+  yTooltip = yFormat,
+  yFrom = Number.NEGATIVE_INFINITY,
   references = [],
   logY = false,
   height = 210,
@@ -68,6 +85,7 @@ export function LineChart({
   const m = { left: 52, right: 14, top: 10, bottom: 26 };
   const svg = useRef<SVGSVGElement>(null);
   const [hoverX, setHoverX] = useState<number | null>(null);
+  const clipId = useId();
   const f = (v: number) => (logY ? Math.log10(v) : v);
 
   const [y0, y1] = useMemo(() => {
@@ -76,7 +94,7 @@ export function LineChart({
     let hi = Number.NEGATIVE_INFINITY;
     for (const s of series)
       for (const p of s.points)
-        if (Number.isFinite(f(p.y))) {
+        if (p.x >= yFrom && Number.isFinite(f(p.y))) {
           lo = Math.min(lo, f(p.y));
           hi = Math.max(hi, f(p.y));
         }
@@ -87,7 +105,7 @@ export function LineChart({
     if (!Number.isFinite(lo)) return [0, 1];
     const pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.1 || 1;
     return [lo - pad, hi + pad];
-  }, [series, references, logY]);
+  }, [series, references, logY, yFrom]);
   const x = (v: number) => m.left + (v / (xMax || 1)) * (W - m.left - m.right);
   const y = (v: number) => m.top + (1 - (f(v) - y0) / (y1 - y0)) * (H - m.top - m.bottom);
   const path = (pts: Point[]) =>
@@ -154,7 +172,7 @@ export function LineChart({
           ))}
           {xTicks.map((t) => (
             <text key={t} className="tick" x={x(t)} y={H - 8} textAnchor="middle">
-              {t.toLocaleString('en')}
+              {xFormat(t)}
             </text>
           ))}
           <line className="axis" x1={m.left} x2={W - m.right} y1={H - m.bottom} y2={H - m.bottom} />
@@ -166,8 +184,20 @@ export function LineChart({
               </text>
             </g>
           ))}
+          <clipPath id={clipId}>
+            <rect
+              x={m.left}
+              y={m.top - 5}
+              width={W - m.left - m.right + 5}
+              height={H - m.top - m.bottom + 5}
+            />
+          </clipPath>
           {series.map((s) => (
-            <g key={s.name} className={`series slot-${s.slot} ${s.style ?? 'line'}`}>
+            <g
+              key={s.name}
+              className={`series slot-${s.slot} ${s.style ?? 'line'}`}
+              clipPath={`url(#${clipId})`}
+            >
               <path d={path(s.points)} />
               {s.style === 'dots' &&
                 s.points.map((p) => <circle key={p.x} cx={x(p.x)} cy={y(p.y)} r={3.5} />)}
@@ -190,12 +220,14 @@ export function LineChart({
           />
         </svg>
         {hoverStep !== null && hits.length > 0 && (
-          <div className="chart-tooltip" style={{ left: `${(x(hoverStep) / W) * 100}%` }}>
+          <div
+            className={`chart-tooltip${x(hoverStep) > W * 0.6 ? ' left' : ''}`}
+            style={{ left: `${(x(hoverStep) / W) * 100}%` }}
+          >
             {hits.map(({ s, p }) => (
               <div key={s.name}>
                 <span className={`swatch slot-${s.slot}`} /> {s.name}:{' '}
-                <strong>{yFormat(p.y)}</strong>{' '}
-                <span className="muted">step {p.x.toLocaleString('en')}</span>
+                <strong>{yTooltip(p.y)}</strong> <span className="muted">{xLabel(p.x)}</span>
               </div>
             ))}
           </div>
