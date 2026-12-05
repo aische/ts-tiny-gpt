@@ -179,7 +179,7 @@ Treat patterns as hypotheses: attention shows _where_ a head reads, not _why_ th
 
 ## 7. Neuron Explorer
 
-This panel needs a **neuron sweep** (and optionally an SAE) under `experiments/`. Sweep records in git lack their `.safetensors` store (it is gitignored), so the lab lists only sweeps you have run yourself.
+This panel needs a **neuron sweep** (and optionally an SAE) under `experiments/`. Sweep records in git lack their `.safetensors` store (it is gitignored), so the lab lists only sweeps whose store you have locally. You can produce them yourself (below), or download the stores from the `weights-2026-12-05` GitHub release (see *Trained weights* in the README).
 
 ### 7.1 Produce a sweep (CLI)
 

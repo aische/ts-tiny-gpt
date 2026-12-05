@@ -88,6 +88,19 @@ runs/          training metrics (gitignored)
 
 Everything in `src/` except `src/node/` must stay browser-compatible: no `node:*` imports. The linter enforces this.
 
+### Trained weights
+
+`checkpoints/`, `runs/` and the large experiment outputs (`*.safetensors` under `experiments/`) are not in git. They are kept as assets of a GitHub release instead. To restore them, run this from the repo root:
+
+```sh
+gh release download weights-2026-12-05
+shasum -a 256 -c SHA256SUMS
+tar -xzf checkpoints.tar.gz            # all checkpoints/, optimizer state included
+tar -xzf experiments-and-runs.tar.gz   # runs/ and the SAE / neuron-sweep stores
+```
+
+`data/` is not in the release because `pnpm corpus fetch|build` and `pnpm data:prep` rebuild it.
+
 ## References
 
 - Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017)
