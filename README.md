@@ -6,9 +6,27 @@ The aim is understanding: build the smallest useful language model whose interna
 
 **Build it. Train it. Open it up. Understand what it learned.**
 
-## Status
+## What's inside
 
-All phases of the roadmap (0–9) are done: foundations, a BPE tokenizer, a from-scratch numerical engine (tensors, kernels, autograd, AdamW), the Transformer components with named parameters and interpretability hooks, the full GPT model (checked against PyTorch), training (dataset preparation, batching, the training loop with metrics, checkpoints with exact resume, a multi-threaded matmul backend), text generation (temperature, top-k, top-p, checkpoint comparison), and a browser research lab (`pnpm lab`): Model, Attention and Neuron Explorers, Text Generation, a live Training Dashboard and a Run Comparison (curves of up to eight runs on steps, tokens, time or FLOPs, in bits per byte when their vocabularies differ). The first Tiny Shakespeare model reaches a validation loss of 4.50 nats/token (bigram baseline 5.07) in 82 minutes on a laptop; see [`experiments/tinyshakespeare-baseline/`](experiments/tinyshakespeare-baseline/). Phase 8 added interpretability experiments: similarity, ablation and steering as reproducible records (`pnpm exp`), tested to change exactly what they target, and an Experiment Lab in the browser that runs them interactively and saves records that `pnpm exp rerun` checks in Node. Phase 9 added a sparse autoencoder on layer 3's MLP (`pnpm exp run sae`): 2,048 features keep 94% of the next-token loss at about 45 active per token, and the Neuron Explorer browses them beside the neurons. A WebAssembly SIMD matmul backend runs 22× faster than the plain kernels (2.7× all cores), and powers the browser lab. On a 62-book Project Gutenberg corpus, seven runs of 5M tokens compare tokenizers and model sizes in bits per byte: an 8k vocabulary beats 2k by 0.09 bits per byte, and widening the model helps more than adding layers; see [`experiments/corpus-study/`](experiments/corpus-study/).
+- **From scratch:** a byte-level BPE tokenizer, tensors and kernels, autograd, AdamW, the Transformer and a training loop with checkpoints you can resume exactly. The model is checked against PyTorch.
+- **Fast enough for a laptop:** a multi-threaded matmul backend and a WebAssembly SIMD backend (22× faster than the plain kernels).
+- **Results:** a Tiny Shakespeare model reaches 4.50 nats/token (bigram baseline: 5.07) in 82 minutes on a laptop ([`experiments/tinyshakespeare-baseline/`](experiments/tinyshakespeare-baseline/)). A study of tokenizers and model sizes on 62 Project Gutenberg books finds that an 8k vocabulary beats a 2k one by 0.09 bits per byte and that a wider model helps more than a deeper one ([`experiments/corpus-study/`](experiments/corpus-study/)).
+- **Interpretability:** ablation, steering, similarity and a sparse autoencoder with 2,048 features on layer 3's MLP. Experiments are saved as records that you can run again and check.
+
+New to the project? Start with the [tutorial](TUTORIAL.md).
+
+## The research lab
+
+`pnpm lab` opens a browser workbench that runs your trained model in a Web Worker. With it you can:
+
+- **Look inside the model.** The Model Explorer shows every layer and named parameter.
+- **Watch attention at work.** The Attention Explorer shows which earlier tokens each head looks at, so you can find heads that track previous tokens, punctuation or rhymes.
+- **Find out what neurons do.** The Neuron Explorer finds the text that makes a neuron fire. It also lets you browse the sparse-autoencoder features, which are often easier to read than single neurons.
+- **Generate text.** Tune temperature, top-k and top-p, and compare checkpoints to see the model improve from gibberish to something close to Shakespeare.
+- **Watch training live.** The Training Dashboard plots loss and other metrics while a run is in progress.
+- **Compare runs.** Run Comparison overlays up to eight runs against steps, tokens, time or FLOPs. It switches to bits per byte when the runs use different vocabularies.
+- **Change the model and see what happens.** The Experiment Lab runs ablation (turn off a head or neuron), steering (push the model in a chosen direction) and similarity interactively.
+- **Save experiments that can be checked.** Each Experiment Lab run saves a record, and `pnpm exp rerun` repeats it in Node, checks the inputs by hash and compares the results.
 
 ## Requirements
 
@@ -51,26 +69,9 @@ pnpm check      # typecheck + lint + tests
 | `pnpm bench model [--backends cpu,workers,wasm]`             | Time full training steps of the spec model                                                                                                                                                                                                                                                                                               |
 | `pnpm bench accuracy` · `pnpm bench:tfjs`                    | How far the WebAssembly backend deviates from the CPU kernels · TensorFlow.js as a reference                                                                                                                                                                                                                                             |
 | `pnpm build:wasm`                                            | Recompile the WebAssembly SIMD kernels (`wasm/matmul.ts`, AssemblyScript)                                                                                                                                                                                                                                                                |
-| `pnpm demo:xor`                                              | A small MLP learns XOR (Phase 2 milestone)                                                                                                                                                                                                                                                                                               |
+| `pnpm demo:xor`                                              | A small MLP learns XOR                                                                                                                                                                                                                                                                                                                   |
 | `pnpm demo:bigram`                                           | A neural bigram language model on Tiny Shakespeare                                                                                                                                                                                                                                                                                       |
 | `pnpm parity:export`                                         | Export a model for the PyTorch parity check (see `tools/README.md`)                                                                                                                                                                                                                                                                      |
-
-More commands (interpretability) arrive with later phases.
-
-## Roadmap
-
-| Phase | Theme                                                                  |
-| ----- | ---------------------------------------------------------------------- |
-| 0     | Foundations: scaffold, utilities, data download                        |
-| 1     | Byte-level BPE tokenizer                                               |
-| 2     | Numerical engine: tensors, kernels, autograd, AdamW                    |
-| 3     | Transformer components: embeddings, attention, MLP, LayerNorm          |
-| 4     | GPT model: full forward pass, safetensors weights, benchmarks          |
-| 5     | Training: datasets, batching, trainer, checkpoints                     |
-| 6     | Inference: sampling and text generation                                |
-| 7     | Activation explorer: browser UI for activations, attention and neurons |
-| 8     | Interpretability experiments: similarity, ablation, steering           |
-| 9     | Advanced research: sparse autoencoders, faster backends, scaling       |
 
 ## Layout
 
